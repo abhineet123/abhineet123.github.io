@@ -5,15 +5,11 @@ alt="University of Alberta" />
 
 <div class="wrap">
 
-# [Faculty of Science](https://science.ualberta.ca/)
-
-# [Department of Computing Science](https://www.ualberta.ca/computing-science)
+[Faculty of Science](https://science.ualberta.ca/) | [Department of Computing Science](https://www.ualberta.ca/computing-science)
 
 </div>
 
 </div>
-
-# Abhineet Singh
 
 |  |  |
 |:--:|:--:|
@@ -397,11 +393,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     target="blank">pdf</a>\]
     \[[code](https://github.com/abhineet123/hyperspectral_classification)\]
 
-  \
-- **Object Based Change Detection in Multi Temporal High Resolution
-  Satellite Images** : (July 2011-Nov 2011): Supervisor: [Anupam
-  Agrawal](https://it.iiita.ac.in/?pg=facultypage&uid=anupam), IIIT
-  Allahabad
+- **Object Based Change Detection in Multi Temporal High Resolution Satellite Images** : (July 2011-Nov 2011): Supervisor: [Anupam Agrawal](https://it.iiita.ac.in/?pg=facultypage&uid=anupam), IIIT Allahabad
   - Analyzed, debugged and documented an existing work based on multi
     feature fusion based change detection and also extended it with a
     hierarchical clustering based approach
