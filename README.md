@@ -6,7 +6,7 @@
 <img src="pics/email_addr.jpg" class="demoimg" width="512" /> 
 
 I am a postdoctoral researcher working with
-<a href="https://webdocs.cs.ualberta.ca/~nray1/" target="blank">Prof.
+<a href="https://ualbertavisual.ca/members/nilanjan-ray.html" target="blank">Prof.
 Nilanjan Ray</a> at the
 <a href="https://ualbertavisual.ca" target="blank">UAlberta VISUAL
 lab</a> and <a
