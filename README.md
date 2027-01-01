@@ -114,8 +114,7 @@ My research interests include all aspects of computer vision and machine learnin
     target="blank">pdf</a>\] \[<a
     href="https://github.com/abhineet123/ipsc_prediction/blob/master/docs/ipsc_supplementary.pdf"
     target="blank">supplementary</a>\]
-    \[[code](https://github.com/abhineet123/ipsc_prediction)\] \[[data
-    and models](https://huggingface.co/abhineet123/ipsc_prediction)\]
+    \[[code](https://github.com/abhineet123/ipsc_prediction)\] \[[data and models](https://huggingface.co/abhineet123/ipsc_prediction)\]
 
 - **Deep MDP**: (May 2019 - April 2021): Supervisor:
   <a href="https://apps.ualberta.ca/directory/person/nray1" target="blank">Nilanjan
@@ -188,8 +187,7 @@ My research interests include all aspects of computer vision and machine learnin
     target="blank">supplementary</a>\] \[<a
     href="https://github.com/abhineet123/river_ice_segmentation/blob/master/docs/river_ice_seg_cmput617.pdf"
     target="blank">report</a>\] \[<a
-    href="https://huggingface.co/abhineet123/river_ice_segmentation/blob/main/supplementary/river_ice_seg_cmput617.zip"
-    target="blank">ppt</a>\]
+    href="https://huggingface.co/abhineet123/river_ice_segmentation/blob/main/supplementary/river_ice_seg_cmput617.zip" target="blank">ppt</a>\]
     \[[code](https://github.com/abhineet123/river_ice_segmentation)\]
     \[[data and models](https://huggingface.co/abhineet123/river_ice_segmentation)\]
 
@@ -438,11 +436,9 @@ My research interests include all aspects of computer vision and machine learnin
   \[Mar 2017\]
   [\[pdf\]](https://github.com/abhineet123/MTF/blob/master/Docs/ssim_wacv17.pdf)
   [\[supplementary\]](https://github.com/abhineet123/MTF/blob/master/Docs/ssim_wacv17_supplementary.pdf)
-- [Modular Decomposition and Analysis of Registration based
-  Trackers](https://ieeexplore.ieee.org/document/7801507) \[CRV\] \[Jun
-  2016\]
+- [Modular Decomposition and Analysis of Registration based Trackers](https://ieeexplore.ieee.org/document/7801507) \[CRV\] \[Jun 2016\]
   [\[pdf\]](https://github.com/abhineet123/MTF/blob/master/Docs/mtf_results_crv16.pdf)
-  [\[ppt\]](mtf/mtf_results_crv16.pptx)
+  [\[ppt\]](https://huggingface.co/abhineet123/mtf/resolve/main/mtf_results_crv16.pptx?download=true)
 - [RKLT: 8 DOF Real-Time Robust Video Tracking Combing Coarse Ransac
   Features and Accurate Fast Template
   Registration](https://ieeexplore.ieee.org/document/7158323) \[CRV\]
