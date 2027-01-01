@@ -435,7 +435,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
   Regenerative Medicine\] \[May 2025\]
 - [Towards Early Prediction of Human iPSC Reprogramming
   Success](https://www.melba-journal.org/papers/2023:014.html) \[MELBA\]
-  \[Nov 2023\] \[also accepted in MIDL 2024\]
+  \[Nov 2023\] \[accepted in MIDL 2024\]
   [\[pdf\]](%20https://github.com/abhineet123/ipsc_prediction/blob/master/docs/ipsc_paper.pdf)
   [\[supplementary\]](https://github.com/abhineet123/ipsc_prediction/blob/master/docs/ipsc_supplementary.pdf)
   [\[code\]](https://github.com/abhineet123/ipsc_prediction) [\[data and
