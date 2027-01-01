@@ -360,44 +360,35 @@ My research interests include all aspects of computer vision and machine learnin
 
 # Publications
 
-- [Tokenizing Semantic Segmentation with Run Length
-  Encoding](https://arxiv.org/abs/2602.21627) \[arXiv\] \[Feb 2026\]
+- [Tokenizing Semantic Segmentation with Run Length Encoding](https://arxiv.org/abs/2602.21627) \[arXiv\] \[Feb 2026\]
   [\[pdf\]](https://github.com/abhineet123/p2s-video/blob/master/docs/p2s_vid_sem_seg_paper.pdf)
   [\[code\]](https://github.com/abhineet123/p2s-video)
   [\[models\]](https://huggingface.co/abhineet123/p2s-video)
   [\[web\]](https://webdocs.cs.ualberta.ca/~asingh1/p2s/)
-- [Improving Token-Based Object Detection With
-  Video](https://ieeexplore.ieee.org/document/11115031) \[IEEE Access\]
+- [Improving Token-Based Object Detection With Video](https://ieeexplore.ieee.org/document/11115031) \[IEEE Access\]
   \[Aug 2025\]
-  [\[pdf\]](%20https://github.com/abhineet123/p2s-video/blob/master/docs/p2s_vid_det_paper.pdf)
+  [\[pdf\]](https://github.com/abhineet123/p2s-video/blob/master/docs/p2s_vid_det_paper.pdf)
   [\[code\]](https://github.com/abhineet123/p2s-video)
   [\[models\]](https://huggingface.co/abhineet123/p2s-video)
   [\[web\]](https://webdocs.cs.ualberta.ca/~asingh1/p2s/)
-- [Scale up manufacturing approach for production of human induced
-  pluripotent stem cell-derived islets using Vertical Wheel
-  bioreactors](https://www.nature.com/articles/s41536-025-00409-y) \[npj
+- [Scale up manufacturing approach for production of human induced pluripotent stem cell-derived islets using Vertical Wheel bioreactors](https://www.nature.com/articles/s41536-025-00409-y) \[npj
   Regenerative Medicine\] \[May 2025\]
-- [Towards Early Prediction of Human iPSC Reprogramming
-  Success](https://www.melba-journal.org/papers/2023:014.html) \[MELBA\]
+- [Towards Early Prediction of Human iPSC Reprogramming Success](https://www.melba-journal.org/papers/2023:014.html) \[MELBA\]
   \[Nov 2023\] \[accepted in MIDL 2024\]
-  [\[pdf\]](%20https://github.com/abhineet123/ipsc_prediction/blob/master/docs/ipsc_paper.pdf)
+  [\[pdf\]](https://github.com/abhineet123/ipsc_prediction/blob/master/docs/ipsc_paper.pdf)
   [\[supplementary\]](https://github.com/abhineet123/ipsc_prediction/blob/master/docs/ipsc_supplementary.pdf)
   [\[code\]](https://github.com/abhineet123/ipsc_prediction) [\[data and
   models\]](https://huggingface.co/abhineet123/ipsc_prediction)
-- [Deep MDP: A Modular Framework for Multi-Object
-  Tracking](https://arxiv.org/abs/2310.14294) \[arXiv\] \[Oct 2023\]
+- [Deep MDP: A Modular Framework for Multi-Object Tracking](https://arxiv.org/abs/2310.14294) \[arXiv\] \[Oct 2023\]
   [\[code\]](https://github.com/abhineet123/deep_mdp)
   [\[dataset\]](https://huggingface.co/datasets/abhineet123/ua_detrac)
-- [To filter prune, or to layer prune, that is the
-  question](https://link.springer.com/chapter/10.1007/978-3-030-69535-4_45)
+- [To filter prune, or to layer prune, that is the question](https://link.springer.com/chapter/10.1007/978-3-030-69535-4_45)
   \[ACCV\] \[Dec 2020\]
   [\[pdf\]](docs/ACCV20_To_filter_prune_or_to_layer_prune_that_is_the_question_camera_ready.pdf)
-- [One-Shot Layer-Wise Accuracy Approximation for Layer
-  Pruning](https://ieeexplore.ieee.org/document/9191238) \[ICIP\] \[Oct
+- [One-Shot Layer-Wise Accuracy Approximation for Layer Pruning](https://ieeexplore.ieee.org/document/9191238) \[ICIP\] \[Oct
   2020\]
   [\[pdf\]](docs/ICIP20_One_Shot_Layer_Wise_Accuracy_Approximation_for_Layer_Pruning.pdf)
-- [Animal Detection in Man-made
-  Environments](https://ieeexplore.ieee.org/document/9093504) \[WACV\]
+- [Animal Detection in Man-made Environments](https://ieeexplore.ieee.org/document/9093504) \[WACV\]
   \[Mar 2020\]
   [\[pdf\]](https://github.com/abhineet123/animal_detection/blob/master/docs/animal_detection.pdf)
   [\[supplementary\]](https://github.com/abhineet123/animal_detection/blob/master/docs/animal_detection_supp.pdf)
@@ -406,58 +397,47 @@ My research interests include all aspects of computer vision and machine learnin
   [\[poster\]](https://github.com/abhineet123/animal_detection/blob/master/docs/animal_detection_poster.pdf)
   [\[code\]](https://github.com/abhineet123/animal_detection)
   [\[dataset\]](https://huggingface.co/datasets/abhineet123/animal_detection)
-- [River Ice Segmentation with Deep
-  Learning](https://ieeexplore.ieee.org/document/9063496) \[TGRS\] \[Feb
+- [River Ice Segmentation with Deep Learning](https://ieeexplore.ieee.org/document/9063496) \[TGRS\] \[Feb
   2020\]
   [\[pdf\]](https://github.com/abhineet123/river_ice_segmentation/blob/master/docs/river_ice_segm_paper.pdf)
   [\[supplementary\]](https://github.com/abhineet123/river_ice_segmentation/blob/master/docs/river_ice_segm_supp.pdf)
   [\[report\]](https://github.com/abhineet123/river_ice_segmentation/blob/master/docs/river_ice_seg_cmput617.pdf)
   [\[code\]](https://github.com/abhineet123/river_ice_segmentation)
   [\[results\]](https://huggingface.co/abhineet123/river_ice_segmentation)
-- [Modular Tracking Framework: A Fast Library for High Precision
-  Tracking](https://ieeexplore.ieee.org/document/8206227) \[IROS\] \[Sep
+- [Modular Tracking Framework: A Fast Library for High Precision Tracking](https://ieeexplore.ieee.org/document/8206227) \[IROS\] \[Sep
   2017\]
   [\[pdf\]](https://github.com/abhineet123/MTF/blob/master/Docs/mtf_iros17.pdf)
   [\[video\]](https://youtu.be/WzXhCCCcbTQ)
   [\[code\]](https://github.com/abhineet123/MTF)
   [\[web\]](https://webdocs.cs.ualberta.ca/~vis/mtf/)
-- [Real-Time Salient Closed Boundary Tracking via Line Segments
-  Perceptual Grouping](https://ieeexplore.ieee.org/document/8206291)
+- [Real-Time Salient Closed Boundary Tracking via Line Segments Perceptual Grouping](https://ieeexplore.ieee.org/document/8206291)
   \[IROS\] \[Sep 2017\]
   [\[pdf\]](mtf/boundary_detection_tracking_iros17.pdf)
   [\[video\]](mtf/boundary_detection_tracking_iros17.mp4)
   [\[code\]](https://github.com/NathanUA/SalientClosedBoundaryTracking)
-- [4-DoF Tracking for Robot Fine Manipulation
-  Tasks](https://ieeexplore.ieee.org/document/8287712) \[CRV\] \[May
+- [4-DoF Tracking for Robot Fine Manipulation Tasks](https://ieeexplore.ieee.org/document/8287712) \[CRV\] \[May
   2017\]
   [\[pdf\]](https://github.com/abhineet123/MTF/blob/master/Docs/rsst_crv17.pdf)
-- [Unifying Registration based Tracking: A Case Study with Structural
-  Similarity](https://ieeexplore.ieee.org/document/7926602) \[WACV\]
+- [Unifying Registration based Tracking: A Case Study with Structural Similarity](https://ieeexplore.ieee.org/document/7926602) \[WACV\]
   \[Mar 2017\]
   [\[pdf\]](https://github.com/abhineet123/MTF/blob/master/Docs/ssim_wacv17.pdf)
   [\[supplementary\]](https://github.com/abhineet123/MTF/blob/master/Docs/ssim_wacv17_supplementary.pdf)
 - [Modular Decomposition and Analysis of Registration based Trackers](https://ieeexplore.ieee.org/document/7801507) \[CRV\] \[Jun 2016\]
   [\[pdf\]](https://github.com/abhineet123/MTF/blob/master/Docs/mtf_results_crv16.pdf)
   [\[ppt\]](https://huggingface.co/abhineet123/mtf/resolve/main/mtf_results_crv16.pptx?download=true)
-- [RKLT: 8 DOF Real-Time Robust Video Tracking Combing Coarse Ransac
-  Features and Accurate Fast Template
-  Registration](https://ieeexplore.ieee.org/document/7158323) \[CRV\]
+- [RKLT: 8 DOF Real-Time Robust Video Tracking Combing Coarse RANSAC Features and Accurate Fast Template Registration](https://ieeexplore.ieee.org/document/7158323) \[CRV\]
   \[Jun 2015\]
   [\[pdf\]](https://github.com/abhineet123/MTF/blob/master/Docs/rklt_crv15.pdf)
   [\[code\]](https://github.com/abhineet123/PTF)
-- [Online signature verification using segment-level fuzzy
-  modelling](https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-bmt.2012.0048)
+- [Online signature verification using segment-level fuzzy modelling](https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-bmt.2012.0048)
   \[IET Biometrics\] \[Sep 2014\]
   [\[pdf\]](https://github.com/abhineet123/online_signature_verification/blob/master/docs/online_signature_verification_iet_biometrics14.pdf)
   [\[code\]](https://github.com/abhineet123/online_signature_verification)
-- [An interactive framework for abandoned and removed object detection
-  in video](https://ieeexplore.ieee.org/document/6725905) \[INDICON\]
+- [An interactive framework for abandoned and removed object detection in video](https://ieeexplore.ieee.org/document/6725905) \[INDICON\]
   \[Dec 2013\]
   [\[pdf\]](https://github.com/abhineet123/abandoned_object_detection/blob/master/docs/paper.pdf)
   [\[code\]](https://github.com/abhineet123/abandoned_object_detection)
-- [An Assessment of the Impact of Dimensionality Reduction on the Speed
-  and Accuracy of Hyperspectral Image
-  Classification](https://www.proquest.com/docview/1464741308?sourcetype=Scholarly%20Journals)
+- [An Assessment of the Impact of Dimensionality Reduction on the Speed and Accuracy of Hyperspectral Image Classification](https://www.proquest.com/docview/1464741308?sourcetype=Scholarly%20Journals)
   \[IJACR\] \[Sep 2013\]
   [\[pdf\]](https://github.com/abhineet123/hyperspectral_classification/blob/master/docs/hyperspectral_classification_paper_ijcar13.pdf)
   [\[report\]](https://github.com/abhineet123/hyperspectral_classification/blob/master/docs/hyperspectral_classification_report.pdf)
