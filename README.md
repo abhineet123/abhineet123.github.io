@@ -20,7 +20,7 @@ in performing better cancer diagnoses and prognoses.\
 Prof. Ray also supervised my [PhD
 work](https://github.com/abhineet123/p2s-video/blob/master/docs/p2s_vid_phd_thesis.pdf),
 which was mostly about [object detection and segmentation with language
-modeling](https://webdocs.cs.ualberta.ca/~asingh1/p2s), though I also
+modeling](https://abhineet123.github.io/p2s/), though I also
 spent several years working on [multi-object tracking](https://github.com/abhineet123/deep_mdp), [cell detection in time-lapse microscopy images](https://github.com/abhineet123/ipsc_prediction), and [river ice segmentation](https://github.com/abhineet123/river_ice_segmentation).\
 \
 Alongside my doctoral research, I spent several years in the industry,
@@ -67,7 +67,7 @@ My research interests include all aspects of computer vision and machine learnin
     [StarDist](https://github.com/stardist/stardist)
 
 - [**Video Detection and Segmentation with Language
-  Modeling**](https://webdocs.cs.ualberta.ca/~asingh1/p2s): (Nov 2023 -
+  Modeling**](https://abhineet123.github.io/p2s/): (Nov 2023 -
   Present): Supervisor:
   <a href="https://apps.ualberta.ca/directory/person/nray1" target="blank">Nilanjan
   Ray</a>, University of Alberta
@@ -272,7 +272,7 @@ My research interests include all aspects of computer vision and machine learnin
     respectively.
   - Used Matlab deep learning toolbox for implementation.
   - \[<a
-    href="https://webdocs.cs.ualberta.ca/~vis/asingh1/docs/3d_object_recog_cmput656.pdf"
+    href="docs/3d_object_recog_cmput656.pdf"
     target="blank">report</a>\]
 
 - **Abandoned Object Detection in Video** : (Jan 2013-July 2013):
@@ -364,13 +364,13 @@ My research interests include all aspects of computer vision and machine learnin
   [\[pdf\]](https://github.com/abhineet123/p2s-video/blob/master/docs/p2s_vid_sem_seg_paper.pdf)
   [\[code\]](https://github.com/abhineet123/p2s-video)
   [\[models\]](https://huggingface.co/abhineet123/p2s-video)
-  [\[web\]](https://webdocs.cs.ualberta.ca/~asingh1/p2s/)
+  [\[web\]](https://abhineet123.github.io/p2s/)
 - [Improving Token-Based Object Detection With Video](https://ieeexplore.ieee.org/document/11115031) \[IEEE Access\]
   \[Aug 2025\]
   [\[pdf\]](https://github.com/abhineet123/p2s-video/blob/master/docs/p2s_vid_det_paper.pdf)
   [\[code\]](https://github.com/abhineet123/p2s-video)
   [\[models\]](https://huggingface.co/abhineet123/p2s-video)
-  [\[web\]](https://webdocs.cs.ualberta.ca/~asingh1/p2s/)
+  [\[web\]](https://abhineet123.github.io/p2s/)
 - [Scale up manufacturing approach for production of human induced pluripotent stem cell-derived islets using Vertical Wheel bioreactors](https://www.nature.com/articles/s41536-025-00409-y) \[npj
   Regenerative Medicine\] \[May 2025\]
 - [Towards Early Prediction of Human iPSC Reprogramming Success](https://www.melba-journal.org/papers/2023:014.html) \[MELBA\]
