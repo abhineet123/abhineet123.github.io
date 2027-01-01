@@ -1,6 +1,4 @@
-|  |  |
-|:--:|:--:|
-|  | <img src="pics/email_addr.jpg" class="demoimg" width="512" /> <img src="pics/self_20190929_150806.jpg" class="demoimg" width="1024" /> |
+<img src="pics/email_addr.jpg" class="demoimg" width="512" /> <img src="pics/self_20190929_150806.jpg" class="demoimg" width="1024" />
 
 I am a postdoctoral researcher working with
 <a href="https://webdocs.cs.ualberta.ca/~nray1/" target="blank">Prof.
