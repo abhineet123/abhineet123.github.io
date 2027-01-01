@@ -113,7 +113,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     [InstanSeg](https://github.com/instanseg/instanseg),
     [StarDist](https://github.com/stardist/stardist)
 
-  \
 - [**Video Detection and Segmentation with Language
   Modeling**](https://webdocs.cs.ualberta.ca/~asingh1/p2s): (Nov 2023 -
   Present): Supervisor:
@@ -132,7 +131,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     \[[code](https://github.com/abhineet123/p2s-video)\] \[[data and
     models](https://huggingface.co/abhineet123/p2s-video)\]
 
-  \
 - **End-to-End Multi-Object Tracking with Sequence Prediction**: (July
   2020 - Oct 2023): Supervisor: [Nilanjan
   Ray](https://webdocs.cs.ualberta.ca/~nray1/), University of Alberta
@@ -145,7 +143,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     href="https://github.com/abhineet123/deep_mdp/blob/master/docs/e2e_mot_candidacy.pdf"
     target="blank">candidacy proposal</a>\]
 
-  \
 - <a
   href="https://www.ualberta.ca/folio/2021/04/research-targets-faster-safer-source-of-islet-cells-for-people-with-type-1-diabetes.html"
   target="blank"><strong>Automated Analysis of Inducible Pluripotent Stem
@@ -167,7 +164,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     \[[code](https://github.com/abhineet123/ipsc_prediction)\] \[[data
     and models](https://huggingface.co/abhineet123/ipsc_prediction)\]
 
-  \
 - **Deep MDP**: (May 2019 - April 2021): Supervisor:
   <a href="https://webdocs.cs.ualberta.ca/~nray1/" target="blank">Nilanjan
   Ray</a>, University of Alberta
@@ -186,7 +182,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     target="blank">candidacy proposal</a>\]
     \[[code](https://github.com/abhineet123/deep_mdp)\]
 
-  \
 - **Fence Damage Detection with Laser Imaging**: (September 2020 - March
   2021): Supervisor: [Ken
   Brizel](https://www.linkedin.com/in/ken-brizel-04219a46/), ACAMP
@@ -194,7 +189,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     using laser line detection based fence mask extraction and computer
     vision based hole detection
 
-  \
 - **Animal and Human Detection with Deep Learning** : (May-August 2018,
   January-April 2019): Supervisors: [Nilanjan
   Ray](https://webdocs.cs.ualberta.ca/~nray1/), University of Alberta,
@@ -223,7 +217,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     \[[labeling tool demo](https://youtu.be/ZkjcP8s0QVQ)\] \[[atv
     video](https://youtu.be/vpKs264G6O4)\]
 
-  \
 - **River Ice Segmentation with Deep Learning** : (Jan 2018-May 2019):
   Supervisor: [Nilanjan Ray](https://webdocs.cs.ualberta.ca/~nray1/) and
   [Mark Loewen](https://apps.ualberta.ca/directory/person/mrloewen),
@@ -248,7 +241,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     \[[data and
     models](https://huggingface.co/abhineet123/river_ice_segmentation)\]
 
-  \
 - **Improving model-based RL with Adaptive Rollout using Uncertainty
   Estimation** : (Jan 2018-April 2018): Supervisor: [Martha
   White](https://webdocs.cs.ualberta.ca/~whitem/), University of
@@ -264,7 +256,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     href="https://webdocs.cs.ualberta.ca/~vis/asingh1/docs/adaptive_rollout_cmput659.odp"
     target="blank">ppt</a>\]
 
-  \
 - **Vehicle and Pedestrian Tracking for Road Traffic Analysis** : (March
   2017-Jan 2018): Supervisor: [Nilanjan
   Ray](https://webdocs.cs.ualberta.ca/~nray1/), University of Alberta,
@@ -285,7 +276,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     href="https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detection"
     target="blank">resources</a>\]
 
-  \
 - **Modular Tracking Framework: A Unified Approach to Registration based
   Tracking** : (Jan 2015-Feb 2017): Supervisor: [Martin
   Jagersand](https://webdocs.cs.ualberta.ca/~jag/), University of
@@ -324,7 +314,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     \[[video](https://www.youtube.com/embed/WzXhCCCcbTQ?&vq=hd720)\]
     \[[code](https://github.com/abhineet123/MTF)\]
 
-  \
 - **Using Deep Learning techniques for 3D Object Recognition** : (Jan
   2014-April 2014): Supervisor: [Dale
   Schuurmans](https://ai.google/research/people/DaleSchuurmans),
@@ -338,7 +327,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     href="https://webdocs.cs.ualberta.ca/~vis/asingh1/docs/3d_object_recog_cmput656.pdf"
     target="blank">report</a>\]
 
-  \
 - **Abandoned Object Detection in Video** : (Jan 2013-July 2013):
   Supervisor: [Anupam
   Agrawal](https://it.iiita.ac.in/?pg=facultypage&uid=anupam), IIIT
@@ -362,7 +350,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     href="https://github.com/abhineet123/abandoned_object_detection/blob/master/docs/user_guide.pdf"
     target="blank">user guide</a>\]
 
-  \
 - **Multi Object Recognition in an Indoor Environment** : (July 2012-Nov
   2012): Supervisor: [U.S.
   Tiwary](https://www.researchgate.net/profile/Uma_Shanker_Tiwary), IIIT
@@ -378,7 +365,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     href="https://webdocs.cs.ualberta.ca/~vis/asingh1/docs/Mult_Object_Recognition_Report.pdf"
     target="blank">report</a>\]
 
-  \
 - **Online signature verification using segment level fuzzy modelling**
   : (May 2011/12 - June 2011/12): Supervisor: [Madasu
   Hanmandlu](https://ee.iitd.ernet.in/people/mhanumandlu.html), IIT
@@ -396,11 +382,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     target="blank">pdf</a>\]
     \[[code](https://github.com/abhineet123/online_signature_verification)\]
 
-  \
-- **Dimensionality reduction and classification of hyper spectral remote
-  sensing images** : (Jan 2012 - May 2012): Supervisor: [Anupam
-  Agrawal](https://it.iiita.ac.in/?pg=facultypage&uid=anupam), IIIT
-  Allahabad
+- **Dimensionality reduction and classification of hyper spectral remote sensing images** : (Jan 2012 - May 2012): Supervisor: [Anupam Agrawal](https://it.iiita.ac.in/?pg=facultypage&uid=anupam), IIIT Allahabad
   - Dimensionality reduction was carried out using both PCA and ICA
     techniques. The latter was implemented using FastICA algorithm
   - Classification was done using Support Vector Machine with sequential
@@ -429,9 +411,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     and 2008 and was found to give high accuracies of over 95% with both
     methodologies
 
-  \
-
-\
 
 ------------------------------------------------------------------------
 
@@ -579,9 +558,6 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
   Fiala](https://www.linkedin.com/in/fialamark/)
   - conducted weekly labs and graded ten assignments
 
-\
-
-\
 
 <div class="statcounter">
 
