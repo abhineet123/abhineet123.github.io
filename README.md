@@ -5,7 +5,7 @@ alt="University of Alberta" />
 
 <div class="wrap">
 
-## [Faculty of Science](https://science.ualberta.ca/)
+# [Faculty of Science](https://science.ualberta.ca/)
 
 # [Department of Computing Science](https://www.ualberta.ca/computing-science)
 
