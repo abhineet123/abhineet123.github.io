@@ -1,8 +1,9 @@
-<img src="pics/ualberta.png" alt="University of Alberta" width="200" style="float: left;">
-<img src="pics/ahs.png" alt="Alberta Health Services" width="200" style="float: right;">
+<img src="pics/ualberta.png" alt="University of Alberta" width="400" style="float: left;">
+<img src="pics/ahs.png" alt="Alberta Health Services" width="400" style="float: right;">
 <div style="clear: both;"></div>
 
-<img src="pics/email_addr.jpg" class="demoimg" width="512" /> <img src="pics/self_20190929_150806.jpg" class="demoimg" width="1024" />
+<img src="pics/self_20190929_150806.jpg" class="demoimg" width="1024" />
+<img src="pics/email_addr.jpg" class="demoimg" width="512" style="float: center;> 
 
 I am a postdoctoral researcher working with
 <a href="https://webdocs.cs.ualberta.ca/~nray1/" target="blank">Prof.
