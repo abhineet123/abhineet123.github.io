@@ -3,10 +3,10 @@
 <div style="clear: both;"></div>
 
 <img src="pics/self_20190929_150806.jpg" class="demoimg" width="1024" />
-<img src="pics/email_addr.jpg" class="demoimg" width="512" style="float: center;> 
+<img src="pics/email_addr.jpg" class="demoimg" width="512" /> 
 
 I am a postdoctoral researcher working with
-<a href="https://webdocs.cs.ualberta.ca/~nray1/" target="blank">Prof.
+<a href="https://ualbertavisual.ca/members/nilanjan-ray.html" target="blank">Prof.
 Nilanjan Ray</a> at the
 <a href="https://ualbertavisual.ca" target="blank">UAlberta VISUAL
 lab</a> and <a
@@ -21,63 +21,30 @@ Prof. Ray also supervised my [PhD
 work](https://github.com/abhineet123/p2s-video/blob/master/docs/p2s_vid_phd_thesis.pdf),
 which was mostly about [object detection and segmentation with language
 modeling](https://webdocs.cs.ualberta.ca/~asingh1/p2s), though I also
-spent several years working on [multi-object
-tracking](https://github.com/abhineet123/deep_mdp), [cell detection in
-time-lapse microscopy
-images](https://github.com/abhineet123/ipsc_prediction), and [river ice
-segmentation](https://github.com/abhineet123/river_ice_segmentation).\
+spent several years working on [multi-object tracking](https://github.com/abhineet123/deep_mdp), [cell detection in time-lapse microscopy images](https://github.com/abhineet123/ipsc_prediction), and [river ice segmentation](https://github.com/abhineet123/river_ice_segmentation).\
 \
 Alongside my doctoral research, I spent several years in the industry,
 learning to apply computer vision to solve a wide range of real-world
-problems. I was with [Mojow Autonomous Solutions](https://www.mojow.ai/)
-for over two years, researching ways to [automate farming
-operations](https://www.mojow.ai/ai-ml), including rock detection,
-implement folding, and autonomous navigation in a self-driving tractor.
+problems. I was with [Mojow Autonomous Solutions](https://www.mojow.ai/) for over two years, researching ways to [automate farming operations](https://www.mojow.ai/ai-ml), including rock detection, implement folding, and autonomous navigation in a self-driving tractor.
 I spent another year at <a
 href="https://www.calgaryinnovationcoalition.ca/members/alberta-center-for-advanced-mnt-products-(acamp)"
-target="blank">ACAMP</a>, working on [human and animal
-detection](https://github.com/abhineet123/animal_detection), and
-chain-link fence damage detection for an [autonomous security
-ATV](https://www.youtube.com/watch?v=vpKs264G6O4). I also did a 6-month
-internship at [ISL Adapt](https://isladapt.com/), where I worked on
-[vehicle and pedestrian
-tracking](https://github.com/abhineet123/deep_mdp) for road traffic
-analysis to improve the design of intersections and roundabouts.\
+target="blank">ACAMP</a>, working on [human and animal detection](https://github.com/abhineet123/animal_detection), and chain-link fence damage detection for an [autonomous security ATV](https://www.youtube.com/watch?v=vpKs264G6O4). I also did a 6-month internship at [ISL Adapt](https://isladapt.com/), where I worked on [vehicle and pedestrian tracking](https://github.com/abhineet123/deep_mdp) for road traffic analysis to improve the design of intersections and roundabouts.\
 \
-Prior to that, I was with the [Vision & Robotics
-group](https://webdocs.cs.ualberta.ca/~vis/research.htm) at the
-University of Alberta, where I completed my MSc under [Prof. Martin
-Jagersand](https://webdocs.cs.ualberta.ca/~jag/). My [master's
-thesis](https://github.com/abhineet123/MTF/blob/master/Docs/mtf_thesis.pdf)
-was about [high precision 2D tracking in natural
-images](https://webdocs.cs.ualberta.ca/~vis/mtf/) and its application to
-[uncalibrated visual
-servoing](https://webdocs.cs.ualberta.ca/~vis/trackDB/).\
+Prior to that, I was with the [Vision & Robotics group](https://webdocs.cs.ualberta.ca/~vis/research.htm) at the
+University of Alberta, where I completed my MSc under [Prof. Martin Jagersand](https://webdocs.cs.ualberta.ca/~jag/). My [MSc thesis](https://github.com/abhineet123/MTF/blob/master/Docs/mtf_thesis.pdf) was about [high precision 2D tracking in natural images](https://webdocs.cs.ualberta.ca/~vis/mtf/) and its application to [uncalibrated visual servoing](https://webdocs.cs.ualberta.ca/~vis/trackDB/).\
 \
-I completed my undergraduation from [IIIT
-Allahabad](https://www.iiita.ac.in/) with a major in computer vision.
-While there, I worked with [Prof. Anupam
-Agrawal](https://it.iiita.ac.in/?pg=facultypage&uid=anupam) on several
+I completed my undergraduation from [IIIT Allahabad](https://www.iiita.ac.in/) with a major in computer vision.
+While there, I worked with [Prof. Anupam Agrawal](https://it.iiita.ac.in/?pg=facultypage&uid=anupam) on several
 vision projects, including my <a
 href="https://github.com/abhineet123/abandoned_object_detection/blob/master/docs/thesis.pdf"
-target="blank">B.Tech thesis</a> on [abandoned object
-detection](https://github.com/abhineet123/abandoned_object_detection)
-and a <a
-href="https://github.com/abhineet123/hyperspectral_classification/blob/master/docs/hyperspectral_classification_report.pdf"
-target="blank">term project</a> on [hyperspectral image
-analysis](https://github.com/abhineet123/hyperspectral_classification).\
-I also spent two summers working with [Prof. Madasu
-Hanmandlu](https://ctech.iitd.ac.in/hanmandlu.html) at [IIT
-Delhi](https://www.iitd.ac.in/), applying classical machine learning
-techniques like support vector machines and fuzzy logic for
-<a href="https://github.com/abhineet123/online_signature_verification"
+target="blank">B.Tech thesis</a> on [abandoned object detection](https://github.com/abhineet123/abandoned_object_detection)
+and a <a href="https://github.com/abhineet123/hyperspectral_classification/blob/master/docs/hyperspectral_classification_report.pdf"
+target="blank">term project</a> on [hyperspectral image analysis](https://github.com/abhineet123/hyperspectral_classification).\
+I also spent two summers working with [Prof. Madasu Hanmandlu](https://ctech.iitd.ac.in/hanmandlu.html) at [IIT
+Delhi](https://www.iitd.ac.in/), applying classical machine learning techniques like support vector machines and fuzzy logic for <a href="https://github.com/abhineet123/online_signature_verification"
 target="blank">online signature verification</a>.\
 \
-My research interests include all aspects of computer vision and machine
-learning, though I am particularly interested in the application of deep
-learning for visual recognition tasks like [object detection,
-segmentation and
-tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detection).
+My research interests include all aspects of computer vision and machine learning, though I am particularly interested in the application of deep learning for visual recognition tasks like [object detection, segmentation and tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detection).
 
 ------------------------------------------------------------------------
 
@@ -87,7 +54,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
   (Jan 2026 - Present): Supervisors: [Gilbert
   Bigras](https://albertacancer.ca/leap-magazine/dr-gilbert-bigras-true-calling-pathologist/),
   Cross Cancer Institute, [Nilanjan
-  Ray](https://webdocs.cs.ualberta.ca/~nray1/), University of Alberta
+  Ray](https://apps.ualberta.ca/directory/person/nray1), University of Alberta
   - Adapting [QuPath](https://qupath.github.io/),
     [CVAT](https://www.cvat.ai/), and
     [FiftyOne](https://voxel51.com/fiftyone) to work together for
@@ -102,7 +69,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
 - [**Video Detection and Segmentation with Language
   Modeling**](https://webdocs.cs.ualberta.ca/~asingh1/p2s): (Nov 2023 -
   Present): Supervisor:
-  <a href="https://webdocs.cs.ualberta.ca/~nray1/" target="blank">Nilanjan
+  <a href="https://apps.ualberta.ca/directory/person/nray1" target="blank">Nilanjan
   Ray</a>, University of Alberta
   - Adapting the [Pix2Seq
     framework](https://github.com/google-research/pix2seq) for video
@@ -119,7 +86,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
 
 - **End-to-End Multi-Object Tracking with Sequence Prediction**: (July
   2020 - Oct 2023): Supervisor: [Nilanjan
-  Ray](https://webdocs.cs.ualberta.ca/~nray1/), University of Alberta
+  Ray](https://apps.ualberta.ca/directory/person/nray1), University of Alberta
   - Adapting a couple of dense video captioning methods for multi-object
     tracking
   - Creating a language of trajectories so that a sentence corresponds
@@ -133,7 +100,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
   href="https://www.ualberta.ca/folio/2021/04/research-targets-faster-safer-source-of-islet-cells-for-people-with-type-1-diabetes.html"
   target="blank"><strong>Automated Analysis of Inducible Pluripotent Stem
   Cell (iPSC) development</strong></a>: (May 2021 - March 2023):
-  Supervisors: [Nilanjan Ray](https://webdocs.cs.ualberta.ca/~nray1/),
+  Supervisors: [Nilanjan Ray](https://apps.ualberta.ca/directory/person/nray1),
   University of Alberta, <a
   href="https://www.linkedin.com/in/drnidheeshdadheech/?originalSubdomain=ca"
   target="blank">Nidheesh Dadheech</a>, University of Alberta
@@ -151,7 +118,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     and models](https://huggingface.co/abhineet123/ipsc_prediction)\]
 
 - **Deep MDP**: (May 2019 - April 2021): Supervisor:
-  <a href="https://webdocs.cs.ualberta.ca/~nray1/" target="blank">Nilanjan
+  <a href="https://apps.ualberta.ca/directory/person/nray1" target="blank">Nilanjan
   Ray</a>, University of Alberta
   - Attempted to improve the performance of the MDP system and remove
     its heavy dependency on handcrafted features and heuristics by
@@ -177,7 +144,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
 
 - **Animal and Human Detection with Deep Learning** : (May-August 2018,
   January-April 2019): Supervisors: [Nilanjan
-  Ray](https://webdocs.cs.ualberta.ca/~nray1/), University of Alberta,
+  Ray](https://apps.ualberta.ca/directory/person/nray1), University of Alberta,
   [Nehla
   Ghouaiel](https://www.linkedin.com/in/nehla-ghouaiel-99475132/?locale=en_US),
   ACAMP
@@ -204,7 +171,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     video](https://youtu.be/vpKs264G6O4)\]
 
 - **River Ice Segmentation with Deep Learning** : (Jan 2018-May 2019):
-  Supervisor: [Nilanjan Ray](https://webdocs.cs.ualberta.ca/~nray1/) and
+  Supervisor: [Nilanjan Ray](https://apps.ualberta.ca/directory/person/nray1) and
   [Mark Loewen](https://apps.ualberta.ca/directory/person/mrloewen),
   University of Alberta
   - Adapted 4 state of the art deep architectures - UNet, SegNet,
@@ -221,15 +188,12 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
     target="blank">supplementary</a>\] \[<a
     href="https://github.com/abhineet123/river_ice_segmentation/blob/master/docs/river_ice_seg_cmput617.pdf"
     target="blank">report</a>\] \[<a
-    href="https://webdocs.cs.ualberta.ca/~vis/asingh1/docs/river_ice_seg_cmput617.zip"
+    href="https://huggingface.co/abhineet123/river_ice_segmentation/blob/main/supplementary/river_ice_seg_cmput617.zip"
     target="blank">ppt</a>\]
     \[[code](https://github.com/abhineet123/river_ice_segmentation)\]
-    \[[data and
-    models](https://huggingface.co/abhineet123/river_ice_segmentation)\]
+    \[[data and models](https://huggingface.co/abhineet123/river_ice_segmentation)\]
 
-- **Improving model-based RL with Adaptive Rollout using Uncertainty
-  Estimation** : (Jan 2018-April 2018): Supervisor: [Martha
-  White](https://webdocs.cs.ualberta.ca/~whitem/), University of
+- **Improving model-based RL with Adaptive Rollout using Uncertainty Estimation** : (Jan 2018-April 2018): Supervisor: [Martha White](https://apps.ualberta.ca/directory/person/whitem), University of
   Alberta,
   - Developed an algorithm to improve model based RL by automatically
     selecting the imagination rollout length for planning.
@@ -237,14 +201,14 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
   - Adapted Python implementations of several baseline algorithms like
     Deep PILCO and NAF to be compatible with OpenAI Gym.
   - \[<a
-    href="https://webdocs.cs.ualberta.ca/~vis/asingh1/docs/adaptive_rollout_cmput659.pdf"
+    href="docs/adaptive_rollout_cmput659.pdf"
     target="blank">report</a>\] \[<a
-    href="https://webdocs.cs.ualberta.ca/~vis/asingh1/docs/adaptive_rollout_cmput659.odp"
+    href="docs/adaptive_rollout_cmput659.odp"
     target="blank">ppt</a>\]
 
 - **Vehicle and Pedestrian Tracking for Road Traffic Analysis** : (March
   2017-Jan 2018): Supervisor: [Nilanjan
-  Ray](https://webdocs.cs.ualberta.ca/~nray1/), University of Alberta,
+  Ray](https://apps.ualberta.ca/directory/person/nray1), University of Alberta,
   [Douglas
   Hallett](https://www.researchgate.net/profile/Douglas_Hallett), [ISL
   Adapt](https://isladapt.com/)
@@ -348,7 +312,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
   - Matlab was used for implementation and a custom created database of
     several common indoor objects was used for testing the system
   - \[<a
-    href="https://webdocs.cs.ualberta.ca/~vis/asingh1/docs/Mult_Object_Recognition_Report.pdf"
+    href="docs/Mult_Object_Recognition_Report.pdf"
     target="blank">report</a>\]
 
 - **Online signature verification using segment level fuzzy modelling**
@@ -429,11 +393,11 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
 - [To filter prune, or to layer prune, that is the
   question](https://link.springer.com/chapter/10.1007/978-3-030-69535-4_45)
   \[ACCV\] \[Dec 2020\]
-  [\[pdf\]](https://webdocs.cs.ualberta.ca/~vis/asingh1/docs/ACCV20_To_filter_prune_or_to_layer_prune_that_is_the_question_camera_ready.pdf)
+  [\[pdf\]](docs/ACCV20_To_filter_prune_or_to_layer_prune_that_is_the_question_camera_ready.pdf)
 - [One-Shot Layer-Wise Accuracy Approximation for Layer
   Pruning](https://ieeexplore.ieee.org/document/9191238) \[ICIP\] \[Oct
   2020\]
-  [\[pdf\]](https://webdocs.cs.ualberta.ca/~vis/asingh1/docs/ICIP20_One_Shot_Layer_Wise_Accuracy_Approximation_for_Layer_Pruning.pdf)
+  [\[pdf\]](docs/ICIP20_One_Shot_Layer_Wise_Accuracy_Approximation_for_Layer_Pruning.pdf)
 - [Animal Detection in Man-made
   Environments](https://ieeexplore.ieee.org/document/9093504) \[WACV\]
   \[Mar 2020\]
@@ -462,8 +426,8 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
 - [Real-Time Salient Closed Boundary Tracking via Line Segments
   Perceptual Grouping](https://ieeexplore.ieee.org/document/8206291)
   \[IROS\] \[Sep 2017\]
-  [\[pdf\]](https://webdocs.cs.ualberta.ca/~asingh1/mtf/boundary_detection_tracking_iros17.pdf)
-  [\[video\]](https://webdocs.cs.ualberta.ca/~asingh1/mtf/boundary_detection_tracking_iros17.mp4)
+  [\[pdf\]](mtf/boundary_detection_tracking_iros17.pdf)
+  [\[video\]](mtf/boundary_detection_tracking_iros17.mp4)
   [\[code\]](https://github.com/NathanUA/SalientClosedBoundaryTracking)
 - [4-DoF Tracking for Robot Fine Manipulation
   Tasks](https://ieeexplore.ieee.org/document/8287712) \[CRV\] \[May
@@ -478,7 +442,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
   Trackers](https://ieeexplore.ieee.org/document/7801507) \[CRV\] \[Jun
   2016\]
   [\[pdf\]](https://github.com/abhineet123/MTF/blob/master/Docs/mtf_results_crv16.pdf)
-  [\[ppt\]](https://webdocs.cs.ualberta.ca/~asingh1/mtf/mtf_results_crv16.pptx)
+  [\[ppt\]](mtf/mtf_results_crv16.pptx)
 - [RKLT: 8 DOF Real-Time Robust Video Tracking Combing Coarse Ransac
   Features and Accurate Fast Template
   Registration](https://ieeexplore.ieee.org/document/7158323) \[CRV\]
@@ -514,7 +478,7 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
   - graded two assignments and gave tutorials on Photoshop, 3DS Max and
     OpenCV
 - **CMPUT 399: Visual Recognition**, Fall 2014, [Nilanjan
-  Ray](https://webdocs.cs.ualberta.ca/~nray1/)
+  Ray](https://apps.ualberta.ca/directory/person/nray1)
   - graded four assignments and designed a new assignment on object
     recognition using deep CNNs
 - **CMPUT 411: Introduction to Computer Graphics**, Fall 2015, 2018
@@ -531,10 +495,10 @@ tracking](https://github.com/abhineet123/Deep-Learning-for-Tracking-and-Detectio
   - conducted weekly labs and graded two assignments
 - **CMPUT 206: Digital Image Processing**, Winter 2015, 2017, 2020,
   2021, 2023, 2024 [Nilanjan
-  Ray](https://webdocs.cs.ualberta.ca/~nray1/)
+  Ray](https://apps.ualberta.ca/directory/person/nray1)
   - conducted weekly labs and designed and graded assignments
 - **CMPUT 328: Visual Recognition**, Fall 2019, 2020, 2022, 2023, 2024
-  [Nilanjan Ray](https://webdocs.cs.ualberta.ca/~nray1/)
+  [Nilanjan Ray](https://apps.ualberta.ca/directory/person/nray1)
   - conducted weekly labs, and designed and graded assignments
 - **CMPUT 411: Introduction to Computer Graphics**, Winter 2025, [Mark
   Fiala](https://www.linkedin.com/in/fialamark/)
