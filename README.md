@@ -1,16 +1,3 @@
-<div class="header" role="banner">
-
-<img src="pics/UAlberta_Icon.png" class="logo"
-alt="University of Alberta" />
-
-<div class="wrap">
-
-[University of Alberta](https://www.ualberta.ca/en/index.html) | [Faculty of Science](https://science.ualberta.ca/) | [Department of Computing Science](https://www.ualberta.ca/computing-science)
-
-</div>
-
-</div>
-
 |  |  |
 |:--:|:--:|
 |  | <img src="pics/email_addr.jpg" class="demoimg" width="512" /> <img src="pics/self_20190929_150806.jpg" class="demoimg" width="1024" /> |
