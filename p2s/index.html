@@ -1,760 +1,963 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <meta charset="utf-8">
-    <title>P2S-Video</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
-    <!-- Optional Bootstrap theme -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap-theme.min.css">
+	<meta charset="utf-8">
+	<title>P2S-Video</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+	<!-- Optional Bootstrap theme -->
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap-theme.min.css">
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
 
 
-    <style>	
-	a:link {
-	  color: SkyBlue;
-	  background-color: transparent;
-	  text-decoration: none;
-	}
-	a:visited {
-	  color: SkyBlue;
-	  background-color: transparent;
-	  text-decoration: none;
-	}
-    body {
-        padding-top: 70px;
-        /* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
-    }
-	:target::before {
-	  content: "";
-	  display: block;
-	  height: 70px; /* fixed header height*/
-	  margin: -70px 0 0; /* negative fixed header height */
-	}
-        .navbar-brand > img {
-          max-height: 100%;
-          height: 100%;
-          -o-object-fit: contain;
-          object-fit: contain;
-        }
-	    .dropdown-scrollbar {
-		    max-height: 300px;
-		    overflow-x: hidden;
-		    overflow-y: auto;
-	   }
-	   .dropdown-menu {
-		  text-align: left;
-		  background-color: black;
+	<style>
+		a:link {
+			color: SkyBlue;
+			background-color: transparent;
+			text-decoration: none;
 		}
+
+		a:visited {
+			color: SkyBlue;
+			background-color: transparent;
+			text-decoration: none;
+		}
+
+		body {
+			padding-top: 70px;
+			/* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
+		}
+
+		:target::before {
+			content: "";
+			display: block;
+			height: 70px;
+			/* fixed header height*/
+			margin: -70px 0 0;
+			/* negative fixed header height */
+		}
+
+		.navbar-brand>img {
+			max-height: 100%;
+			height: 100%;
+			-o-object-fit: contain;
+			object-fit: contain;
+		}
+
+		.dropdown-scrollbar {
+			max-height: 300px;
+			overflow-x: hidden;
+			overflow-y: auto;
+		}
+
+		.dropdown-menu {
+			text-align: left;
+			background-color: black;
+		}
+
 		.dropdown-menu a {
-		  color: white;
-		  background-color: black;
+			color: white;
+			background-color: black;
 		}
+
 		.dropdown-menu>li>a {
 			color: white;
 		}
-    </style>
+	</style>
 </head>
+
 <body style="background-color:black;color:white;font-family: times-new-roman">
-<!-- <body style="background-color:white;color:black;font-family: times-new-roman"> -->
-<!-- <body style="background-color:white;color:black;"> -->
+	<!-- <body style="background-color:white;color:black;font-family: times-new-roman"> -->
+	<!-- <body style="background-color:white;color:black;"> -->
 
-    <script>
-        $(document).ready(function(){
-                $('#nav').load('./nav_p2s.html', function() {
-                        var currentFile = window.location.pathname.split("/").pop();
-                        $('ul.nav > li > a[href="' + currentFile + '"]').parent().addClass('active');
-                    });
-        });
-    </script>
+	<script>
+		$(document).ready(function () {
+			$('#nav').load('./nav_p2s.html', function () {
+				var currentFile = window.location.pathname.split("/").pop();
+				$('ul.nav > li > a[href="' + currentFile + '"]').parent().addClass('active');
+			});
+		});
+	</script>
 
-    <div id="nav">
-    </div>
-	
+	<div id="nav">
+	</div>
+
 	<!-- <img src="ualberta_logo.png" alt="University of Alberta Logo" style="width:324px;height:76px;"> -->
 
-    <!-- Page Content -->
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12 text-center">
-                <h1>Video Detection and Segmentation with Language Modeling</h1>
-            </div>
-        </div>
-        <hr/>       
+	<!-- Page Content -->
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-12 text-center">
+				<h1>Video Detection and Segmentation with Language Modeling</h1>
+			</div>
+		</div>
+		<hr />
 
-        <div class="row">
-            <div class="col-lg-12 text-justify">
-<!-- <centre> -->
-<!-- <p style="color:sandybrown;font-family: garamond">
+		<div class="row">
+			<div class="col-lg-12 text-justify">
+				<!-- <centre> -->
+				<!-- <p style="color:sandybrown;font-family: garamond">
 Fig. 3 Static detection tokenization 
 </p> -->
-<!-- </center> -->
+				<!-- </center> -->
 
-<h2 id="intro">Introduction</h2>
-<p>There are two ways to model the output space of visual recognition tasks like object detection and segmentation. The conventional approach is to use a continuous-valued and fixed-sized feature map. A newer alternative is to use a variable-length sequence of discrete tokens that are output by the network one at a time through autoregression. The token-based approach combines elements from both computer vision and natural language processing and is inspired by image and video captioning models that take one or more images as input to produce a variable-length sentence as output.</p>
-<p>
-This kind of discrete token-based representation has two main advantages. Firstly, it allows us to succinctly model the output space in domains where the output-size is highly variable. For example, the number of objects in a video can vary widely across videos and the fixed-sized representation used in conventional object-detectors introduces a great deal of sparsity in the loss computation which makes training difficult. Secondly, it eliminates the need to perform heuristics-based postprocessing on the raw network output to convert it into a form suitable for downstream processing, thereby allowing true end-to-end training. For example, usable bounding boxes can be constructed directly from the tokens output by a token-based detector without having to perform confidence thresholding and non-maximum suppression.
-</p>
-<p>
-This project presents a novel way to perform token-based video object detection and semantic segmentation by extending the
-<a href="https://github.com/google-research/pix2seq">Pix2Seq</a>
-framework from Google.
-</p>
-All the models described here are implemented in <a href="https://github.com/abhineet123/p2s-video">this repo</a>.
-
-
-<h2 id="p2s">Pix2Seq</h2>
-The Pix2Seq framework consists of a series of papers from Google DeepMind to tokenize various visual recognition tasks:
-<ul>
-<li><a href="https://github.com/google-research/pix2seq">Code</a>
-<li><a href="https://research.google/blog/pix2seq-a-new-language-interface-for-object-detection/">Blog Post</a>
-</ul>
-
-The original paper dealt with object detection in static images and used an encoder-decoder transformer-based architecture with an autoregressive output decoder:
-<ul style="list-style-type:none;">
-	<li>Ting Chen, et al.
-		"<b><a href="https://arxiv.org/abs/2109.10852">
-			Pix2Seq: A Language Modeling Framework for Object Detection
-		</a></b>", ICLR 2022
-</ul>
-It was then extended for instance segmentation, key point detection and image captioning in a multi-task variant of the original model:
-<ul style="list-style-type:none;">
-	<li>Ting Chen, et al.
-		"<b><a href="https://arxiv.org/abs/2208.04202">
-			A Unified Sequence Interface for Vision Tasks
-		</a></b>", NIPS 2022
-</ul>	
-
-It was also adapted for dense video captioning by a different group at Google:
-<ul style="list-style-type:none;">
-	<li>A. Yang, et al.
-		"<b><a href="https://arxiv.org/abs/2302.14115">
-			Vid2Seq: Large-Scale Pretraining of a Visual Language Model for Dense Video Captioning
-		</a></b>", CVPR 2023
-</ul>
-This was followed by Bit Diffusion which replaces the autoregressive transformer decoder with a diffusion module to be able to do dense prediction:
-<ul style="list-style-type:none;">
-	<li>Ting Chen, et al.
-		"<b><a href="https://arxiv.org/abs/2208.04202">
-			Analog Bits: Generating Discrete Data using Diffusion Models with Self-Conditioning
-		</a></b>", ICLR 2023
-</ul>	
-Finally, this diffusion model idea was extended to do panoptic segmentation in images and videos:
-<ul style="list-style-type:none;">
-	<li>Ting Chen, et al.
-		"<b><a href="https://arxiv.org/abs/2210.06366">
-			A Generalist Framework for Panoptic Segmentation of Images and Videos
-		</a></b>", ICCV 2023
-</ul> 
-Although this last paper does include video segmentation which overlaps with my work, the video component here is very rudimentary and seems rather like an afterthought. 
-It only supports pairs of consecutive frames and does not use any video-specific architectures.
-Also, it uses diffusion while my models use autoregression like the first two papers.
-<br>
-The second paper with multi-task learning also includes segmentation as one of the tasks but it is performed on a per-instance basis where the bounding box coordinates of a single object are taken as input to generate a mask only for that object.
-My method, on the contrary, generates a semantic segmentation mask for the entire image (or video) without any concept of object instances.
+				<h2 id="intro">Introduction</h2>
+				<p>There are two ways to model the output space of visual recognition tasks like object detection and
+					segmentation. The conventional approach is to use a continuous-valued and fixed-sized feature map. A
+					newer alternative is to use a variable-length sequence of discrete tokens that are output by the
+					network one at a time through autoregression. The token-based approach combines elements from both
+					computer vision and natural language processing and is inspired by image and video captioning models
+					that take one or more images as input to produce a variable-length sentence as output.</p>
+				<p>
+					This kind of discrete token-based representation has two main advantages. Firstly, it allows us to
+					succinctly model the output space in domains where the output-size is highly variable. For example,
+					the number of objects in a video can vary widely across videos and the fixed-sized representation
+					used in conventional object-detectors introduces a great deal of sparsity in the loss computation
+					which makes training difficult. Secondly, it eliminates the need to perform heuristics-based
+					postprocessing on the raw network output to convert it into a form suitable for downstream
+					processing, thereby allowing true end-to-end training. For example, usable bounding boxes can be
+					constructed directly from the tokens output by a token-based detector without having to perform
+					confidence thresholding and non-maximum suppression.
+				</p>
+				<p>
+					This project presents a novel way to perform token-based video object detection and semantic
+					segmentation by extending the
+					<a href="https://github.com/google-research/pix2seq">Pix2Seq</a>
+					framework from Google.
+				</p>
+				All the models described here are implemented in <a href="https://github.com/abhineet123/p2s-video">this
+					repo</a>.
 
 
-<h3 id="p2s_det">Static Object Detection</h3>
-Pix2Seq performs object detection in images by representing each object by 5 tokens - 4 for the bounding box corner coordinates and 1 for the class.
-The tokens for all the objects in the image are output sequentially so that the total number of output tokens = 5 * number of objects.
-The end of all objects is marked by the special end of sentence (EOS) token.
-An example is shown in this animation from their
-<a href="https://research.google/blog/pix2seq-a-new-language-interface-for-object-detection/">blog post</a>:
-<br><br>
-<!-- <img src="p2s.gif" alt="Pix2Seq Static Object Detection" style="width:800px;"> -->
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/p2s.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-<br><br>
+				<h2 id="p2s">Pix2Seq</h2>
+				The Pix2Seq framework consists of a series of papers from Google DeepMind to tokenize various visual
+				recognition tasks:
+				<ul>
+					<li><a href="https://github.com/google-research/pix2seq">Code</a>
+					<li><a href="https://research.google/blog/pix2seq-a-new-language-interface-for-object-detection/">Blog
+							Post</a>
+				</ul>
 
-Following are a couple more examples from <a href="https://arxiv.org/abs/1511.04136">UA-DETRAC</a> and <a href="https://arxiv.org/abs/2305.14575">IPSC</a> datasets respectively.
-Unlike the above image, token and bounding box colors here represent instances rather than classes.
-IPSC has two classes - IPSC and differentiating - that are respectively shown with green and red masks in the image.
-UA-DETRAC has only one class - vehicle.
-<br><br>
-<section id="static_det_token_vis_detrac">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/static_det_token_vis_detrac_75_1_2700x1718.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<section id="static_det_token_vis_ipsc">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/static_det_token_vis_75_2_rows_1_2700x1806.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<br><br>
+				The original paper dealt with object detection in static images and used an encoder-decoder
+				transformer-based architecture with an autoregressive output decoder:
+				<ul style="list-style-type:none;">
+					<li>Ting Chen, et al.
+						"<b><a href="https://arxiv.org/abs/2109.10852">
+								Pix2Seq: A Language Modeling Framework for Object Detection
+							</a></b>", ICLR 2022
+				</ul>
+				It was then extended for instance segmentation, key point detection and image captioning in a multi-task
+				variant of the original model:
+				<ul style="list-style-type:none;">
+					<li>Ting Chen, et al.
+						"<b><a href="https://arxiv.org/abs/2208.04202">
+								A Unified Sequence Interface for Vision Tasks
+							</a></b>", NIPS 2022
+				</ul>
 
-As mentioned in the introduction, the main trick here is to output objects one at a time through autoregression unlike conventional detectors that output all objects at the same time.in
-This allows arbitrarily varying numbers of boxes to be produced without any redundancy in the output size and therefore the  loss function during training.
-<br>
-It is remarkable that this system works without requiring any localization cues during training so we do not need to sample the space of possible bboxes using methods like
-<a href="https://towardsdatascience.com/anchor-boxes-the-key-to-quality-object-detection-ddf9d612d4f9">anchor boxes</a>.
-This in turn makes it particularly suitable for extension to video object detection and multi-object tracking since the space of possible objects in a video is exponentially larger than the space of possible boxes in an image which makes sampling it impractical.
-
-
-<h2 id="vid_det">Video Object Detection</h2>
-I adapted this system for video object detection by modifying the network architecture to take
-<em>N</em>
-images from a video as input instead of a single static image.
-<br>
-In theory, <em>N</em> could be large enough to cover the entire video but, in practice, it is limited by the available GPU memory. 
-<em>N=16</em> is the maximum that can be trained on a 24 GB RTX 3090 without freezing any layers although it should be possible to get close to 50 with an 80 GB Tesla A100.
-
-With the backbone frozen, it is possible to go as high as <em>N=64</em> on an RTX 3090, though this limits the batch sizes to be too small to learn something as complex as the the set of all objects in a 64-frame temporal window.
-I have successfully trained models upto <em>N=32</em> although I did not observe any performance improvements beyond <em>N=8</em>, probably due to the same problem of too small batch sizes which is likely exacerbated by the frozen backbone and the relatively small dataset.
-The training time also increases significantly as <em>N</em> is increased so that also constrains how large <em>N</em> can be made.
+				It was also adapted for dense video captioning by a different group at Google:
+				<ul style="list-style-type:none;">
+					<li>A. Yang, et al.
+						"<b><a href="https://arxiv.org/abs/2302.14115">
+								Vid2Seq: Large-Scale Pretraining of a Visual Language Model for Dense Video Captioning
+							</a></b>", CVPR 2023
+				</ul>
+				This was followed by Bit Diffusion which replaces the autoregressive transformer decoder with a
+				diffusion module to be able to do dense prediction:
+				<ul style="list-style-type:none;">
+					<li>Ting Chen, et al.
+						"<b><a href="https://arxiv.org/abs/2208.04202">
+								Analog Bits: Generating Discrete Data using Diffusion Models with Self-Conditioning
+							</a></b>", ICLR 2023
+				</ul>
+				Finally, this diffusion model idea was extended to do panoptic segmentation in images and videos:
+				<ul style="list-style-type:none;">
+					<li>Ting Chen, et al.
+						"<b><a href="https://arxiv.org/abs/2210.06366">
+								A Generalist Framework for Panoptic Segmentation of Images and Videos
+							</a></b>", ICCV 2023
+				</ul>
+				Although this last paper does include video segmentation which overlaps with my work, the video
+				component here is very rudimentary and seems rather like an afterthought.
+				It only supports pairs of consecutive frames and does not use any video-specific architectures.
+				Also, it uses diffusion while my models use autoregression like the first two papers.
+				<br>
+				The second paper with multi-task learning also includes segmentation as one of the tasks but it is
+				performed on a per-instance basis where the bounding box coordinates of a single object are taken as
+				input to generate a mask only for that object.
+				My method, on the contrary, generates a semantic segmentation mask for the entire image (or video)
+				without any concept of object instances.
 
 
-<h3 id="temporal_win">Temporal Windows</h3>
-Since we cannot process the entire video at once, we divide it into <em>N</em>-frame temporal windows which are processed one at a time in a sliding window manner.
-<br>
-There are a couple of hyperparameters we can adjust to construct better temporal windows.
-One is the temporal stride which is the number of frames that separate two consecutive windows
-we can use a stride &lt; <em>N</em> to introduce redundancy during inference which can help to deal with false negatives.
-For example, with <em>N=3</em> and <em>stride=1</em>, we get frames 1, 2, 3 in the first temporal window, 2,3,4 in the second one, 3,4,5 in the third one and so on.
-<br>
-<img src="stride.jpg" alt="Temporal window stride" style="width:28%;">
-<br>
-As a result, we have detection outputs for frame 2 from two different temporal windows while the outputs for frame 3 onwards come from three different windows.
-These redundant outputs can be combined using non-maximum suppression to fill-in objects that might have been missed in individual temporal windows but not all of them.
-<br>
-The second parameter is the frame gap between successive frames in the same temporal window
-We can increase it as a form of data-augmentation.
-For example, with <em>N=6</em>, <em>stride=3</em> and <em>frame gap=2</em>, we get temporal windows:
-<br>
-<img src="frame_gap.jpg" alt="Temporal frame gap" style="width:57%;">
-<br>
+				<h3 id="p2s_det">Static Object Detection</h3>
+				Pix2Seq performs object detection in images by representing each object by 5 tokens - 4 for the bounding
+				box corner coordinates and 1 for the class.
+				The tokens for all the objects in the image are output sequentially so that the total number of output
+				tokens = 5 * number of objects.
+				The end of all objects is marked by the special end of sentence (EOS) token.
+				An example is shown in this animation from their
+				<a href="https://research.google/blog/pix2seq-a-new-language-interface-for-object-detection/">blog
+					post</a>:
+				<br><br>
+				<!-- <img src="p2s.gif" alt="Pix2Seq Static Object Detection" style="width:800px;"> -->
+				<div class="row">
+					<div class="col-xs-12">
+						<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+							<source src="videos/p2s.mp4" type="video/mp4">
+						</video>
+					</div>
+				</div>
+				<br><br>
 
-<h3 id="vid_det_token">Tokenization</h3>
-Each object is represented by <em>N*4+1</em> tokens - 4 tokens per frame for the bounding box corner coordinates and an extra token at the end for the class.
-<br>
-For example, we need 9 tokens per object for <em>N=2</em>:
-<br>
-<img src="n2.jpg" alt="N=2" style="width:50%;">
-<br>
-This is another factor, in addition to GPU memory and training time, that imposes a limit on how large we can make <em>N</em>.
-With <em>N=50</em>, we would need 200 tokens to represent just one object and several thousands for tens of objects.
-<br>
-The Pix2Seq framework has a default limit of 512 on the maximum number of tokens produced by the network.
-It can be increased but, in my experience, this causes training time to increase too even if <em>N</em> is not changed.
-<br>
-It is possible that an object is not present in each of the <em>N</em> frames, so we have a special token <em>NA</em> to denote non-existence.
-Missing objects usually happen because an object either enters or leaves the scene in the middle of the temporal window though sometimes it can also happen if the object is briefly occluded in the middle of the window.
-<br>
-<img src="na.jpg" alt="NA token" style="width:70%;">
-<br>
-While decoding the tokens generated by the network during inference, if any one of the 4 tokens corresponding to a frame is <em>NA</em>, we assume the object is not present in that frame.
+				Following are a couple more examples from <a href="https://arxiv.org/abs/1511.04136">UA-DETRAC</a> and
+				<a href="https://arxiv.org/abs/2305.14575">IPSC</a> datasets respectively.
+				Unlike the above image, token and bounding box colors here represent instances rather than classes.
+				IPSC has two classes - IPSC and differentiating - that are respectively shown with green and red masks
+				in the image.
+				UA-DETRAC has only one class - vehicle.
+				<br><br>
+				<section id="static_det_token_vis_detrac">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/static_det_token_vis_detrac_75_1_2700x1718.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<section id="static_det_token_vis_ipsc">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/static_det_token_vis_75_2_rows_1_2700x1806.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<br><br>
+
+				As mentioned in the introduction, the main trick here is to output objects one at a time through
+				autoregression unlike conventional detectors that output all objects at the same time.in
+				This allows arbitrarily varying numbers of boxes to be produced without any redundancy in the output
+				size and therefore the loss function during training.
+				<br>
+				It is remarkable that this system works without requiring any localization cues during training so we do
+				not need to sample the space of possible bboxes using methods like
+				<a href="https://towardsdatascience.com/anchor-boxes-the-key-to-quality-object-detection-ddf9d612d4f9">anchor
+					boxes</a>.
+				This in turn makes it particularly suitable for extension to video object detection and multi-object
+				tracking since the space of possible objects in a video is exponentially larger than the space of
+				possible boxes in an image which makes sampling it impractical.
 
 
-<h4 id="vid_det_vis">Visualization</h4>
-Following is an example of video detection tokenization with <em>N=2</em> and <em>frame gap=10</em> on a sequence from the
-<a href="https://arxiv.org/abs/1511.04136">UA-DETRAC</a>
-dataset:
-<br><br>
-<section id="vid_det_token_vis_detrac">
-<div class="row">
+				<h2 id="vid_det">Video Object Detection</h2>
+				I adapted this system for video object detection by modifying the network architecture to take
+				<em>N</em>
+				images from a video as input instead of a single static image.
+				<br>
+				In theory, <em>N</em> could be large enough to cover the entire video but, in practice, it is limited by
+				the available GPU memory.
+				<em>N=16</em> is the maximum that can be trained on a 24 GB RTX 3090 without freezing any layers
+				although it should be possible to get close to 50 with an 80 GB Tesla A100.
+
+				With the backbone frozen, it is possible to go as high as <em>N=64</em> on an RTX 3090, though this
+				limits the batch sizes to be too small to learn something as complex as the the set of all objects in a
+				64-frame temporal window.
+				I have successfully trained models upto <em>N=32</em> although I did not observe any performance
+				improvements beyond <em>N=8</em>, probably due to the same problem of too small batch sizes which is
+				likely exacerbated by the frozen backbone and the relatively small dataset.
+				The training time also increases significantly as <em>N</em> is increased so that also constrains how
+				large <em>N</em> can be made.
+
+
+				<h3 id="temporal_win">Temporal Windows</h3>
+				Since we cannot process the entire video at once, we divide it into <em>N</em>-frame temporal windows
+				which are processed one at a time in a sliding window manner.
+				<br>
+				There are a couple of hyperparameters we can adjust to construct better temporal windows.
+				One is the temporal stride which is the number of frames that separate two consecutive windows
+				we can use a stride &lt; <em>N</em> to introduce redundancy during inference which can help to deal with
+				false negatives.
+				For example, with <em>N=3</em> and <em>stride=1</em>, we get frames 1, 2, 3 in the first temporal
+				window, 2,3,4 in the second one, 3,4,5 in the third one and so on.
+				<br>
+				<img src="stride.jpg" alt="Temporal window stride" style="width:28%;">
+				<br>
+				As a result, we have detection outputs for frame 2 from two different temporal windows while the outputs
+				for frame 3 onwards come from three different windows.
+				These redundant outputs can be combined using non-maximum suppression to fill-in objects that might have
+				been missed in individual temporal windows but not all of them.
+				<br>
+				The second parameter is the frame gap between successive frames in the same temporal window
+				We can increase it as a form of data-augmentation.
+				For example, with <em>N=6</em>, <em>stride=3</em> and <em>frame gap=2</em>, we get temporal windows:
+				<br>
+				<img src="frame_gap.jpg" alt="Temporal frame gap" style="width:57%;">
+				<br>
+
+				<h3 id="vid_det_token">Tokenization</h3>
+				Each object is represented by <em>N*4+1</em> tokens - 4 tokens per frame for the bounding box corner
+				coordinates and an extra token at the end for the class.
+				<br>
+				For example, we need 9 tokens per object for <em>N=2</em>:
+				<br>
+				<img src="n2.jpg" alt="N=2" style="width:50%;">
+				<br>
+				This is another factor, in addition to GPU memory and training time, that imposes a limit on how large
+				we can make <em>N</em>.
+				With <em>N=50</em>, we would need 200 tokens to represent just one object and several thousands for tens
+				of objects.
+				<br>
+				The Pix2Seq framework has a default limit of 512 on the maximum number of tokens produced by the
+				network.
+				It can be increased but, in my experience, this causes training time to increase too even if <em>N</em>
+				is not changed.
+				<br>
+				It is possible that an object is not present in each of the <em>N</em> frames, so we have a special
+				token <em>NA</em> to denote non-existence.
+				Missing objects usually happen because an object either enters or leaves the scene in the middle of the
+				temporal window though sometimes it can also happen if the object is briefly occluded in the middle of
+				the window.
+				<br>
+				<img src="na.jpg" alt="NA token" style="width:70%;">
+				<br>
+				While decoding the tokens generated by the network during inference, if any one of the 4 tokens
+				corresponding to a frame is <em>NA</em>, we assume the object is not present in that frame.
+
+
+				<h4 id="vid_det_vis">Visualization</h4>
+				Following is an example of video detection tokenization with <em>N=2</em> and <em>frame gap=10</em> on a
+				sequence from the
+				<a href="https://arxiv.org/abs/1511.04136">UA-DETRAC</a>
+				dataset:
+				<br><br>
+				<section id="vid_det_token_vis_detrac">
+					<iframe width="600" src="https://www.youtube.com/embed/Ma_FZXwlcj8"
+						title="Video detection on UA-DETRAC" frameborder="1"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						allowfullscreen>
+					</iframe>
+					<!-- <div class="row">
 	<div class="col-xs-12">
 	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
 	        <source src="videos/vid_dets_detrac_41_len_2.mp4" type="video/mp4">
 	    </video>
 	</div>
-</div>
-</section>
-<br><br>
+</div> -->
+				</section>
+				<br><br>
 
-Following is another example from the same dataset with <em>N=6</em> where we can see many instances of objects being present for only part of the temporal window:
-<br><br>
-<section id="vid_det_token_vis_detrac_len_6">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_dets_detrac_28_len_6.mp4" type="video/mp4">
-	    </video>
+				Following is another example from the same dataset with <em>N=6</em> where we can see many instances of
+				objects being present for only part of the temporal window:
+				<br><br>
+				<section id="vid_det_token_vis_detrac_len_6">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_dets_detrac_28_len_6.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<br><br>
+
+				Following is an example from the
+				<a href="https://arxiv.org/abs/2305.14575">IPSC</a>
+				dataset with <em>N=2</em> and <em>frame gap=5</em>, showing multiple classes:
+				<br><br>
+				<section id="vid_det_token_vis_ipsc">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_dets_ipsc_25_len_2.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<br><br>
+
+				Following is another example from the same dataset with <em>N=3</em> and <em>frame gap=5</em>, showing
+				multiple classes as well as cell-fusion:
+				<br><br>
+				</section>
+				<section id="vid_det_token_vis_ipsc_len_3">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_dets_ipsc_5_len_3.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<br><br>
+
+
+				<h2 id="sem_seg">Semantic Segmentation</h2>
+				<h3 id="rle">Run Length Encoding (RLE)</h3>
+				I have chosen to tokenize semantic segmentation masks using the
+				<a href="https://ccshenyltw.medium.com/run-length-encode-and-decode-a33383142e6b">run-length encoding
+					(RLE)</a>
+				representation.
+				<br>
+				This is a lossless encoding method that flattens the segmentation mask into a vector and represents it
+				as a sequence of runs.
+				<br>
+				A run is a continuous sequence of non-zero values that can be represented by a pair of values -
+				<em>start</em>, <em>length</em> - where <em>start</em> is the index of the first pixel in the sequence
+				and <em>length</em> is the number of pixels in the sequence.
+				<br>
+				A binary segmentation mask can thus be represented by a sequence of these pairs:
+				<br><img src="rle_bin.jpg" alt="Binary RLE" style="width:40%;"><br>
+				while a multi-class mask would need a sequence of triplets since each run would also have the class ID:
+				<br><img src="rle_mc.jpg" alt="Multi-Class RLE" style="width:60%;"><br>
+
+				I also considered alternative representations including
+				<a href="https://arxiv.org/abs/1803.09693">polygons</a>
+				and
+				<a href="https://arxiv.org/abs/1907.11821">quadtrees</a>
+				but statistical tests showed that all the representations use roughly the same number of tokens and RLE
+				is much easier to implement, especially when generalizing to multiclass and video segmentations.
+				RLE is also likely to be more robust to noisy tokens during mask reconstruction at inference since a
+				single run, which forms the geometrical unit of RLE tokenization, has a much smaller impact on the
+				overall mask quality than a polygon or quadtree.
+
+				<h3 id="seg_token">Tokenization</h3>
+				<p>
+					I have determined experimentally that, like most transformer-based language models, Pix2Seq is very
+					difficult to train from scratch on the relatively small datasets that I am working with.
+					Therefore, we want to be able to use as much of the pre-trained weights as possible, which requires
+					that the architecture is modified as little as possible.
+					Specifically, there are a couple of architectural constraints that we need to consider – the size of
+					the vocabulary and the maximum sequence length.
+				</p>
+				<p>
+					Out of the box, Pix2Seq has a maximum sequence length of 512 and a vocabulary size of 3K for the
+					object detection model though the multi-task version supports vocabulary sizes upto 32K.
+					Choosing how to tokenize RLE involves a trade-off between these two constraints, where one can be
+					decreased at the cost of increasing the other.
+					Also, both the training time and GPU memory requirement increase when either goes up but this
+					increase is more pronounced for the maximum sequence length.
+					Hence, my overall objective was to keep the RLE sequence as short as possible while allowing the
+					number of required tokens to increase up to 32K.
+					I have experimented with RLE sequence lengths up to 4096 and vocabulary sizes up to 28K and they
+					seem to work.
+				</p>
+				<p>
+					Let us assume that we have an <em>S x S</em> segmentation mask.
+					Now, if we use the conventional representation of flattening the mask into a 1D vector, we can use a
+					single token to represent the starts but in this case we would need <em>S<sup>2</sup></em> different
+					tokens for the start indices.
+					Alternately, we can skip the flattening and just use the 2D coordinates to represent the start of
+					each run in which case we need only <em>S</em> start tokens but now we would need 3 tokens to
+					represent each run
+					As mentioned above, reducing the total number of tokens in the sequence seems to be more important
+					than reducing the size of the vocabulary so I have been working with the flattened version.
+				</p>
+				<p>
+					Further, we have the option to share the same set of tokens for both starts and lengths since the
+					lengths can theoretically be as large as the starts when a single run covers the entire mask.
+					However, very few runs extend across multiple rows in practice so I decided to use separate tokens
+					for length and imposed a limit of <em>S</em> on the maximum length that a run can have.
+					Runs that exceed <em>S</em> can be split into multiple runs.
+					For example with <em>S=80</em>, an overlong run <em>(300, 125)</em> can be split into two runs
+					<em>(300, 80)</em> and <em>(380,45)</em>.
+					In theory, this can increase the total number of runs (and therefore the maximum sequence length)
+					dramatically but, as mentioned above, it is very rare for runs to extend across multiple rows so it
+					does not matter much in practice.
+				</p>
+
+				<h4 id="slide_win">Sliding Windows</h4>
+				<p>
+					I collected statistics on the length of the RLE sequence required to represent segmentation masks
+					for full images over the entire IPSC dataset.
+					This turned out to be well over 512 for many images even when they were resized down to 320 x 320,
+					which itself reduced the resolution of several IPSC sequences by a factor of more than 10.
+					I therefore decided to train the model on smaller patches extracted from those images in a sliding
+					window manner instead of the full images directly.
+					This is similar to how I handled over-large images in my
+					<a href="https://ieeexplore.ieee.org/document/9063496">river ice segmentation paper</a>:
+				</p>
+				<br><br>
+				<section id="sliding_window_patches">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/sliding_window_patches_5.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="600" height="400" src="https://www.youtube.com/embed/4b384fsmFHE?playlist=4b384fsmFHE&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br><br>
+				<p>
+					I found empirically that patch dimensions ranging from from 1/4 to 1/8 of the full image are small
+					enough to produce RLE sequences of suitable sizes as long as the masks themselves are subsampled to
+					between 80 x 80 and 160 x 160.
+					I am using the smallest version of the Pix2Seq architecture which takes 640 x 640 images as input
+					which gave the target size for these patches.
+					In order for the 640 x 640 patches to be 1/4 of the size of the full image, I resized the images to
+					2560 x 2560 which is also large enough so that we do not lose much resolution in most of the IPSC
+					sequences.
+				</p>
+				<p>
+					I then subsampled the 640 x 640 masks down to either 80 x 80 or 160 x 160 and generated the RLE
+					training data using these.
+					I also applied all of the patch dataset augmentation techniques from the river ice segmentation
+					paper including random strides smaller than <em>S</em> to have overlapping patches, and applying
+					random rotation along with horizontal and vertical flipping to the patches thus generated.
+				</p>
+
+
+				<h4 id="lac">Lengths-As-Class (LAC)</h4>
+				As mentioned before, multi-class segmentation masks require 3 tokens per run since we need an extra
+				token for the class ID.
+				This can unnecessarily increase the sequence length so we can go back to using 2 tokens per run by
+				combining the length and class tokens into a single composite token that represents both.
+				<br>
+				This can be done by considering the length as classes too, whereby each unique combination of lengths
+				and class IDs corresponds to a separate class so that the total number of classes is the product of the
+				maximum run length (i.e. <em>S</em>) and the number of classes.
+				The first <em>S</em> LAC tokens then correspond to runs of class 1, next <em>S</em> tokens correspond to
+				class 2 and so on.
+				<br>
+				The IPSC dataset has 2 classes so that, with <em>S=80</em>, we get the number of starts tokens = 80*80 =
+				6400, number of LAC tokens = 80*2 = 160 and vocabulary size = 6400 + 160 = 6560.
+
+				<h4 id="seg_vis">Visualization</h4>
+				Following are some visualizations of the semantic segmentation tokenization process.
+				<br>
+
+				Binary Mask with Row-Major Flattening:
+				<br>
+				<section id="seg_binary_row_major">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/seg_binary_row_major.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="450" src="https://www.youtube.com/embed/bjKni--8VDI?playlist=bjKni--8VDI&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br><br>
+
+				Binary mask with column-major flattening:
+				<br>
+				<section id="seg_binary_column_major">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/seg_binary_column_major.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="450" src="https://www.youtube.com/embed/jrTzlXGBYSI?playlist=jrTzlXGBYSI&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br><br>
+
+				Multi-class mask with separate class tokens:
+				<br>
+				<section id="seg_multi_class">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/seg_multi_class.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="450" src="https://www.youtube.com/embed/3ghjWGLjL9I?playlist=3ghjWGLjL9I&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br><br>
+
+				Multi-class mask with LAC tokens:
+				<br>
+				<section id="seg_lac">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/seg_lac.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="266" src="https://www.youtube.com/embed/CUKKrxjJl2A?playlist=CUKKrxjJl2A&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br><br>
+
+				<h2 id="vid_seg">Video Segmentation</h2>
+				A straightforward extension of this idea to perform semantic segmentation on videos would involve
+				flattening the <em>N x S x S</em> 3D mask into a 1D vector of size N*S<sup>2</sup> using either
+				row-major or column-major ordering
+				<br>
+				Row-major or C-ordering (3D-C) results in the runs for individual images in the video simply getting
+				concatenated together, i.e. all the runs for the first image come together in a sequence, followed by
+				the runs for the second image and so on.
+				This does not account for spatiotemporal consistencies in the masks since the runs corresponding to the
+				same physical object from different images are completely unrelated as shown in the following
+				visualizations for <em>N=2</em>:
+				<br>
+				<section id="vid_seg_binary_row_major">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_seg_binary_row_major.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="266" src="https://www.youtube.com/embed/LG1ukJPF5ZQ?playlist=LG1ukJPF5ZQ&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br><br>
+
+				Column-major or Fortran ordering (3D-F) partially accounts for spatiotemporal mask consistency but has
+				large numbers of very short runs due to small offsets in the mask between consecutive frames.
+				This not only significantly increases the sequence length but the very short, often unit sized, runs are
+				also likely to be difficult to train on.
+				<br>
+				<section id="vid_seg_binary_column_major">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_seg_binary_column_major.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="266" src="https://www.youtube.com/embed/W_9LKV7CADs?playlist=W_9LKV7CADs&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br><br>
+				Another problem with this straightforward 3D flattening is that the number of starts tokens increases
+				linearly with <em>N</em> and becomes impractical for <em>N > 5</em>.
+
+
+				<h3 id="tac">Time-As-Class (TAC)</h3>
+				These issues can be largely resolved by combining the temporal dimension with class IDs so that every
+				possible combination of class IDs across the video frames is considered a separate class.
+				<br>
+				Following are the TAC classes for both binary and multi-class cases with <em>N=2</em> and <em>N=3</em>,
+				where <em>bkg</em> refers to background while <em>ips</em> and <em>dif</em> are the two classes of cells
+				in the IPSC dataset:
+				<br><img src="tac.jpg" alt="TAC" style="width:70%;"><br>
+				<br>
+				Due to this combinatorial approach, the total number of TAC tokens becomes <em>(C+1)<sup>N</sup>-1</em>,
+				where <em>C</em> is the number of foreground classes.
+				Even though this increases exponentially with <em>N</em>, the small exponent bases of 2 and 3 for binary
+				and multi-class cases enable the vocabulary size to remain practical for up to <em>N=12</em> and
+				<em>N=9</em> respectively.
+				This is helped by the fact that the number of starts tokens now becomes independent of <em>N</em> since
+				the 3D video mask with <em>C</em> classes has effectively been collapsed into a 2D mask with
+				<em>(C+1)<sup>N</sup>-1</em> classes.
+				<br>
+				Following are visualizations for TAC tokenization for both <em>N=2</em> and <em>N=3</em>.
+				The two masks on the top right are the TAC masks before and after subsampling, having respective
+				resolutions of 640 x 640 and 80 x 80.
+				<br>
+				Binary mask with <em>N=2</em> (TAC classes = 3)
+				<br>
+				<section id="vid_seg_binary_tac">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_seg_binary_tac.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="400" src="https://www.youtube.com/embed/pf5kpMfFtMQ?playlist=pf5kpMfFtMQ&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br>
+				<br>
+
+				Binary mask with <em>N=3</em> (TAC classes = 7)
+				<br>
+				<section id="vid_seg_binary_tac_len_3">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_seg_binary_tac_len_3.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="320" src="https://www.youtube.com/embed/M6h1QFKbSJ8?playlist=M6h1QFKbSJ8&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br><br>
+
+				Multi-Class mask with <em>N=2</em> (TAC classes = 8)
+				<br>
+				<section id="vid_seg_multi_class_tac">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_seg_multi_class_tac.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="400" src="https://www.youtube.com/embed/dTQ9K98qruE?playlist=dTQ9K98qruE&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br><br>
+
+				Multi-class mask with <em>N=3</em> (TAC classes = 26)
+				<br>
+				<section id="vid_seg_multi_class_tac_len_3">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_seg_multi_class_tac_len_3.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="320" src="https://www.youtube.com/embed/vB76TIzKux8?playlist=vB76TIzKux8&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br><br>
+
+				<h3 id="ltac">Length-and-Time-As-Class (LTAC)</h3>
+				TAC and LAC tokenization techniques can be combined to represent each run with only 2 tokens for video
+				masks too.
+				However, the number of LTAC tokens = <em>S*(C+1)<sup>N</sup>-1</em> becomes impractical for <em>N >
+					8</em> and <em>N > 5</em> respectively for binary and multi-class cases.
+				Following are visualizations of LTAC tokenization for both cases with <em>N=2</em>.
+
+				<br>
+				<section id="vid_seg_binary_ltac">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_seg_binary_ltac.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="400" src="https://www.youtube.com/embed/VY0NDi7lglU?playlist=VY0NDi7lglU&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br>
+
+				<br>
+				<section id="vid_seg_multi_class_ltac">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/vid_seg_multi_class_ltac.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<!-- <iframe width="800" height="400" src="https://www.youtube.com/embed/pHItuKoD7rI?playlist=pHItuKoD7rI&loop=1" frameborder="0" allowfullscreen></iframe> -->
+				<br>
+
+				<h3 id="cw">Class-wise Tokenization</h3>
+				The problem of exponential blowup in the vocabulary size <em>V</em> required for TAC and LTAC
+				tokenization schemes when the number of classes becomes high (e.g. <em>C=80</em> in COCO) can be
+				ameliorated by decoupling the class ID from the RLE sequence so that the latter is composed only of
+				starts and lengths.
+				This can be achieved by generating RLE tokens for the binary mask corresponding to each class separately
+				and then concatenating these RLE sequences, separated by the respective class tokens to mark the end of
+				each sequence.
+				The class tokens therefore serve the dual purpose of separating the RLE sequences for the different
+				classes and specifying the classes themselves.
+				In this way, the number of classes <em>C</em> for TAC and LTAC vocabulary sizes are always fixed at 2
+				irrespective of the actual number of classes in the dataset.
+				<br>
+				On the flip side, this representation at least partially nullifies the advantage of small quantum that
+				RLE provides as far as classification accuracy is concerned.
+				When each run is classified separately, even if a few of them are misclassified, it does not affect the
+				overall classification accuracy greatly.
+				However, when all the runs corresponding to a class are classified by a single token, an error in the
+				latter causes all of those runs to become misclassified.
+				Related to this is the fact that the class tokens are greatly outweighed by the coordinate tokens since
+				there are anywhere from a few tens to a few hundreds of coordinate tokens for every class token.
+				This last problem needs to be handled by downweighing the coordinate tokens so that all the coordinate
+				tokens combined have about the same weightage as the single class token.
+
+				<h3 id="iw">Instance-wise Tokenization</h3>
+				If object instance information is available, RLE sequences can instead be generated for the binary masks
+				corresponding to each object and these sequences can again concatenated, separated by the respective
+				class tokens, as above.
+				This representation allows us to perform instance segmentation in addition to semantic segmentation and
+				therefore achieve full video panoptic segmentation.
+				This also partially solves the problem of weight imbalance between coordinate and class tokens because,
+				subject to the number and size of objects in the dataset, the number of runs required to represent each
+				object is usually much smaller than those needed to represent all the pixels belonging to each class.
+				<br>
+				Following is an example of this instance-wise tokenization:
+				<br>
+				<section id="seg_iw">
+					<div class="row">
+						<div class="col-xs-12">
+							<video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
+								<source src="videos/seg_iw.mp4" type="video/mp4">
+							</video>
+						</div>
+					</div>
+				</section>
+				<br>
+				This idea occured to me very late in the development of this project and I have only implemented and
+				tested it for static segmentation so far.
+				Early results have shown it to be comparable to the other tokenization schemes in terms of semantic
+				segmentation performance.
+				However, its instance segmentation performance does not compare favourably with object detection models,
+				mainly because of the low resolution of the mask.
+				Training with sufficiently high batch sizes is currently only possible with <em>S=80</em> and
+				<em>S=128</em> using respective image sizes of $I=640$ and $I=1024$.
+				Given the high resolution of the IPSC images (Table \ref{tab_ipsc_stats}), this requires the original
+				masks to be downsampled by a factor of anywhere from 10 to 50 which is far too large to be able to
+				extract spatially accurate bounding boxes.
+				I have trained a couple of models with <em>S=512</em>and <em>S=640</em> too but I had to use batch sizes
+				that are too small to train these successfully.
+				As a result, these models underperform in terms of both semantic and instance segmentation.
+				I have left further exploration of these tokenization schemes as part of future work when more GPU
+				memory is available.
+
+
+				<h2 id="arch">Architectures</h2>
+
+				<h3 id="img_arch">Static Image Input</h3>
+				Pix2Seq supports two backbone architectures - ResNet-50 and VIT - each with three input sizes - 640 x
+				640, 1024 x 1024 and 1333 x 1333.
+				I have only worked with the smallest version - 640 x 640 ResNet-50 - so as to maximize <em>N</em> with
+				the 24GB GPU memory available to me.
+				The network itself has a transformer based encoder-decoder architecture where the encoder employers only
+				self-attention with image features while the autoregressive decoder has both self-attention with
+				sequence features and cross-attention between sequence and image features.
+				<br>
+				<h4 id="img_enc">Encoder</h4>
+				The encoder takes the 640 x 640 RGB image as input and applies multi-headed self-attention to convert it
+				into 400 x 256 features.
+				This diagram summarizes the encoder architecture:
+				<br>
+				<br><img src="image encoder resnet inv.bmp" alt="Image Encoder" style="width:50%;"><br>
+				<br>
+				Here, <em>B</em> is the batch size and the <em>Flatten Feat</em> module refers to the spatial flatenning
+				of the 20 x 20 feature maps from the ResNet-50 backbone into 1D feature vectors of size 400.
+				The <em>Self MHA x 6</em> module refers to the multi-headed attention module that applies self-attention
+				to the image features which is repeated 6 times.
+
+				<h4 id="img_dec">Decoder</h4>
+				The decoder takes the 400 x 256 image features from the encoder along with the sequence tokens.
+				It then applies multi-headed self-attention to the sequence embedding features followed by
+				cross-attention between the sequence and image features. This self+cross MHA module is also repeated 6
+				times like the encoder.
+				<br>
+				This diagram summarizes the decoder architecture:
+				<br><img src="image decoder inv.bmp" alt="Image Decoder" style="width:50%;"><br>
+
+				<h3 id="vid_arch">Video Input</h3>
+				As mentioned before, I wanted to make as few changes to this baseline architecture as possible in order
+				to be able to use most of the pre-trained weights.
+				I have come up with three ways to adapt it for processing videos that differ in the stage of the
+				pipeline at which the features corresponding to individual video frames are fused together.
+
+
+				<h4 id="early_fusion">Early Fusion</h4>
+				This method replaces the ResNet-50 backbone with a video-specific backbone such as the
+
+				<a href="https://arxiv.org/abs/2106.13230">Video Swin Transformer</a>
+				or
+				<a href="https://arxiv.org/abs/1812.03982">3D-ResNet</a>
+				so that the feature fusion happens within the backbone itself.
+				I have only experimented with Video Swin Transformer so far.
+
+				<br><img src="video encoder swin inv.bmp" alt="Early-Fusion" style="width:50%;"><br>
+
+				This method only changes the number of backbone feature maps from 2048 to 768 while the rest of the
+				pipeline remains unchanged.
+				This means that we cannot use pretrained weights only for the projection MLP that projects the flattened
+				backbone features to 400 x 256.
+				Of course, we also lose the pretrained weights for the backbone itself but the video swin transformer
+				implementation I am using comes with its own weights which seem to work well enough.
+
+				<h4 id="mid_fusion">Middle Fusion</h4>
+				Here, we first flatten the temporal dimension along the batch dimension to replace <em>B</em> with
+				<em>B*N</em> images and feature maps while leaving the rest of the encoder pipeline unchanged so that
+				all of the operations are performed to each one of the video frames independently.
+				<br><img src="video encoder middle inv.bmp" alt="Middle-Fusion" style="width:50%;"><br>
+				Once we have the BN x 400 x 256 output from the self-MHA module, we unflatten the temporal dimension to
+				separate out the 400 x 256 features for each one of the <em>N</em> video frames.
+				We then apply pairwise compositional cross-attention to the video frames.
+				This means that we apply cross-attention first between the features of images 1 and 2, then between the
+				output of this operation and image 3 features, then between the output of this operation and image 4
+				features and so on.
+				<br><img src="cross_mha inv.bmp" alt="Middle-Fusion Cross-MHA" style="width:70%;"><br>
+				This method allows us to use all the pretrained weights but we have to learn the compositional cross-MHA
+				weights from scratch.
+				This can sometimes lead to a bit of instability during training especially for larger values of
+				<em>N</em> though early results do indicate that this one has the best performance among the three
+				fusion methods.
+
+				<h4 id="late_fusion">Late Fusion</h4>
+
+				This is identical to middle-fusion as far as the generating the BN x 400 x 2048 backbone features after
+				which the temporal dimension is unflattened to separate out frame-specific features. 3-D position
+				embedding is then added to these to encode information about the position of each frame within the
+				video.
+				The features for all the frames in each video are then concatenated together to create a feature map of
+				size B x 400N x 2048 which is processed normally for the remainder of the encoder pipeline except that
+				now we have <em>400*N</em> features instead of <em>400</em>.
+				<br>
+				<br><img src="video encoder late inv.bmp" alt="Late-Fusion Encoder" style="width:70%;"><br>
+				<br>
+				Each of these <em>400*N</em> image features is then cross-attended with each of the 500 sequence
+				features in the decoder so that every single frame is directly able to attend to every single output
+				token.
+				<br>
+				<br><img src="video decoder late inv.bmp" alt="Late-Fusion Decoder" style="width:60%;"><br>
+				<br>
+
+				<h2 id="results">Results</h2>
+				<br>
+				<h3 id="training">Training</h2>
+					I performed most of the training on three GPU servers, each with $2 \times$ Geforce RTX 3090 24GB
+					GPUs.
+					Some of the models were also trained on a fourth GPU server with $3 \times$ Geforce GTX 1080Ti 11GB
+					GPUs.
+					A fifth GPU server with a Geforce RTX 3090 24GB and a Geforce RTX 3060 12GB was used for inference.
+					<br>
+					Pix2Seq codebase does not support performing validation as part of the training run.
+					While I did add support for this, I found that it not only slowed down training significantly, but
+					also caused random crashes due to running out of GPU memory.
+					As a result, I created a remote validation system where the inference server periodically queries
+					the training server for new checkpoints and runs inference on the latest checkpoint thus found.
+					The time period between successive queries is two hours or the inference time, whichever is more.
+					Since inference requires much less GPU memory than training, it is possible to simultaneously
+					perform validation for multiple training runs on the same inference server.
+					<br>
+					A few models were trained in a distributed manner or all three RTX 3090 servers to be able to use
+					the combined 144 GB of GPU memory.
+					It would have been extremely beneficial to be able to use all the $144$ GB GPU memory for more of
+					the models, especially on larger datasets like animal detection and UA-DETRAC.
+					However, the overhead of distributed training was so high due to relatively slow network connections
+					that the GPU usage during these runs was $< 50\%$ nearly the entire time, and the GPUs spent a good
+						fraction of that time idling as shown in this snapshot video, combining nvtop and htop: <br>
+						<br>
+						<section id="dist_training_inefficiency">
+							<div class="row">
+								<div class="col-xs-12">
+									<video style='border: 1px solid #fff;' width="600" controls
+										class="img img-responsive">
+										<source src="videos/dist_training_inefficiency.mp4" type="video/mp4">
+									</video>
+								</div>
+							</div>
+						</section>
+						<br>
+						<br>
+						This in turn extended the training time significantly, often to several weeks, and made it
+						impracticable for more than a few models.
+
+						<script type="text/javascript">
+							var m = "Last updated: " + document.lastModified;
+							var p = m.length;
+							document.writeln("<center>");
+							document.write(m.substring(p, 0));
+							document.writeln("</center>");
+						</script>
+
+						<br>
+
+			</div>
+		</div>
+		<!-- /.row -->
 	</div>
-</div>
-</section>
-<br><br>
+	<!-- /.container -->
 
-Following is an example from the
-<a href="https://arxiv.org/abs/2305.14575">IPSC</a>
-dataset with <em>N=2</em> and <em>frame gap=5</em>, showing multiple classes:
-<br><br>
-<section id="vid_det_token_vis_ipsc">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_dets_ipsc_25_len_2.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<br><br>
-
-Following is another example from the same dataset with <em>N=3</em> and <em>frame gap=5</em>, showing multiple classes as well as cell-fusion:
-<br><br>
-</section>
-<section id="vid_det_token_vis_ipsc_len_3">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_dets_ipsc_5_len_3.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<br><br>
-
-
-<h2 id="sem_seg">Semantic Segmentation</h2>
-<h3 id="rle">Run Length Encoding (RLE)</h3>
-I have chosen to tokenize semantic segmentation masks using the
-<a href="https://ccshenyltw.medium.com/run-length-encode-and-decode-a33383142e6b">run-length encoding (RLE)</a>
-representation.
-<br>
-This is a lossless encoding method that flattens the segmentation mask into a vector and represents it as a sequence of runs.
-<br>
-A run is a continuous sequence of non-zero values that can be represented by a pair of values - <em>start</em>, <em>length</em> - where <em>start</em> is the index of the first pixel in the sequence and <em>length</em> is the number of pixels in the sequence.
-<br>
-A binary segmentation mask can thus be represented by a sequence of these pairs:
-<br><img src="rle_bin.jpg" alt="Binary RLE" style="width:40%;"><br>
-while a multi-class mask would need a sequence of triplets since each run would also have the class ID:
-<br><img src="rle_mc.jpg" alt="Multi-Class RLE" style="width:60%;"><br>
-
-I also considered alternative representations including
-<a href="https://arxiv.org/abs/1803.09693">polygons</a>
-and
-<a href="https://arxiv.org/abs/1907.11821">quadtrees</a>
-but statistical tests showed that all the representations use roughly the same number of tokens and RLE is much easier to implement, especially when generalizing to multiclass and video segmentations.
-RLE is also likely to be more robust to noisy tokens during mask reconstruction at inference since a single run, which forms the geometrical unit of RLE tokenization, has a much smaller impact on the overall mask quality than a polygon or quadtree.
-
-<h3 id="seg_token">Tokenization</h3>
-<p>
-I have determined experimentally that, like most transformer-based language models, Pix2Seq is very difficult to train from scratch on the relatively small datasets that I am working with.
-Therefore, we want to be able to use as much of the pre-trained weights as possible, which requires that the architecture is modified as little as possible.
-Specifically, there are a couple of architectural constraints that we need to consider – the size of the vocabulary and the maximum sequence length.
-</p>
-<p>
-Out of the box, Pix2Seq has a maximum sequence length of 512 and a vocabulary size of 3K for the object detection model though the multi-task version supports vocabulary sizes upto 32K.
-Choosing how to tokenize RLE involves a trade-off between these two constraints, where one can be decreased at the cost of increasing the other.
-Also, both the training time and GPU memory requirement increase when either goes up but this increase is  more pronounced for the maximum sequence length.
-Hence, my overall objective was to keep the RLE sequence as short as possible while allowing the number of required tokens to increase up to 32K.
-I have experimented with RLE sequence lengths up to 4096 and vocabulary sizes up to 28K and they seem to work.
-</p>
-<p>
-Let us assume that we have an <em>S x S</em> segmentation mask.
-Now, if we use the conventional representation of flattening the mask into a 1D vector, we can use a single token to represent the starts but in this case we would need <em>S<sup>2</sup></em> different tokens for the start indices.
-Alternately, we can skip the flattening and just use the 2D coordinates to represent the start of each run in which case we need only <em>S</em> start tokens but now we would need 3 tokens to represent each run
-As mentioned above, reducing the total number of tokens in the sequence seems to be more important than reducing the size of the vocabulary so I have been working with the flattened version.
-</p>
-<p>
-Further, we have the option to share the same set of tokens for both starts and lengths since the lengths can theoretically be as large as the starts when a single run covers the entire mask.
-However, very few runs extend across multiple rows in practice so I decided to use separate tokens for length and imposed a limit of <em>S</em> on the maximum length that a run can have.
-Runs that exceed <em>S</em> can be split into multiple runs.
-For example with <em>S=80</em>, an overlong run <em>(300, 125)</em> can be split into two runs <em>(300, 80)</em> and <em>(380,45)</em>.
-In theory, this can increase the total number of runs (and therefore the maximum sequence length) dramatically but, as mentioned above, it is very rare for runs to extend across multiple rows so it does not matter much in practice.
-</p>
-
-<h4 id="slide_win">Sliding Windows</h4>
-<p>
-I collected statistics on the length of the RLE sequence required to represent segmentation masks for full images over the entire IPSC dataset.
-This turned out to be well over 512 for many images even when they were resized down to 320 x 320, which itself reduced the resolution of several IPSC sequences by a factor of more than 10.
-I therefore decided to train the model on smaller patches extracted from those images in a sliding window manner instead of the full images directly.
-This is similar to how I handled over-large images in my
-<a href="https://ieeexplore.ieee.org/document/9063496">river ice segmentation paper</a>:
-</p>
-<br><br>
-<section id="sliding_window_patches">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/sliding_window_patches_5.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="600" height="400" src="https://www.youtube.com/embed/4b384fsmFHE?playlist=4b384fsmFHE&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br><br>
-<p>
-I found empirically that patch dimensions ranging from from 1/4 to 1/8 of the full image are small enough to produce RLE sequences of suitable sizes as long as the masks themselves are subsampled to between 80 x 80 and 160 x 160.
-I am using the smallest version of the Pix2Seq architecture which takes 640 x 640 images as input which gave the target size for these patches.
-In order for the 640 x 640 patches to be 1/4 of the size of the full image, I resized the images to 2560 x 2560 which is also large enough so that we do not lose much resolution in most of the IPSC sequences.
-</p>
-<p>
-I then subsampled the 640 x 640 masks down to either 80 x 80 or 160 x 160 and generated the RLE training data using these. 
-I also applied all of the patch dataset augmentation techniques from the river ice segmentation paper including random strides smaller than <em>S</em> to have overlapping patches, and applying random rotation along with horizontal and vertical flipping to the patches thus generated.
-</p>
-
-
-<h4 id="lac">Lengths-As-Class (LAC)</h4>
-As mentioned before, multi-class segmentation masks require 3 tokens per run since we need an extra token for the class ID.
-This can unnecessarily increase the sequence length so we can go back to using 2 tokens per run by combining the length and class tokens into a single composite token that represents both.
-<br>
-This can be done by considering the length as classes too, whereby each unique combination of lengths and class IDs corresponds to a separate class so that the total number of classes is the product of the maximum run length (i.e. <em>S</em>) and the number of classes.
-The first <em>S</em> LAC tokens then correspond to runs of class 1, next <em>S</em> tokens correspond to class 2 and so on.
-<br>
-The IPSC dataset has 2 classes so that, with <em>S=80</em>, we get the number of starts tokens = 80*80 = 6400, number of LAC tokens = 80*2 = 160 and vocabulary size = 6400 + 160 = 6560.
-
-<h4 id="seg_vis">Visualization</h4>
-Following are some visualizations of the semantic segmentation tokenization process.
-<br>
-
-Binary Mask with Row-Major Flattening:
-<br>
-<section id="seg_binary_row_major">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/seg_binary_row_major.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="450" src="https://www.youtube.com/embed/bjKni--8VDI?playlist=bjKni--8VDI&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br><br>
-
-Binary mask with column-major flattening:
-<br>
-<section id="seg_binary_column_major">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/seg_binary_column_major.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="450" src="https://www.youtube.com/embed/jrTzlXGBYSI?playlist=jrTzlXGBYSI&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br><br>
-
-Multi-class mask with separate class tokens:
-<br>
-<section id="seg_multi_class">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/seg_multi_class.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="450" src="https://www.youtube.com/embed/3ghjWGLjL9I?playlist=3ghjWGLjL9I&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br><br>
-
-Multi-class mask with LAC tokens:
-<br>
-<section id="seg_lac">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/seg_lac.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="266" src="https://www.youtube.com/embed/CUKKrxjJl2A?playlist=CUKKrxjJl2A&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br><br>
-
-<h2 id="vid_seg">Video Segmentation</h2>
-A straightforward extension of this idea to perform semantic segmentation on videos would involve flattening the <em>N x S x S</em> 3D mask into a 1D vector of size N*S<sup>2</sup> using either row-major or column-major ordering
-<br>
-Row-major or C-ordering (3D-C) results in the runs for individual images in the video simply getting concatenated together, i.e. all the runs for the first image come together in a sequence, followed by the runs for the second image and so on.
-This does not account for spatiotemporal consistencies in the masks since the runs corresponding to the same physical object from different images are completely unrelated as shown in the following visualizations for <em>N=2</em>:
-<br>
-<section id="vid_seg_binary_row_major">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_seg_binary_row_major.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="266" src="https://www.youtube.com/embed/LG1ukJPF5ZQ?playlist=LG1ukJPF5ZQ&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br><br>
-
-Column-major or Fortran ordering (3D-F) partially accounts for spatiotemporal mask consistency but has large numbers of very short runs due to small offsets in the mask between consecutive frames.
-This not only significantly increases the sequence length but the very short, often unit sized, runs are also likely to be difficult to train on.
-<br>
-<section id="vid_seg_binary_column_major">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_seg_binary_column_major.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="266" src="https://www.youtube.com/embed/W_9LKV7CADs?playlist=W_9LKV7CADs&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br><br>
-Another problem with this straightforward 3D flattening is that the number of starts tokens increases linearly with <em>N</em> and becomes impractical for <em>N > 5</em>.
-
-
-<h3 id="tac">Time-As-Class (TAC)</h3>
-These issues can be largely resolved by combining the temporal dimension with class IDs so that every possible combination of class IDs across the video frames is considered a separate class.
-<br>
-Following are the TAC classes for both binary and multi-class cases with <em>N=2</em> and <em>N=3</em>, where <em>bkg</em> refers to background while <em>ips</em> and <em>dif</em> are the two classes of cells in the IPSC dataset:
-<br><img src="tac.jpg" alt="TAC" style="width:70%;"><br>
-<br>
-Due to this combinatorial approach, the total number of TAC tokens becomes <em>(C+1)<sup>N</sup>-1</em>, where <em>C</em> is the number of foreground classes.
-Even though this increases exponentially with <em>N</em>, the small exponent bases of 2 and 3 for binary and multi-class cases enable the vocabulary size to remain practical for up to <em>N=12</em> and <em>N=9</em> respectively.
-This is helped by the fact that the number of starts tokens now becomes independent of <em>N</em> since the 3D video mask with <em>C</em> classes has effectively been collapsed into a 2D mask with <em>(C+1)<sup>N</sup>-1</em> classes.
-<br>
-Following are visualizations for TAC tokenization for both <em>N=2</em> and <em>N=3</em>.
-The two masks on the top right are the TAC masks before and after subsampling, having respective resolutions of 640 x 640 and 80 x 80.
-<br>
-Binary mask with <em>N=2</em> (TAC classes = 3)
-<br>
-<section id="vid_seg_binary_tac">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_seg_binary_tac.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="400" src="https://www.youtube.com/embed/pf5kpMfFtMQ?playlist=pf5kpMfFtMQ&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br>
-<br>
-
-Binary mask with <em>N=3</em> (TAC classes = 7)
-<br>
-<section id="vid_seg_binary_tac_len_3">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_seg_binary_tac_len_3.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="320" src="https://www.youtube.com/embed/M6h1QFKbSJ8?playlist=M6h1QFKbSJ8&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br><br>
-
-Multi-Class mask with <em>N=2</em> (TAC classes = 8)
-<br>
-<section id="vid_seg_multi_class_tac">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_seg_multi_class_tac.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="400" src="https://www.youtube.com/embed/dTQ9K98qruE?playlist=dTQ9K98qruE&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br><br>
-
-Multi-class mask with <em>N=3</em> (TAC classes = 26)
-<br>
-<section id="vid_seg_multi_class_tac_len_3">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_seg_multi_class_tac_len_3.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="320" src="https://www.youtube.com/embed/vB76TIzKux8?playlist=vB76TIzKux8&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br><br>
-
-<h3 id="ltac">Length-and-Time-As-Class (LTAC)</h3>
-TAC and LAC tokenization techniques can be combined to represent each run with only 2 tokens for video masks too.
-However, the number of LTAC tokens = <em>S*(C+1)<sup>N</sup>-1</em> becomes impractical for <em>N > 8</em> and <em>N > 5</em> respectively for binary and multi-class cases.
-Following are visualizations of LTAC tokenization for both cases with <em>N=2</em>.
-
-<br>
-<section id="vid_seg_binary_ltac">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_seg_binary_ltac.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="400" src="https://www.youtube.com/embed/VY0NDi7lglU?playlist=VY0NDi7lglU&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br>
-
-<br>
-<section id="vid_seg_multi_class_ltac">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/vid_seg_multi_class_ltac.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<!-- <iframe width="800" height="400" src="https://www.youtube.com/embed/pHItuKoD7rI?playlist=pHItuKoD7rI&loop=1" frameborder="0" allowfullscreen></iframe> -->
-<br>
-
-<h3 id="cw">Class-wise Tokenization</h3>
-The problem of exponential blowup in the vocabulary size <em>V</em> required for TAC and LTAC tokenization schemes when the number of classes becomes high (e.g. <em>C=80</em> in COCO) can be ameliorated by decoupling the class ID from the RLE sequence so that the latter is composed only of starts and lengths.
-This can be achieved by generating RLE tokens for the binary mask corresponding to each class separately and then concatenating these RLE sequences, separated by the respective class tokens to mark the end of each sequence.
-The class tokens therefore serve the dual purpose of separating the RLE sequences for the different classes and specifying the classes themselves.
-In this way, the number of classes <em>C</em> for TAC and LTAC vocabulary sizes are always fixed at 2 irrespective of the actual number of classes in the dataset.
-<br>
-On the flip side, this representation at least partially nullifies the advantage of small quantum that RLE provides as far as classification accuracy is concerned.
-When each run is classified separately, even if a few of them are misclassified, it does not affect the overall classification accuracy greatly.
-However, when all the runs corresponding to a class are classified by a single token, an error in the latter causes all of those runs to become misclassified.
-Related to this is the fact that the class tokens are greatly outweighed by the coordinate tokens since there are anywhere from a few tens to a few hundreds of coordinate tokens for every class token.
-This last problem needs to be handled by downweighing the coordinate tokens so that all the coordinate tokens combined have about the same weightage as the single class token.
-
-<h3 id="iw">Instance-wise Tokenization</h3>
-If object instance information is available, RLE sequences can instead be generated for the binary masks corresponding to each object and these sequences can again concatenated, separated by the respective class tokens, as above.
-This representation allows us to perform instance segmentation in addition to semantic segmentation and therefore achieve full video panoptic segmentation.
-This also partially solves the problem of weight imbalance between coordinate and class tokens because, subject to the number and size of objects in the dataset, the number of runs required to represent each object is usually much smaller than those needed to represent all the pixels belonging to each class.
-<br>
-Following is an example of this instance-wise tokenization:
-<br>
-<section id="seg_iw">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/seg_iw.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<br>
-This idea occured to me very late in the development of this project and I have only implemented and tested it for static segmentation so far.
-Early results have shown it to be comparable to the other tokenization schemes in terms of semantic segmentation performance.
-However, its instance segmentation performance does not compare favourably with object detection models, mainly because of the low resolution of the mask.
-Training with sufficiently high batch sizes is currently only possible with <em>S=80</em> and <em>S=128</em> using respective image sizes of $I=640$ and $I=1024$.
-Given the high resolution of the IPSC images (Table \ref{tab_ipsc_stats}), this requires the original masks to be downsampled by a factor of anywhere from 10 to 50 which is far too large to be able to extract spatially accurate bounding boxes.
-I have trained a couple of models with <em>S=512</em>and <em>S=640</em> too but I had to use batch sizes that are too small to train these successfully.
-As a result, these models underperform in terms of both semantic and instance segmentation.
-I have left further exploration of these tokenization schemes as part of future work when more GPU memory is available.
-
-
-<h2 id="arch">Architectures</h2>
-
-<h3 id="img_arch">Static Image Input</h3>
-Pix2Seq supports two backbone architectures - ResNet-50 and VIT - each with three input sizes - 640 x 640, 1024 x 1024 and 1333 x 1333.
-I have only worked with the smallest version - 640 x 640 ResNet-50 - so as to maximize <em>N</em> with the 24GB GPU memory available to me.
-The network itself has a transformer based encoder-decoder architecture where the encoder employers only self-attention with image features while the autoregressive decoder has both self-attention with sequence features and cross-attention between sequence and image features.
-<br>
-<h4 id="img_enc">Encoder</h4>
-The encoder takes the 640 x 640 RGB image as input and applies multi-headed self-attention to convert it into 400 x 256  features.
-This diagram summarizes the encoder architecture:
-<br>
-<br><img src="image encoder resnet inv.bmp" alt="Image Encoder" style="width:50%;"><br>
-<br>
-Here, <em>B</em> is the batch size and the <em>Flatten Feat</em> module refers to the spatial flatenning of the 20 x 20 feature maps from the ResNet-50 backbone into 1D feature vectors of size 400.
-The <em>Self MHA x 6</em> module refers to the multi-headed attention module that applies self-attention to the image features which is repeated 6 times.
-
-<h4 id="img_dec">Decoder</h4>
-The decoder takes the 400 x 256 image features from the encoder along with the sequence tokens.
-It then applies multi-headed self-attention to the sequence embedding features followed by cross-attention between the sequence and image features. This self+cross MHA module is also repeated 6 times like the encoder.
-<br>
-This diagram summarizes the decoder architecture:
-<br><img src="image decoder inv.bmp" alt="Image Decoder" style="width:50%;"><br>
-
-<h3 id="vid_arch">Video Input</h3>
-As mentioned before, I wanted to make as few changes to this baseline architecture as possible in order to be able to use most of the pre-trained weights.
-I have come up with three ways to adapt it for processing videos that differ in the stage of the pipeline at which the features corresponding to individual video frames are fused together.
-
-
-<h4 id="early_fusion">Early Fusion</h4>
-This method replaces the ResNet-50 backbone with a video-specific backbone such as the
-
-<a href="https://arxiv.org/abs/2106.13230">Video Swin Transformer</a>
-or
-<a href="https://arxiv.org/abs/1812.03982">3D-ResNet</a>
-so that the feature fusion happens within the backbone itself.
-I have only experimented with Video Swin Transformer so far.
-
-<br><img src="video encoder swin inv.bmp" alt="Early-Fusion" style="width:50%;"><br>
-
-This method only changes the number of backbone feature maps from 2048 to 768 while the rest of the pipeline remains unchanged. 
-This means that we cannot use pretrained weights only for the projection MLP that projects the flattened backbone features to 400 x 256.
-Of course, we also lose the pretrained weights for the backbone itself but the video swin transformer implementation I am using comes with its own weights which seem to work well enough.
-
-<h4 id="mid_fusion">Middle Fusion</h4>
-Here, we first flatten the temporal dimension along the batch dimension to replace <em>B</em> with  <em>B*N</em> images and feature maps while leaving the rest of the encoder pipeline unchanged so that all of the operations are performed to each one of the video frames independently.
-<br><img src="video encoder middle inv.bmp" alt="Middle-Fusion" style="width:50%;"><br>
-Once we have the BN x 400 x 256 output from the self-MHA module, we unflatten the temporal dimension to separate out the 400 x 256 features for each one of the <em>N</em> video frames.
-We then apply pairwise compositional cross-attention to the video frames.
-This means that we apply cross-attention first between the features of images 1 and 2, then between the output of this operation and image 3 features, then between the output of this operation and image 4 features and so on.
-<br><img src="cross_mha inv.bmp" alt="Middle-Fusion Cross-MHA" style="width:70%;"><br>
-This method allows us to use all the pretrained weights but we have to learn the compositional cross-MHA weights from scratch.
-This can sometimes lead to a bit of instability during training especially for larger values of <em>N</em> though early results do indicate that this one has the best performance among the three fusion methods.
-
-<h4 id="late_fusion">Late Fusion</h4>
-
-This is identical to middle-fusion as far as the generating the BN x 400 x 2048  backbone features after which the temporal dimension is unflattened to separate out frame-specific features. 3-D position embedding is then added to these to encode information about the position of each frame within the video.
-The features for all the frames in each video are then concatenated together to create a feature map of size B x 400N x 2048 which is processed normally for the remainder of the encoder pipeline except that now we have <em>400*N</em> features instead of <em>400</em>.
-<br>
-<br><img src="video encoder late inv.bmp" alt="Late-Fusion Encoder" style="width:70%;"><br>
-<br>
-Each of these <em>400*N</em> image features is then cross-attended with each of the 500 sequence features in the decoder so that every single frame is directly able to attend to every single output token.
-<br>
-<br><img src="video decoder late inv.bmp" alt="Late-Fusion Decoder" style="width:60%;"><br>
-<br>
-
-<h2 id="results">Results</h2>
-<br>
-<h3 id="training">Training</h2>
-I performed most of the training on three GPU servers, each with $2 \times$ Geforce RTX 3090 24GB GPUs.
-Some of the models were also trained on a fourth GPU server with $3 \times$ Geforce GTX 1080Ti 11GB GPUs.
-A fifth GPU server with a Geforce RTX 3090 24GB and a Geforce RTX 3060 12GB was used for inference.
-<br>
-Pix2Seq codebase does not support performing validation as part of the training run.
-While I did add support for this, I found that it not only slowed down training significantly, but also caused random crashes due to running out of GPU memory.
-As a result, I created a remote validation system where the inference server periodically queries the training server for new checkpoints and runs inference on the latest checkpoint thus found.
-The time period between successive queries is two hours or the inference time, whichever is more.
-Since inference requires much less GPU memory than training, it is possible to simultaneously perform validation for multiple training runs on the same inference server.
-<br>
-A few models were trained in a distributed manner or all three RTX 3090 servers to be able to use the combined 144 GB of GPU memory.
-It would have been extremely beneficial to be able to use all the $144$ GB GPU memory for more of the models, especially on larger datasets like animal detection and UA-DETRAC.
-However, the overhead of distributed training was so high due to relatively slow network connections that the GPU usage during these runs was $< 50\%$ nearly the entire time, and the GPUs spent a good fraction of that time  idling as shown in this snapshot video, combining nvtop and htop:
-<br>
-<br>
-<section id="dist_training_inefficiency">
-<div class="row">
-	<div class="col-xs-12">
-	    <video style='border: 1px solid #fff;' width="600" controls class="img img-responsive">
-	        <source src="videos/dist_training_inefficiency.mp4" type="video/mp4">
-	    </video>
-	</div>
-</div>
-</section>
-<br>
-<br>
-This in turn extended the training time significantly, often to several weeks, and made it impracticable for more than a few models.
-
-<script type="text/javascript">
-var m = "Last updated: " + document.lastModified;
-var p = m.length;
-document.writeln("<center>");
-document.write(m.substring(p, 0));
-document.writeln("</center>");
-</script>
-
-<br>
-
-</div>
-</div>
-<!-- /.row -->
-</div>
-<!-- /.container -->
-	
 </body>
+
 </html>
