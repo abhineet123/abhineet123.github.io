@@ -1,10 +1,10 @@
-<img src="pics/ualberta.png" alt="University of Alberta" width="300" style="float: left;">
-<img src="pics/ahs.png" alt="Alberta Health Services" width="300" style="float: right;">
+<img src="pics/ualberta.png" alt="University of Alberta" width="200" style="float: left;">
+<img src="pics/ahs.png" alt="Alberta Health Services" width="200" style="float: right;">
 <div style="clear: both;"></div>
 
 <img src="pics/self_20190929_150806.jpg" width="600" style="display: block; margin: 0 auto;">
 <br>
-<img src="pics/email_addr.jpg" width="300" style="display: block; margin: 0 auto;">
+<img src="pics/email_addr.jpg" width="200" style="display: block; margin: 0 auto;">
 <br>
 
 I am a postdoctoral researcher working with
