@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>MTF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+    <!-- Optional Bootstrap theme -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap-theme.min.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+
+    <style>
+    body {
+        padding-top: 70px;
+        /* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
+    }
+        .navbar-brand > img {
+          max-height: 100%;
+          height: 100%;
+          -o-object-fit: contain;
+          object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+
+    <script>
+        $(document).ready(function(){
+                $('#nav').load('./nav.html', function() {
+                        var currentFile = window.location.pathname.split("/").pop();
+                        $('ul.nav > li > a[href="' + currentFile + '"]').parent().addClass('active');
+                    });
+        });
+    </script>
+
+    <div id="nav">
+    </div>
+
+    <!-- Page Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <h1>Modular Tracking Framework</h1>
+                <p class="lead">A Highly Efficient and Extensible Library for Registration based Visual Tracking</p>
+            </div>
+        </div>
+        <hr/>
+        <!-- /.row -->
+
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <h3>Main Features</h3>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 text-center">
+                <font color="green">✔</font> Fully modular implementation that is easy to extend<br/>
+                <font color="green">✔</font> Based on <a href="http://eigen.tuxfamily.org/index.php?title=Main_Page">Eigen</a> for speed and simplicity<br/>
+                <font color="green">✔</font> Python and MATLAB interfaces for ease of use<br/>
+            </div>
+            <div class="col-xs-6 text-center">
+                <font color="green">✔</font> Ability to run as a stand alone library<br/>
+                <font color="green">✔</font> Seamless integration with <a href="http://www.ros.org/">ROS</a><br/>
+                <font color="green">✔</font> Cross platform support<br/>
+            </div>
+        </div>
+
+        <hr/>
+
+        <div class="row">
+            <div class="col-lg-12 text-justify">
+                <p>Fast and high precision visual tracking is crucial to the success of several robotics and virtual reality applications like SLAM, autonomous navigation and visual servoing. In recent years, online learning and detection based trackers have been more popular in the vision community due to their robustness to changes in the object's appearance which makes them better suited to long term tracking. However, these are often unsuitable for the aforementioned applications for two reasons. Firstly, they are too slow to allow real time execution of tasks where multiple trackers have to be run simultaneously or tracking is only a small part of a larger system with more computationally intensive modules that use its result to make higher level deductions about the environment. Secondly, they are not precise enough to give the exact object pose with sub pixel alignment required for these tasks, being usually limited to the estimation of simple transformations of the target patch such as translation and scaling. As a result, registration based trackers are more suitable for these applications as being several times faster and capable of estimating more complex transformations like affine and homography.</p>
+	    <p>Though several major advances have been made in this domain since the original Lucas Kanade tracker was introduced almost thirty five years ago, yet efficient open source implementations of recent trackers are surprisingly difficult to find. In fact, the only such tracker offered by the popular OpenCV library, uses a pyramidal implementation of the original algorithm. In the absence of good open source implementations of modern trackers, most robotics and VR research groups either use these out dated trackers or implement their own custom trackers. These, in turn, are often not made publicly available or are tailored to suit very specific needs and so require significant reprogramming to be useful for an unrelated project. To address this requirement, we introduce Modular Tracking Framework (MTF) - a generic system for registration based tracking that provides highly efficient implementations for a large subset of trackers introduced in literature to date and is designed to be easily extensible with additional methods. 
+	    </p>
+<p>Each tracker within this framework comprises the following 3 modules:</p>
+<ul>
+<li><strong>Search Method (SM)</strong>: <a href="http://far.in.tum.de/pub/benhimane2007ijcv/benhimane2007ijcv.pdf">ESM</a>, <a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=990652&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fiel5%2F7768%2F21353%2F00990652.pdf%3Farnumber%3D990652">IC</a>, <a href="http://dl.acm.org/citation.cfm?id=290123">IA</a>, <a href="http://link.springer.com/article/10.1023%2FA%3A1008195814169">FC</a>, <a href="http://dl.acm.org/citation.cfm?id=1623280">FA</a>, <a href="https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm">LM</a>, <a href="http://www.roboticsproceedings.org/rss09/p44.pdf">NN</a>, <a href="http://cv.snu.ac.kr/jhkwon/PAMI14_tracking/index.htm">PF</a>, <a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=7158323&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fiel7%2F7158225%2F7158304%2F07158323.pdf%3Farnumber%3D7158323">RANSAC</a> or <a href="http://www.tandfonline.com/doi/abs/10.1080/01621459.1984.10477105">LMS</a></li>
+<li><strong>Appearance Model (AM)</strong>: <a href="http://dl.acm.org/citation.cfm?id=290123">SSD</a>, <a href="http://www.sciencedirect.com/science/article/pii/S0031320305000592">ZNCC</a>, <a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=6094650&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D6094650">SCV</a>, <a href="http://link.springer.com/chapter/10.1007%2F978-3-642-33783-3_32">NCC</a>, <a href="https://www.irisa.fr/lagadic/pdf/2010_ismar_dame.pdf">MI</a>, <a href="http://link.springer.com/article/10.1007%2Fs11263-006-0011-2">CCRE</a>, <a href="https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence">KLD</a>, <a href="http://link.springer.com/article/10.1007/s00138-007-0107-x">SSIM</a>, <a href="http://arxiv.org/abs/1607.04673">SPSS</a>, <a href="http://www.ncbi.nlm.nih.gov/pubmed/1629424">RIU</a>, <a href="http://link.springer.com/chapter/10.1007%2F11866763_89">NGF</a>, <a href="http://link.springer.com/article/10.1007/s11263-007-0075-7">PCA</a> or  <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/dfm_report.pdf">DFM</a>
+<ul>
+<li><strong>Illumination Model (ILM)</strong>: <a href="http://www.ncbi.nlm.nih.gov/pubmed/18988945">GB</a>, <a href="http://ieeexplore.ieee.org/document/4270018/">PGB</a> and <a href="http://ieeexplore.ieee.org/document/4270018/">RBF</a>
+</li>
+</ul>
+</li>
+<li><strong>State Space Model (SSM)</strong>: <a href="http://www.hpl.hp.com/techreports/Compaq-DEC/CRL-94-1.html">Spline</a> (50+ DOF), <a href="http://dl.acm.org/citation.cfm?id=66134">TPS</a> (50+ DOF), <a href="https://en.wikipedia.org/wiki/Homography">Homography</a> (8 DOF), <a href="https://en.wikipedia.org/wiki/Affine_transformation">Affine</a> (6 DOF), ASRT (Anisotropic Scaling, Rotation and Translation - 5 DOF ), <a href="https://en.wikipedia.org/wiki/Similarity_%28geometry%29">Similitude</a> (4 DOF), AST (Anisotropic Scaling and Translation - 4 DOF), <a href="http://mathworld.wolfram.com/Isometry.html">Isometry</a> (3 DOF) IST (Isotropic Scaling and Translation - 3 DOF ) or <a href="https://en.wikipedia.org/wiki/Translation_%28geometry%29">Translation</a> (2 DOF)</li>
+</ul>
+<p>Please refer
+<a href="http://webdocs.cs.ualberta.ca/~vis/mtf/mtf_iros17.pdf"><strong>this paper</strong></a>
+for more details on the system design and
+<a href="http://webdocs.cs.ualberta.ca/~vis/mtf/modular_crv16.pdf"><strong>this one</strong></a>
+for some preliminary results. The latter was published at <a href="http://www.computerrobotvision.org/2016/index.html"><strong>CRV 2016</strong></a> while the former has been accepted at <a href="http://iros2017.org/"><strong>IROS 2017</strong></a>. 
+There is also <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/ssim_wacv17.pdf"><strong>this newer results paper</strong></a> that was published at <a href="http://pamitc.org/wacv2017/"><strong>WACV 2017</strong></a>.
+Finally, the <b>complete thesis</b> based on this framework is available <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/mtf_thesis.pdf"><strong>here</strong></a> if even more details are needed. This can also be used as the official documentation till the Doxygen version is completed.
+A complete list of related papers is also given below.
+
+<p>The library is implemented entirely in <b>C++</b> though interfaces for <b>Python</b> and <b>MATLAB</b> are also provided to aid its use in research applications.
+A simple interface for <a href="http://www.ros.org/"><b>ROS</b></a> is likewise provided for seamless integration with robotics projects.
+Finally, MTF comes bundled with several <b>state of the art learning and detection based trackers</b> whose C++ implementations are publicly available including <a href="http://www.cvl.isy.liu.se/en/research/objrec/visualtracking/scalvistrack/index.html">DSST</a>, <a href="http://home.isr.uc.pt/~henriques/circulant/">KCF</a>, <a href="http://www.gnebehay.com/cmt/">CMT</a>, <a href="http://www.gnebehay.com/tld/">TLD</a>, <a href="http://www4.comp.polyu.edu.hk/~cslzhang/CT/CT.htm">RCT</a>, <a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=5206737&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D5206737">MIL</a>, <a href="http://www.samhare.net/research/struck">Struck</a>, <a href="http://www.cs.technion.ac.il/~amita/fragtrack/fragtrack.htm">FragTrack</a>, <a href="https://github.com/davheld/GOTURN">GOTURN</a> and <a href="http://cvlab.epfl.ch/page-107683-en.html">DFT</a>. As s result, combined with the datasets provided below, MTF can serve as a great test bed for general purpose tracking too. We are always looking to add more such trackers to MTF so please let us know if there is a tracker with open source C++ implementation that you would like to see integrated.</p> 
+
+<p><b>MTF supports both Unix and Windows platforms</b>. Though it has been tested comprehensively only under Linux, specifically Ubuntu 14.04, it should work on Macintosh systems too. The Windows build system is in its early stages and needs some manual setting of variables but it is quite usable and we are working on making it more user friendly.
+</p> 
+<p>
+MTF is provided under <a href="https://opensource.org/licenses/BSD-3-Clause">BSD license</a> and so is free for research and commercial applications. We do request, however, that <a href="http://ieeexplore.ieee.org/document/8206227/">this paper</a> be cited by any publications resulting from projects that use MTF so more people can get to know about and benefit from it.
+</p>
+
+<h3>Git Repository:</h3>
+<a href="https://github.com/abhineet123/MTF"><b>https://github.com/abhineet123/MTF</b></a></p>
+
+
+<h3>Demo:</h3>
+Following is an extended version of the IROS supplementary video showing several usage examples: </p>
+
+<iframe width="854" height="480" src="https://www.youtube.com/embed/WzXhCCCcbTQ?&vq=hd720" frameborder="0" allowfullscreen></iframe>
+
+<h3>Papers/Reports:</h3> <p>
+<ul>
+<li> Abhineet Singh and Martin Jagersand, "<b>Modular Tracking Framework: A Fast Library for High Precision Tracking</b>", IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), September 2017 <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/mtf_iros17.pdf">[pdf]</a><a href="http://webdocs.cs.ualberta.ca/~vis/mtf/mtf_icra17.mp4">[video]</a>
+<li> Xuebin Qin, Shida He, Camilo Alfonso Perez Quintero, Abhineet Singh, Masood Dehghan, Martin Jagersand, "<b>Real-Time Salient Closed Boundary Tracking via Line Segments Perceptual Grouping </b>", IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), September 2017 <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/boundary_detection_tracking_iros17.pdf.pdf">[pdf]</a><a href="http://webdocs.cs.ualberta.ca/~vis/mtf/boundary_detection_tracking_iros17.mp4">[video]</a>
+<li> Lin Chen, Fan Zhou, Yu Shen, Xiang Tian, Haibin Ling and Yaowu Chen, "<b>Illumination Insensitive Efﬁcient Second-order Minimization for Planar Object Tracking</b>", in the IEEE International Conference on Robotics and Automation (ICRA), June 2017 <a href="http://www.dabi.temple.edu/~hbling/publication/17esm-go.pdf">[pdf]</a>
+<li> Mennatullah Siam, Abhineet Singh, Camilo Perez and Martin Jagersand, "<b>4-DoF Tracking for Robot Fine Manipulation Tasks</b>", in the 14th Conference on Computer and Robot Vision (CRV), May 2017 <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/rsst_crv17.pdf">[pdf]</a>
+<li> Abhineet Singh, "<b>Modular Tracking Framework: A Unified Approach to Registration based Tracking</b>", MSc Thesis, March 2017 <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/mtf_thesis.pdf">[pdf]</a> <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/mtf_thesis.zip">[ppt]</a>
+<li> Abhineet Singh, Mennatullah Siam and Martin Jagersand, "<b>Unifying Registration based Tracking: A Case Study with Structural Similarity</b>", in the Winter Conference on Applications of Computer Vision (WACV), March 2017
+<a href="http://webdocs.cs.ualberta.ca/~vis/mtf/ssim_wacv17.pdf">[pdf]</a>
+<a href="http://webdocs.cs.ualberta.ca/~vis/mtf/ssim_supplementary.pdf">[supplementary]</a>
+<a href="http://webdocs.cs.ualberta.ca/~vis/mtf/ssim_ppt.zip">[ppt]</a>
+<a href="http://webdocs.cs.ualberta.ca/~vis/mtf/ssim_poster.pdf">[poster]</a>
+<li> Vincent Zhang, "<b>PCA based appearance model for tracking</b>", Project Report, 2016 <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/pca_report.pdf">[pdf]</a>
+<li> Mennatullah Siam, "<b>CNN Based Appearance Model with Approximate Nearest Neigbour Search</b>", Project Report, 2016 <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/dfm_report.pdf">[pdf]</a>
+<li> Abhineet Singh, Ankush Roy, Xi Zhang and Martin Jagersand, "<b>Modular Decomposition and Analysis of Registration based Trackers</b>", in 13th Conference on Computer and Robot Vision (CRV), 2016, pp.85-92, June 2016 <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/modular_crv16.pdf">[pdf]</a> <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/modular_crv16.pptx">[ppt]</a>
+<li> Abhineet Singh, "<b>Hessian after Convergence: A New Perspective on Lucas Kanade Tracking</b>", Report, November 2015 <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/hac_report.pdf">[pdf]</a>
+<li> Xi Zhang, Abhineet Singh and Martin Jagersand, "<b>RKLT: 8 DOF Real-Time Robust Video Tracking Combing Coarse Ransac Features and Accurate Fast Template Registration</b>," in 12th Conference on Computer and Robot Vision (CRV), 2015, pp.70-77, June 2015 <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/rklt_crv15.pdf">[pdf]</a>
+</ul>
+
+<h3>Datasets:</h3> <p>
+<p> Several publicly available tracking datasets with full ground truth formatted to work with MTF out of the box are also made available here for convenience:</p>
+<ul>
+<li><a href="http://webdocs.cs.ualberta.ca/~vis/trackDB/"><b>TMT</b></a>: 
+<strong>109</strong> sequences with <strong>70592</strong> frames - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/TMT.zip"><b>Download</b> </a>(6.64 GB), <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/TMT_GT.zip"><b>Only Ground Truth</b></a> (1472 KB)</li>
+
+<li><a href="https://ilab.cs.ucsb.edu/tracking_dataset_ijcv/"><b>UCSB</b></a>: 
+<strong>96</strong> sequences with <strong>6889</strong> frames - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/UCSB.zip"><b>Download</b></a> (211 MB), <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/UCSB_GT.zip"><b>Only Ground Truth</b></a> (188 KB) </li>
+
+<li><a href="http://cmp.felk.cvut.cz/cmp/demos/Tracking/linTrack//data/index.html"><b>LinTrack</b></a>: 
+<strong>3</strong> sequences with <strong>12477</strong> frames - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/LinTrack.zip"><b>Download</b></a> (379 MB), <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/LinTrack_GT.zip"><b>Only Ground Truth</b></a> (288 KB) </li>
+
+<li><a href="http://cv.snu.ac.kr/jhkwon/PAMI14_tracking/index.htm"><b>PAMI</b></a>: 
+<strong>28</strong> sequences with <strong>16511</strong> frames - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/PAMI.zip"><b>Download</b></a>  (1.70 GB), <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/PAMI_GT.zip"><b>Only Ground Truth</b></a> (474 KB) </li>
+
+<li><a href="http://webdocs.cs.ualberta.ca/~vis/trackDB#tfmt"><b>TFMT</b></a>: 
+<strong>24</strong> sequences with <strong>3682</strong> frames (ground truth only for eye-in-hand sequences) - <a href="http://webdocs.cs.ualberta.ca/~vis/trackDB/TFMT.zip"><b>Download</b> </a>(466 MB), <a href="http://webdocs.cs.ualberta.ca/~vis/trackDB/TFMT_GT.zip"><b>Only Ground Truth</b></a> (47 KB)</li>
+
+<li><a href="http://www.dabi.temple.edu/~hbling/data/POT-210/planar_benchmark.html"><b>PTW</b></a>: 
+<strong>210</strong> sequences with <strong>105210</strong> frames - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/PTW.zip"><b>Download</b></a>  (6.24 GB), <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/PTW_GT.zip"><b>Only Ground Truth</b></a> (2.78 MB) </li>
+<ul>
+<li> Sequences are in the form of avi video files rather than jpg images to save space; set <code>img_source</code> to <code>m</code> and <code>seq_fmt</code> to <code>avi</code> in <code>mtf.cfg</code> before using this dataset in MTF
+<li> The <a href="http://www.dabi.temple.edu/~hbling/data/POT-210/planar_benchmark.html">creators of this dataset</a> have only provided ground truth for every other frame (all even numbered frames along with the first frame that is used for initialization); 
+<li> A <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/lmes_with_pyr_4_level.zip">very high performing tracker</a> has been used to fill in the ground truth for unlabeled frames but some frames that feature too much occlusion or too large inter-frame motion are virtually untrackable so the ground truth is not correct for these frames; we are working to correct these manually;
+</ul>
+<li><a href="https://www.metaio.com/fileadmin/upload/research_files/paper/lieberknecht_groundtruth_ismar09.pdf"><b>METAIO</b></a>: 
+<strong>40 </strong>sequences with <strong>48000</strong> frames (incomplete ground truth) - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/METAIO.zip"><b>Download</b></a>  (451 MB)</li>
+
+<li><a href="http://www.gnebehay.com/cmt/"><b>CMT</b></a>: <strong>20</strong> sequences with 
+<strong>25525</strong> frames - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/CMT.zip"><b>Download</b></a> (885 MB), <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/CMT_GT.zip"><b>Only Ground Truth</b></a> (359 KB) </li>
+
+<li><a href="http://www.votchallenge.net/vot2014/dataset.html"><b>VOT 2014</b></a>: 
+<strong>25</strong> sequences with <strong>10442</strong> frames - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/VOT.zip"><b>Download</b></a> (433 MB), <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/VOT_GT.zip"><b>Only Ground Truth</b></a> (197 KB) </li>
+
+<li><a href="http://www.votchallenge.net/vot2016/dataset.html"><b>VOT 2016</b></a>: 
+<strong>60</strong> sequences with <strong>21455</strong> frames - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/VOT16.zip"><b>Download</b></a> (1.25 GB), <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/VOT16_GT.zip"><b>Only Ground Truth</b></a> (550 KB) </li>
+
+<li><a href="http://cvlab.hanyang.ac.kr/tracker_benchmark/datasets.html"><b>VTB</b></a>: 
+<strong>100</strong> sequences with <strong>59305</strong> frames - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/VTB.zip"><b>Download</b></a> (2.61 GB), <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/VTB_GT.zip"><b>Only Ground Truth</b></a> (664 KB) </li>
+
+<li><a href="http://vision.cse.psu.edu/data/vividEval/datasets/datasets.html"><b>VIVID</b></a>: 
+<strong>9</strong> sequences with <strong>16277</strong> frames - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/VIVID.zip"><b>Download</b></a> (493.6 MB) (Ground truth only available for every 10th frame) </li>
+<li><b>UAV</b></a>: 
+<strong>1</strong> sequence with <strong>420</strong> frames taken from a UAV flying over an area along with a large satellite image of the same area - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/uav_sim.zip"><b>Download</b></a> (12.2 MB) </li>
+<li>
+<b>Synthetic Datasets</b>: generated using <i>generateSyntheticSeq</i> application in MTF and feature 25 different objects, 2, 3, 4, 6 and 8 DOF warping, Gaussian noise and <a href="http://ieeexplore.ieee.org/document/4270018/">RBF</a> illumination changes: 
+<ul>
+<li>
+<b>8 DOF warping</b>: <strong>750</strong> sequences with <strong>300000</strong> frames (both with and without noise and illumination change) - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/Synthetic_hom.zip"><b>Download</b></a> (8.2 GB)
+</li>
+<li>
+<b>6 DOF warping</b>: <strong>250</strong> sequences with <strong>100000</strong> frames (all with illumination change and noise) - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/Synthetic_aff.zip"><b>Download</b></a> (2.1 GB)
+</li>
+<li>
+<b>4 DOF warping</b>: <strong>250</strong> sequences with <strong>100000</strong> frames (all with illumination change and noise) - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/Synthetic_sim.zip"><b>Download</b></a> (2.1 GB)
+</li>
+<li>
+<b>3 DOF warping</b>: <strong>250</strong> sequences with <strong>100000</strong> frames (all with illumination change and noise) - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/Synthetic_iso.zip"><b>Download</b></a> (2.1 GB)
+</li>
+<li>
+<b>2 DOF warping</b>: <strong>250</strong> sequences with <strong>100000</strong> frames (all with illumination change and noise) - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/Synthetic_trans.zip"><b>Download</b></a> (2.1 GB)
+</li>
+<li>
+<b>RBF illumination change</b>: <strong>1250</strong> sequences with <strong>500000</strong> frames (2, 3, 4, 6 and 8 DOF warping) - <a href="http://webdocs.cs.ualberta.ca/~vis/datasets/tracking/Synthetic_rbf.zip"><b>Download</b></a> (12 GB)
+</li>
+</ul>
+</li> 
+</ul>
+Just download the zip files and extract them inside the folder set in the <code>db_root_path</code>  <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/params.html">configuration parameter</a> and you are good to go !
+            </div>
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container -->
+	
+<script type="text/javascript">
+var m = "Last updated: " + document.lastModified;
+var p = m.length;
+document.writeln("<left>");
+document.write(m.substring(p, 0));
+document.writeln("</left>");
+</script>
+
+<br>
+<!-- Start of StatCounter Code for Default Guide -->
+<script type="text/javascript">
+var sc_project=10895433; 
+var sc_invisible=0; 
+var sc_security="5bf448a8"; 
+var scJsHost = (("https:" == document.location.protocol) ?
+"https://secure." : "http://www.");
+document.write("<sc"+"ript type='text/javascript' src='" +
+scJsHost+
+"statcounter.com/counter/counter.js'></"+"script>");
+</script>
+<noscript><div class="statcounter"><a title="web analytics"
+href="http://statcounter.com/" target="_blank"><img
+class="statcounter"
+src="http://c.statcounter.com/10895433/0/5bf448a8/0/"
+alt="web analytics"></a></div></noscript>
+<!-- End of StatCounter Code for Default Guide -->
+</body>
+</html>

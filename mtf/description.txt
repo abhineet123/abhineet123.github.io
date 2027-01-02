@@ -1,0 +1,7 @@
+MTF is a modular, extensible and highly efficient open source framework for registration based tracking targeted at robotics applications. It is implemented entirely in C++ and is designed from the ground up to easily integrate with systems that support any of several major vision and robotics libraries including OpenCV, ROS, ViSP and Eigen. It is also faster and more precise than other existing systems.
+MTF decomposes registration based trackers into three constituent semi independent sub modules
+- Search Method (SM), Appearance Model (AM) and State Space Model (SSM).
+In addition to being a practical solution for fast and high precision tracking, MTF can also serve as a useful research tool by allowing existing and new methods for any of the sub modules to be studied better.
+When a new method is introduced for one of these, the breakdown can help to experimentally find the combination of methods for the others that is optimum for it.
+By extensive use of generic programming, MTF makes it easy to plug in a new method for any of the sub modules so that it can not only be tested comprehensively with existing methods but also become immediately available for deployment in any project that uses the framework.
+With  16 AMs, 11 SMs and 13 SSMs implemented already, MTF can be used to run over 2000 distinct single layer trackers and two or more of these can be combined together in several ways to allow practically unlimited number of novel multi layer trackers to be created easily. 

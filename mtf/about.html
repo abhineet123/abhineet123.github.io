@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>ROS-UVS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+    <!-- Optional Bootstrap theme -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap-theme.min.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+
+    <style>
+    body {
+        padding-top: 70px;
+        /* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
+    }
+        .navbar-brand > img {
+          max-height: 100%;
+          height: 100%;
+          -o-object-fit: contain;
+          object-fit: contain;
+        }
+        .nopadding {
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+    </style>
+</head>
+<body>
+
+
+    <script>
+        $(document).ready(function(){
+                $('#nav').load('./nav.html', function() {
+                        var currentFile = window.location.pathname.split("/").pop();
+                        $('ul.nav > li > a[href="' + currentFile + '"]').parent().addClass('active');
+                    });
+        });
+    </script>
+
+    <div id="nav">
+    </div>
+
+    <!-- Page Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <h1>About</h1>
+            </div>
+        </div>
+        <!-- /.row -->
+
+        <div class="row">
+            <div class="col-md-4 nopadding text-right">
+                <img src="media/images/oscar_pets.jpg" alt="Oscar" height="250">
+            </div>
+            <div class="col-md-8 nopadding text-left">
+                <ul>
+                    <li>M.Sc. Student, Computer Science, University of Alberta, 2013 - present</li>
+                    <li>B.Sc., Computer Science, University of Alberta, 2013</li>
+                    <li>Lab: CS-301</li>
+                    <li><a href="http://ugweb.cs.ualberta.ca/~oramirez/blog/">Personal Projects</li>
+                </ul>
+                
+            </div>
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container -->
+
+</body>
+</html>
