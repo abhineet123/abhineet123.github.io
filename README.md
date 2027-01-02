@@ -1,9 +1,12 @@
-<img src="pics/ualberta.png" alt="University of Alberta" width="400" style="float: left;">
-<img src="pics/ahs.png" alt="Alberta Health Services" width="400" style="float: right;">
+<img src="pics/ualberta.png" alt="University of Alberta" width="300" style="float: left;">
+<img src="pics/ahs.png" alt="Alberta Health Services" width="300" style="float: right;">
 <div style="clear: both;"></div>
 
-<img src="pics/self_20190929_150806.jpg" class="demoimg" width="512" />
-<img src="pics/email_addr.jpg" class="demoimg" width="256" /> 
+<p align="center">
+<img src="pics/self_20190929_150806.jpg" class="demoimg" width="600" />  
+
+<img src="pics/email_addr.jpg" class="demoimg" width="300" /> 
+</p>
 
 I am a postdoctoral researcher working with
 <a href="https://ualbertavisual.ca/members/nilanjan-ray.html" target="blank">Prof.
