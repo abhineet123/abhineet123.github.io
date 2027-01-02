@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="utf-8">
     <title>ROS-UVS</title>
@@ -11,36 +12,36 @@
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
-    <script type="text/javascript"
-  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+    <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
     </script>
 
     <style>
-    body {
-        padding-top: 70px;
-        /* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
-    }
-        .navbar-brand > img {
-          max-height: 100%;
-          height: 100%;
-          -o-object-fit: contain;
-          object-fit: contain;
+        body {
+            padding-top: 70px;
+            /* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
         }
+
+        .navbar-brand>img {
+            max-height: 100%;
+            height: 100%;
+            -o-object-fit: contain;
+            object-fit: contain;
+        }
+
         .nopadding {
             padding: 0 !important;
             margin: 0 !important;
         }
     </style>
 </head>
-<body>
 
-
+<body style="background-color:black;color:white;font-family: times-new-roman">
     <script>
-        $(document).ready(function(){
-                $('#nav').load('./nav.html', function() {
-                        var currentFile = window.location.pathname.split("/").pop();
-                        $('ul.nav > li > a[href="' + currentFile + '"]').parent().addClass('active');
-                    });
+        $(document).ready(function () {
+            $('#nav').load('./nav_mtf.html', function () {
+                var currentFile = window.location.pathname.split("/").pop();
+                $('ul.nav > li > a[href="' + currentFile + '"]').parent().addClass('active');
+            });
         });
     </script>
 
@@ -53,34 +54,50 @@
             <div class="col-lg-12 text-center">
                 <h1>UVS-Tutorial</h1>
             </div>
-        <div class="row">
-            <div class="col-lg-12 text-justify">
-                The main objective of Visual Servoing is to minimize a visual error:
+            <div class="row">
+                <div class="col-lg-12 text-justify">
+                    The main objective of Visual Servoing is to minimize a visual error:
                     $$\mathbf{e}(t) = \mathbf{s} - \mathbf{s}^*$$
 
-                Where \(\mathbf{s}\) are visual features, e.g. image coordinates of tracked points, lines or other visual measures, and \(\mathbf{s^*}\) are the desired goal configurations of these features.
-                    
-                Once the error function has been defined, we perform the servoing by using a simple linear control based on the image Jacobian:
+                    Where \(\mathbf{s}\) are visual features, e.g. image coordinates of tracked points, lines or other
+                    visual measures, and \(\mathbf{s^*}\) are the desired goal configurations of these features.
+
+                    Once the error function has been defined, we perform the servoing by using a simple linear control
+                    based on the image Jacobian:
 
                     $$\dot{\mathbf{q}} = -\lambda \hat{J}^\dagger \mathbf{e}$$
-                    $$J = \begin{bmatrix} \dfrac{\partial f_1(\mathbf{q})}{\partial q_1} & \dots & \dfrac{\partial f_1(\mathbf{q})}{\partial q_m} \\ \vdots && \vdots \\ \dfrac{\partial f_k(\mathbf{q})}{\partial q_1} & \dots & \dfrac{\partial f_k(\mathbf{q})}{\partial q_m}\end{bmatrix}$$
+                    $$J = \begin{bmatrix} \dfrac{\partial f_1(\mathbf{q})}{\partial q_1} & \dots & \dfrac{\partial
+                    f_1(\mathbf{q})}{\partial q_m} \\ \vdots && \vdots \\ \dfrac{\partial f_k(\mathbf{q})}{\partial q_1}
+                    & \dots & \dfrac{\partial f_k(\mathbf{q})}{\partial q_m}\end{bmatrix}$$
 
-                    Where \(\mathbf{q}\) is a vector of joint angles, and \(\mathbf{f}\) a vector containing image features. In calibrated systems this Jacobian, also known as the interaction matrix, is known a priori. Since our system is uncalibrated the Jacobian has to be determined before the error minimization can be done. To find an estimate of the Jacobian, \(\hat{J}\), small motions of each joint are performed and the error is observed to find a \(\Delta{\mathbf{e}}\). Using this change in the error vector, we estimate of the partial derivative with respect to each joint:
+                    Where \(\mathbf{q}\) is a vector of joint angles, and \(\mathbf{f}\) a vector containing image
+                    features. In calibrated systems this Jacobian, also known as the interaction matrix, is known a
+                    priori. Since our system is uncalibrated the Jacobian has to be determined before the error
+                    minimization can be done. To find an estimate of the Jacobian, \(\hat{J}\), small motions of each
+                    joint are performed and the error is observed to find a \(\Delta{\mathbf{e}}\). Using this change in
+                    the error vector, we estimate of the partial derivative with respect to each joint:
 
-                    $$\hat{J} = \begin{bmatrix} \begin{bmatrix}\vdots \\ \Delta\mathbf{e}_{q_1} \\ \vdots \end{bmatrix} & \dots & \begin{bmatrix}\vdots \\ \Delta\mathbf{e}_{q_m} \\ \vdots \end{bmatrix}  \end{bmatrix}$$
+                    $$\hat{J} = \begin{bmatrix} \begin{bmatrix}\vdots \\ \Delta\mathbf{e}_{q_1} \\ \vdots \end{bmatrix}
+                    & \dots & \begin{bmatrix}\vdots \\ \Delta\mathbf{e}_{q_m} \\ \vdots \end{bmatrix} \end{bmatrix}$$
 
-                    While performing UVS there is no need for feedback from the robot towards the ROS-UVS library. However if the robot provides the system with joint positions, then a rank one Broyden update can be performed. This is used to update the Jacobian and allows the system to handle larger motions. The Broyden update can be performed as follows:
+                    While performing UVS there is no need for feedback from the robot towards the ROS-UVS library.
+                    However if the robot provides the system with joint positions, then a rank one Broyden update can be
+                    performed. This is used to update the Jacobian and allows the system to handle larger motions. The
+                    Broyden update can be performed as follows:
 
-                    $$\hat{J}_{k+1} = \hat{J}_k + \alpha \frac{(\Delta\mathbf{e} - \hat{J}_k \Delta\mathbf{q})\Delta\mathbf{q}^T}{\Delta\mathbf{q}^T\Delta\mathbf{q}}$$
+                    $$\hat{J}_{k+1} = \hat{J}_k + \alpha \frac{(\Delta\mathbf{e} - \hat{J}_k
+                    \Delta\mathbf{q})\Delta\mathbf{q}^T}{\Delta\mathbf{q}^T\Delta\mathbf{q}}$$
 
-                    Where \(\alpha\) is a learning rate which we have set with a default of \(0.10\) as this has produced the best results in our experience.
+                    Where \(\alpha\) is a learning rate which we have set with a default of \(0.10\) as this has
+                    produced the best results in our experience.
 
+                </div>
             </div>
-        </div>
-        <!-- /.row -->
+            <!-- /.row -->
 
-    </div>
-    <!-- /.container -->
+        </div>
+        <!-- /.container -->
 
 </body>
+
 </html>

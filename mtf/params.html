@@ -1,68 +1,101 @@
-<!DOCTYPE html><html><head><meta charset="utf-8">
-<title>MTF Configuration</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
-<!-- Optional Bootstrap theme -->
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap-theme.min.css">
+<!DOCTYPE html>
+<html>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
-<link rel="stylesheet" href="styles/monokai-sublime.css">
-<script src="highlight.pack.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
+<head>
+    <meta charset="utf-8">
+    <title>MTF Configuration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+    <!-- Optional Bootstrap theme -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap-theme.min.css">
 
-<style>
-body {
-	padding-top: 70px;
-	/* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
-}
-	.navbar-brand > img {
-	  max-height: 100%;
-	  height: 100%;
-	  -o-object-fit: contain;
-	  object-fit: contain;
-	}
-</style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="styles/monokai-sublime.css">
+    <script src="highlight.pack.js"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+
+    <style>
+        body {
+            padding-top: 70px;
+            /* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
+        }
+
+        .navbar-brand>img {
+            max-height: 100%;
+            height: 100%;
+            -o-object-fit: contain;
+            object-fit: contain;
+        }
+    </style>
 </head>
-<body>
-<script>
-	$(document).ready(function(){
-			$('#nav').load('./nav.html', function() {
-					var currentFile = window.location.pathname.split("/").pop();
-					if ($('ul.nav > li > a[href="' + currentFile + '"]').parent().length) {
-						$('ul.nav > li > a[href="' + currentFile + '"]').parent().addClass('active');
-					} else {
-						$('ul.nav > li > ul > li > a[href="' + currentFile + '"]').parent().addClass('active');
-						$('ul.nav > li > ul > li > a[href="' + currentFile + '"]').parent().parent().parent().addClass('active');
-					}
 
-				});
-	});
-</script>
+<body style="background-color:black;color:white;font-family: times-new-roman">
+    <script>
+        $(document).ready(function () {
+            $('#nav').load('./nav_mtf.html', function () {
+                var currentFile = window.location.pathname.split("/").pop();
+                if ($('ul.nav > li > a[href="' + currentFile + '"]').parent().length) {
+                    $('ul.nav > li > a[href="' + currentFile + '"]').parent().addClass('active');
+                } else {
+                    $('ul.nav > li > ul > li > a[href="' + currentFile + '"]').parent().addClass('active');
+                    $('ul.nav > li > ul > li > a[href="' + currentFile + '"]').parent().parent().parent().addClass('active');
+                }
 
-<div id="nav">
-</div>
-<p> <strong>
-This page may not be updated as frequently as the git repo so please refer to the ReadMe in the Config folder of the main repo for the latest version of this document.
-</strong>
-</p>
+            });
+        });
+    </script>
 
-<p>Input parameters can be specified in 7 plain text files called <strong>mtf.cfg</strong>, <strong>modules.cfg</strong>, <strong>feat.cfg</strong>, <strong>examples.cfg</strong>, <strong>thirdparty.cfg</strong>, <strong>sigma.cfg</strong> and <strong>multi.cfg</strong> (located in this folder by default) where each line specifies the value of one parameter as: <samp>&lt;param_name&gt;&lt;tab&gt;&lt;param_val&gt;</samp>. If these files are present in some other folder, its path can be specified at runtime as <samp>runMTF config_dir &lt;directory containing the cfg files&gt;</samp></p>
-<p>Note that all parameters described here or present in <strong>mtf.cfg</strong>, <strong>modules.cfg</strong>, <strong>feat.cfg</strong>, <strong>examples.cfg</strong> and <strong>thirdparty.cfg</strong> can be specified in either of these files since <strong>all files are read sequentially</strong> - this split is done only for convenience so that mtf.cfg contains parameters relevant to the tracking task in general or common to multiple modules/examples/trackers and the other four files contain parameters specific to MTF modules, feature detectors/descriptors, example applications and third party trackers respectively; if a parameter is specified in multiple files, its value in a later file will override that in the earlier ones;<br>
-<strong>sigma.cfg</strong> specifies a list of standard deviations and means along with respective IDs that can be used as input arguments (in modules.cfg and examples.cfg) for stochastic modules like NN, PF and RegNet to specify the Gaussian distributions from where these will draw samples;</p>
-<p><strong>multi.cfg</strong> specifies configurations for individual trackers in multi tracker setups like CascadeTracker/ParallelTracker for single object tracking or when tracking multiple objects simultaneously.<br>
-The parameters that can be specified here are same as in the last two files and will override the values specified there for each specific tracker thus enabling different trackers to have independent settings.<br>
-The settings for two trackers should be separated by an empty line.  Also note that the changes made by specifying parameters in <strong>multi.cfg</strong> are global, i.e. if the value specified for a specific parameter for one tracker will be used for all subsequent trackers too unless overridden again.</p>
-<p><strong>Note: If the value of any parameter is prefixed by #, it is ignored and its default value in parameters.h, if any, is used instead. Similarly any line that starts with # is treated as a comment and hence ignored. Also argument names are supposed to start with a letter so any numbers or special characters at the beginning of any argument name (except # of course) are ignored and only the part starting at the first letter is considered as the name. This can be used to assign numeric IDs to arguments if needed (e.g. as done in sigma.cfg)</strong></p>
-<p>The parameters can also be specified from the command line through a list of argument pairs as follows:</p>
-<pre><samp>runMTF &lt;arg_name_1&gt; &lt;arg_val_1&gt; &lt;arg_name_2&gt; &lt;arg_val2&gt; .... &lt;arg_name_n&gt; &lt;arg_val_n&gt;
+    <div id="nav">
+    </div>
+    <p> <strong>
+            This page may not be updated as frequently as the git repo so please refer to the ReadMe in the Config
+            folder of the main repo for the latest version of this document.
+        </strong>
+    </p>
+
+    <p>Input parameters can be specified in 7 plain text files called <strong>mtf.cfg</strong>,
+        <strong>modules.cfg</strong>, <strong>feat.cfg</strong>, <strong>examples.cfg</strong>,
+        <strong>thirdparty.cfg</strong>, <strong>sigma.cfg</strong> and <strong>multi.cfg</strong> (located in this
+        folder by default) where each line specifies the value of one parameter as:
+        <samp>&lt;param_name&gt;&lt;tab&gt;&lt;param_val&gt;</samp>. If these files are present in some other folder,
+        its path can be specified at runtime as <samp>runMTF config_dir &lt;directory containing the cfg
+            files&gt;</samp>
+    </p>
+    <p>Note that all parameters described here or present in <strong>mtf.cfg</strong>, <strong>modules.cfg</strong>,
+        <strong>feat.cfg</strong>, <strong>examples.cfg</strong> and <strong>thirdparty.cfg</strong> can be specified in
+        either of these files since <strong>all files are read sequentially</strong> - this split is done only for
+        convenience so that mtf.cfg contains parameters relevant to the tracking task in general or common to multiple
+        modules/examples/trackers and the other four files contain parameters specific to MTF modules, feature
+        detectors/descriptors, example applications and third party trackers respectively; if a parameter is specified
+        in multiple files, its value in a later file will override that in the earlier ones;<br>
+        <strong>sigma.cfg</strong> specifies a list of standard deviations and means along with respective IDs that can
+        be used as input arguments (in modules.cfg and examples.cfg) for stochastic modules like NN, PF and RegNet to
+        specify the Gaussian distributions from where these will draw samples;
+    </p>
+    <p><strong>multi.cfg</strong> specifies configurations for individual trackers in multi tracker setups like
+        CascadeTracker/ParallelTracker for single object tracking or when tracking multiple objects simultaneously.<br>
+        The parameters that can be specified here are same as in the last two files and will override the values
+        specified there for each specific tracker thus enabling different trackers to have independent settings.<br>
+        The settings for two trackers should be separated by an empty line. Also note that the changes made by
+        specifying parameters in <strong>multi.cfg</strong> are global, i.e. if the value specified for a specific
+        parameter for one tracker will be used for all subsequent trackers too unless overridden again.</p>
+    <p><strong>Note: If the value of any parameter is prefixed by #, it is ignored and its default value in
+            parameters.h, if any, is used instead. Similarly any line that starts with # is treated as a comment and
+            hence ignored. Also argument names are supposed to start with a letter so any numbers or special characters
+            at the beginning of any argument name (except # of course) are ignored and only the part starting at the
+            first letter is considered as the name. This can be used to assign numeric IDs to arguments if needed (e.g.
+            as done in sigma.cfg)</strong></p>
+    <p>The parameters can also be specified from the command line through a list of argument pairs as follows:</p>
+    <pre><samp>runMTF &lt;arg_name_1&gt; &lt;arg_val_1&gt; &lt;arg_name_2&gt; &lt;arg_val2&gt; .... &lt;arg_name_n&gt; &lt;arg_val_n&gt;
 </samp></pre>
-<p>where the valid values of <samp>arg_name</samp> and <samp>arg_val</samp> are same as in the cfg files - these arguments will override the values specified in those files in case both are provided;<br>
-any invalid values for <samp>arg_name</samp> will be ignored along with its <samp>arg_val</samp>;</p>
-<p>Following are some of important parameters, their brief descriptions and possible values:</p>
-<h1><a id="Input_parameters_20"></a>Input parameters:</h1>
-<pre><samp> Parameter: 'pipeline'
+    <p>where the valid values of <samp>arg_name</samp> and <samp>arg_val</samp> are same as in the cfg files - these
+        arguments will override the values specified in those files in case both are provided;<br>
+        any invalid values for <samp>arg_name</samp> will be ignored along with its <samp>arg_val</samp>;</p>
+    <p>Following are some of important parameters, their brief descriptions and possible values:</p>
+    <h1><a id="Input_parameters_20"></a>Input parameters:</h1>
+    <pre><samp> Parameter: 'pipeline'
     Description:
         input video pipeline
     Possible Values:
@@ -271,8 +304,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Applies to:
         all examples
 </samp></pre>
-<h1><a id="ViSP_input_pipeline_231"></a>ViSP input pipeline:</h1>
-<pre><samp> Parameter: 'vp_usb_n_buffers'
+    <h1><a id="ViSP_input_pipeline_231"></a>ViSP input pipeline:</h1>
+    <pre><samp> Parameter: 'vp_usb_n_buffers'
     Description:
         No. of buffers to use for USB camera source
         
@@ -378,8 +411,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         &lt; 0: auto
         &gt; 0: manual             
 </samp></pre>
-<h1><a id="Output_parameters_340"></a>Output parameters:</h1>
-<pre><samp> Parameter: 'mtf_visualize'
+    <h1><a id="Output_parameters_340"></a>Output parameters:</h1>
+    <pre><samp> Parameter: 'mtf_visualize'
     Description:
         show the result of tracking from frame to frame in an OpenCV window;
         if a single object is being tracked, this is shown as a red bounding box; subsequent objects are shown in other colours defined in Utilities/src/objUtils.cc;
@@ -577,8 +610,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Applies to:
         all examples
 </samp></pre>
-<h1><a id="General_parameters_for_example_executables_541"></a>General parameters for example executables:</h1>
-<pre><samp> Parameter: 'debug_mode'
+    <h1><a id="General_parameters_for_example_executables_541"></a>General parameters for example executables:</h1>
+    <pre><samp> Parameter: 'debug_mode'
     Description:
         enable debug messages in some of the modules - this is a rather obsolete parameter that will soon be removed; several modules have their own debug mode parameters in modules.cfg
  
@@ -708,8 +741,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Description:
         if non-zero, the this is taken to be the size of the object to be tracked so that the user can simply click at the center to select a square bounding box of this size around the clicked point; if this is zero, the user must provide all 4 corners of the bounding box; only matters if a user-selected object is to be tracked, i.e. when using live/camera input or when the ground truth is not available or if read_obj_from_file and read_obj_from_gt are disabled;
 </samp></pre>
-<h1><a id="Tracker_specific_parameters_675"></a>Tracker specific parameters:</h1>
-<pre><samp> Parameter: 'mtf_sm'
+    <h1><a id="Tracker_specific_parameters_675"></a>Tracker specific parameters:</h1>
+    <pre><samp> Parameter: 'mtf_sm'
     Description:
         Search method to use for the MTF tracker or the name of the third party tracker
     Possible Values:
@@ -952,8 +985,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         0: Disable
         1: Enable
 </samp></pre>
-<h1><a id="Affine_SSM_920"></a>Affine SSM:</h1>
-<pre><samp> Parameter: 'aff_normalized_init'
+    <h1><a id="Affine_SSM_920"></a>Affine SSM:</h1>
+    <pre><samp> Parameter: 'aff_normalized_init'
     Description:
         use normalized initial bounding box with respect to which all subsequent transformations are computed;
         the normalized box is a unit square centered at the origin;
@@ -970,8 +1003,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Additional References:
         This paper presents details of the geometric sampling process: D. A. Ross, J. Lim, R.-S. Lin, and M.-H. Yang, “Incremental Learning for Robust Visual Tracking,” IJCV, vol. 77, no. 1-3, pp. 125–141, 2008
 </samp></pre>
-<h1><a id="Anisotropic_Diffusion_Preprocessor_939"></a>Anisotropic Diffusion Preprocessor:</h1>
-<pre><samp> Parameter: 'aniso_lambda'
+    <h1><a id="Anisotropic_Diffusion_Preprocessor_939"></a>Anisotropic Diffusion Preprocessor:</h1>
+    <pre><samp> Parameter: 'aniso_lambda'
     Description:
         integration constant
         
@@ -990,8 +1023,9 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         http://ishankgulati.github.io/posts/Anisotropic-(Perona-Malik)-Diffusion/
         https://www.mathworks.com/matlabcentral/fileexchange/14995-anisotropic-diffusion--perona---malik-
 </samp></pre>
-<h1><a id="Anisotropic_Scaling_Rotation_and_Translation_ASRT_SSM_960"></a>Anisotropic Scaling, Rotation and Translation (ASRT) SSM:</h1>
-<pre><samp> Parameter: 'asrt_normalized_init'
+    <h1><a id="Anisotropic_Scaling_Rotation_and_Translation_ASRT_SSM_960"></a>Anisotropic Scaling, Rotation and
+        Translation (ASRT) SSM:</h1>
+    <pre><samp> Parameter: 'asrt_normalized_init'
     Description:
         use normalized initial bounding box with respect to which all subsequent transformations are computed;
         refer 'aff_normalized_init' for more details;
@@ -1001,8 +1035,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         use point based sampling for stochastic SMs; refer 'aff_pt_based_sampling' for details;
         geometric sampling in this case involves adding different perturbation directly to the 5 state parameters of this SSM unlike affine where a specialized geometric representation is used instead;
 </samp></pre>
-<h1><a id="Bilateral_Filtering_Preprocessor_972"></a>Bilateral Filtering Preprocessor:</h1>
-<pre><samp> Parameter: 'bil_diameter'
+    <h1><a id="Bilateral_Filtering_Preprocessor_972"></a>Bilateral Filtering Preprocessor:</h1>
+    <pre><samp> Parameter: 'bil_diameter'
     Description:
         diameter of each pixel neighbourhood that is used during filtering. If it is non-positive, it is computed from bil_sigma_space.
         
@@ -1017,16 +1051,16 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
  Additional References:
     https://docs.opencv.org/2.4/modules/imgproc/doc/filtering.html#bilateralfilter
 </samp></pre>
-<h1><a id="Normalized_Box_Filtering_Preprocessor_990"></a>Normalized Box Filtering Preprocessor:</h1>
-<pre><samp> Parameter: 'box_kernel_size'
+    <h1><a id="Normalized_Box_Filtering_Preprocessor_990"></a>Normalized Box Filtering Preprocessor:</h1>
+    <pre><samp> Parameter: 'box_kernel_size'
     Description:
         filter kernel size      
     
  Additional References:
     https://docs.opencv.org/2.4/modules/imgproc/doc/filtering.html#blur
 </samp></pre>
-<h1><a id="Cascade_TrackerSM_999"></a>Cascade Tracker/SM:</h1>
-<pre><samp> Parameter: 'casc_n_trackers'
+    <h1><a id="Cascade_TrackerSM_999"></a>Cascade Tracker/SM:</h1>
+    <pre><samp> Parameter: 'casc_n_trackers'
     Description:
         no. of trackers in the cascade
         
@@ -1048,8 +1082,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Description:
         no. of frames before the one in which failure is detected where the tracker is reinitialized;
 </samp></pre>
-<h1><a id="Corner_Based_Homography_CBH_SSM_1023"></a>Corner Based Homography (CBH) SSM:</h1>
-<pre><samp> Parameter: 'cbh_grad_eps'
+    <h1><a id="Corner_Based_Homography_CBH_SSM_1023"></a>Corner Based Homography (CBH) SSM:</h1>
+    <pre><samp> Parameter: 'cbh_grad_eps'
     Description:
         offset used for computing the numerical estimate of the first gradient (or Jacobian) of the transformation w.r.t. pixel locations; this is the distance(in x or y direction) between the pixel locations that are used in the method of central differences; 
         
@@ -1058,8 +1092,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         use normalized initial bounding box with respect to which all subsequent transformations are computed;
         refer 'aff_normalized_init' for more details;
 </samp></pre>
-<h1><a id="Cross_Cumulative_Residual_Entropy_CCRE_AM_1034"></a>Cross Cumulative Residual Entropy (CCRE) AM:</h1>
-<pre><samp> Parameter: 'ccre_n_bins'
+    <h1><a id="Cross_Cumulative_Residual_Entropy_CCRE_AM_1034"></a>Cross Cumulative Residual Entropy (CCRE) AM:</h1>
+    <pre><samp> Parameter: 'ccre_n_bins'
     Description:
         no. of bins in the histograms used internally - dimensionality of the CCRE error vector will be n_bins * n_bins; 
         if partition_of_unity ('ccre_pou') is enabled, this should be 2 more than the desired no. of bins (w.r.t normalized pixel range);
@@ -1088,8 +1122,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
  Additional References:
     Wang, F. &amp; Vemuri, B. C. Non-rigid multi-modal image registration using cross-cumulative residual entropy IJCV, Springer, 2007, 74, 201-215         
 </samp></pre>
-<h1><a id="Deep_Feature_Maps_DFM_AM_1065"></a>Deep Feature Maps (DFM) AM:</h1>
-<pre><samp> Parameter: 'dfm_nfmaps'
+    <h1><a id="Deep_Feature_Maps_DFM_AM_1065"></a>Deep Feature Maps (DFM) AM:</h1>
+    <pre><samp> Parameter: 'dfm_nfmaps'
     Description:
         no. of feature maps 
         
@@ -1121,8 +1155,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Mennatullah Siam, &quot;CNN Based Appearance Model with Approximate Nearest Neigbour Search&quot;, Project Report, 2016
     http://webdocs.cs.ualberta.ca/~vis/mtf/dfm_report.pdf
 </samp></pre>
-<h1><a id="Efficient_Second_order_Minimization_ESM_SM_1099"></a>Efficient Second order Minimization (ESM) SM:</h1>
-<pre><samp> Parameter: 'esm_jac_type'
+    <h1><a id="Efficient_Second_order_Minimization_ESM_SM_1099"></a>Efficient Second order Minimization (ESM) SM:</h1>
+    <pre><samp> Parameter: 'esm_jac_type'
     Description:
         type of Jacobian to be used with ESM
     Possible Values:
@@ -1153,8 +1187,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         Fraction of the maximum residual used as threshold for rejecting pixels;
         only matters if esm_spi_enable  is enabled; 
 </samp></pre>
-<h1><a id="Forward_Additive_Lucas_Kanade_FALK_SM_1132"></a>Forward Additive Lucas Kanade (FALK) SM:</h1>
-<pre><samp> Parameter: 'fa_hess_type'
+    <h1><a id="Forward_Additive_Lucas_Kanade_FALK_SM_1132"></a>Forward Additive Lucas Kanade (FALK) SM:</h1>
+    <pre><samp> Parameter: 'fa_hess_type'
     Description:
         type of Hessian to be used with FALK
     Possible Values:
@@ -1187,8 +1221,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         only matters if 'fa_show_grid' is enabled;
         only works with NT version of the SM;
 </samp></pre>
-<h1><a id="Forward_Compositional_Lucas_Kanade_FCLK_SM_1167"></a>Forward Compositional Lucas Kanade (FCLK) SM:</h1>
-<pre><samp> Parameter: 'fc_hess_type'
+    <h1><a id="Forward_Compositional_Lucas_Kanade_FCLK_SM_1167"></a>Forward Compositional Lucas Kanade (FCLK) SM:</h1>
+    <pre><samp> Parameter: 'fc_hess_type'
     Description:
         type of Hessian to be used with FCLK
     Possible Values:
@@ -1215,8 +1249,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         write additional debugging data to a text file named 'fc_debug.txt' in a sub directory called 'log' in the current working directory;
         only works with NT version of the SM;
 </samp></pre>
-<h1><a id="Feature_Tracker_1196"></a>Feature Tracker:</h1>
-<pre><samp> Parameter: 'feat_detector_type'
+    <h1><a id="Feature_Tracker_1196"></a>Feature Tracker:</h1>
+    <pre><samp> Parameter: 'feat_detector_type'
     Description:
         feature detector type
     Possible Values:
@@ -1290,8 +1324,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     each of the feature detectors and descriptors have their own parameters whose descriptions follow;
     FLANN (or its OpenCV) wrapper is used for matching the features so its parameters are also used here;
 </samp></pre>
-<h1><a id="SIFT_feature_detector_and_descriptor_1273"></a>SIFT feature detector and descriptor:</h1>
-<pre><samp> Parameter: 'sift_n_features'
+    <h1><a id="SIFT_feature_detector_and_descriptor_1273"></a>SIFT feature detector and descriptor:</h1>
+    <pre><samp> Parameter: 'sift_n_features'
     Description:
         number of best features to retain. The features are ranked by their scores (measured in SIFT algorithm as the local contrast)
         
@@ -1315,8 +1349,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/2.4/modules/nonfree/doc/feature_detection.html#sift-sift
     Lowe, D. G., 'Distinctive image features from scale-invariant keypoints', International journal of computer vision, Springer, 2004, 60, 91-110
 </samp></pre>
-<h1><a id="SURF_feature_detector_and_descriptor_1299"></a>SURF feature detector and descriptor:</h1>
-<pre><samp> Parameter: 'surf_hessian_threshold'
+    <h1><a id="SURF_feature_detector_and_descriptor_1299"></a>SURF feature detector and descriptor:</h1>
+    <pre><samp> Parameter: 'surf_hessian_threshold'
     Description:
         Threshold for hessian keypoint detector used in SURF.
         
@@ -1341,8 +1375,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/2.4/modules/nonfree/doc/feature_detection.html#surf
     Bay, H. and Tuytelaars, T. and Van Gool, L. “SURF: Speeded Up Robust Features”, 9th European Conference on Computer Vision, 2006
 </samp></pre>
-<h1><a id="BRISK_feature_detector_and_descriptor_1326"></a>BRISK feature detector and descriptor:</h1>
-<pre><samp> Parameter: 'brisk_thresh'
+    <h1><a id="BRISK_feature_detector_and_descriptor_1326"></a>BRISK feature detector and descriptor:</h1>
+    <pre><samp> Parameter: 'brisk_thresh'
     Description:
         FAST/AGAST detection threshold score
         
@@ -1358,8 +1392,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/2.4/modules/features2d/doc/feature_detection_and_description.html#brisk
     Stefan Leutenegger, Margarita Chli and Roland Siegwart: BRISK: Binary Robust Invariant Scalable Keypoints. ICCV 2011: 2548-2555.
 </samp></pre>
-<h1><a id="ORB_feature_detector_and_descriptor_1344"></a>ORB feature detector and descriptor:</h1>
-<pre><samp> Parameter: 'orb_n_features'
+    <h1><a id="ORB_feature_detector_and_descriptor_1344"></a>ORB feature detector and descriptor:</h1>
+    <pre><samp> Parameter: 'orb_n_features'
     Description:
         The maximum number of features to retain.
         
@@ -1405,8 +1439,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/2.4/modules/features2d/doc/feature_detection_and_description.html#orb
     Ethan Rublee, Vincent Rabaud, Kurt Konolige, Gary R. Bradski: ORB: An efficient alternative to SIFT or SURF. ICCV 2011: 2564-2571.
 </samp></pre>
-<h1><a id="MSER_feature_detector_1393"></a>MSER feature detector:</h1>
-<pre><samp> Parameter: 'mser_delta'
+    <h1><a id="MSER_feature_detector_1393"></a>MSER feature detector:</h1>
+    <pre><samp> Parameter: 'mser_delta'
     Description:
         TBA
         
@@ -1452,8 +1486,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     bool  = true;
     int  = 3;
 </samp></pre>
-<h1><a id="FAST_feature_detector_1441"></a>FAST feature detector:</h1>
-<pre><samp> Parameter: 'fast_threshold'
+    <h1><a id="FAST_feature_detector_1441"></a>FAST feature detector:</h1>
+    <pre><samp> Parameter: 'fast_threshold'
     Description:
         threshold on difference between intensity of the central pixel and pixels of a circle around this pixel.
         
@@ -1474,8 +1508,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/3.0-beta/modules/features2d/doc/feature_detection_and_description.html#fast
     E. Rosten. Machine Learning for High-speed Corner Detection, 2006.
 </samp></pre>
-<h1><a id="AGAST_feature_detector_1464"></a>AGAST feature detector:</h1>
-<pre><samp> Parameter: 'agast_threshold' / 'agast_non_max_suppression'
+    <h1><a id="AGAST_feature_detector_1464"></a>AGAST feature detector:</h1>
+    <pre><samp> Parameter: 'agast_threshold' / 'agast_non_max_suppression'
     Description:
         refer the corresponding parameters for the FAST detector
         
@@ -1495,8 +1529,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     http://www.i6.in.tum.de/Main/ResearchAgast
     Elmar Mair, Gregory D. Hager, Darius Burschka, Michael Suppa, and Gerhard Hirzinger. Adaptive and generic corner detection based on the accelerated segment test. In Proceedings of the European Conference on Computer Vision (ECCV'10), September 2010.
 </samp></pre>
-<h1><a id="GFTT_feature_detector_1486"></a>GFTT feature detector:</h1>
-<pre><samp> Parameter: 'gftt_max_corners'
+    <h1><a id="GFTT_feature_detector_1486"></a>GFTT feature detector:</h1>
+    <pre><samp> Parameter: 'gftt_max_corners'
     Description:
         Maximum number of corners to return. If there are more corners than are found, the strongest of them is returned.
         
@@ -1529,8 +1563,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/3.0-beta/doc/py_tutorials/py_feature2d/py_shi_tomasi/py_shi_tomasi.html
     J. Shi and C. Tomasi. Good Features to Track. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pages 593-600, June 1994.
 </samp></pre>
-<h1><a id="Star_feature_detector_1521"></a>Star feature detector:</h1>
-<pre><samp> Parameter: 'star_max_size'
+    <h1><a id="Star_feature_detector_1521"></a>Star feature detector:</h1>
+    <pre><samp> Parameter: 'star_max_size'
     Description:
         TBA
         
@@ -1554,8 +1588,9 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/3.0-beta/modules/xfeatures2d/doc/extra_features.html#starfeaturedetector
     Agrawal, M., Konolige, K., &amp; Blas, M. R. (2008). Censure: Center surround extremas for realtime feature detection and matching. In Computer Vision–ECCV 2008 (pp. 102-115). Springer Berlin Heidelberg.
 </samp></pre>
-<h1><a id="MSD_Maximal_SelfDissimilarity_feature_detector_1547"></a>MSD (Maximal Self-Dissimilarity) feature detector:</h1>
-<pre><samp> Parameter: 'msd_patch_radius'
+    <h1><a id="MSD_Maximal_SelfDissimilarity_feature_detector_1547"></a>MSD (Maximal Self-Dissimilarity) feature
+        detector:</h1>
+    <pre><samp> Parameter: 'msd_patch_radius'
     Description:
         TBA
         
@@ -1595,8 +1630,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/3.3.1/d0/dcf/classcv_1_1xfeatures2d_1_1MSDDetector.html
     Federico Tombari and Luigi Di Stefano. Interest points via maximal self-dissimilarities. In Asian Conference on Computer Vision – ACCV 2014, 2014.
 </samp></pre>
-<h1><a id="BoostDesc_feature_descriptor_1589"></a>BoostDesc feature descriptor:</h1>
-<pre><samp> Parameter: 'boost_desc_desc'
+    <h1><a id="BoostDesc_feature_descriptor_1589"></a>BoostDesc feature descriptor:</h1>
+    <pre><samp> Parameter: 'boost_desc_desc'
     Description:
         type of descriptor to use
     Possible Values:
@@ -1636,8 +1671,9 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     V. Lepetit T. Trzcinski, M. Christoudias and P. Fua. Boosting Binary Keypoint Descriptors. In Computer Vision and Pattern Recognition, 2013.
     M. Christoudias T. Trzcinski and V. Lepetit. Learning Image Descriptors with Boosting. submitted to IEEE Transactions on Pattern Analysis and Machine Intelligence (PAMI), 2013.
 </samp></pre>
-<h1><a id="VGG_Oxford_Visual_Geometry_Group_feature_descriptor_1631"></a>VGG (Oxford Visual Geometry Group) feature descriptor:</h1>
-<pre><samp> Parameter: 'vgg_desc'
+    <h1><a id="VGG_Oxford_Visual_Geometry_Group_feature_descriptor_1631"></a>VGG (Oxford Visual Geometry Group) feature
+        descriptor:</h1>
+    <pre><samp> Parameter: 'vgg_desc'
     Description:
         type of descriptor to use
     Possible Values:
@@ -1675,8 +1711,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/3.3.1/d6/d00/classcv_1_1xfeatures2d_1_1VGG.html
     K. Simonyan, A. Vedaldi, and A. Zisserman. Learning local feature descriptors using convex optimisation. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2014.
 </samp></pre>
-<h1><a id="DAISY_feature_descriptor_1671"></a>DAISY feature descriptor:</h1>
-<pre><samp> Parameter: 'daisy_radius'
+    <h1><a id="DAISY_feature_descriptor_1671"></a>DAISY feature descriptor:</h1>
+    <pre><samp> Parameter: 'daisy_radius'
     Description:
         radius of the descriptor at the initial scale 
 
@@ -1718,8 +1754,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/3.3.1/d9/d37/classcv_1_1xfeatures2d_1_1DAISY.html
     E. Tola, V. Lepetit, and P. Fua. DAISY: An Efficient Dense Descriptor Applied to Wide Baseline Stereo. IEEE Transactions on Pattern Analysis and Machine Intelligence, 32(5):815–830, May 2010.
 </samp></pre>
-<h1><a id="LATCH_feature_descriptor_1715"></a>LATCH feature descriptor:</h1>
-<pre><samp> Parameter: 'latch_bytes'
+    <h1><a id="LATCH_feature_descriptor_1715"></a>LATCH feature descriptor:</h1>
+    <pre><samp> Parameter: 'latch_bytes'
     Description:
         size of the descriptor - can be 64, 32, 16, 8, 4, 2 or 1
 
@@ -1738,8 +1774,9 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/3.3.1/d6/d36/classcv_1_1xfeatures2d_1_1LATCH.html
     Gil Levi and Tal Hassner, &quot;LATCH: Learned Arrangements of Three Patch Codes&quot;, arXiv preprint arXiv:1501.03719, 15 Jan. 2015
 </samp></pre>
-<h1><a id="LUCID_Locally_Uniform_Comparison_Image_Descriptor_feature_descriptor_1736"></a>LUCID (Locally Uniform Comparison Image Descriptor) feature descriptor:</h1>
-<pre><samp> Parameter: 'lucid_kernel'
+    <h1><a id="LUCID_Locally_Uniform_Comparison_Image_Descriptor_feature_descriptor_1736"></a>LUCID (Locally Uniform
+        Comparison Image Descriptor) feature descriptor:</h1>
+    <pre><samp> Parameter: 'lucid_kernel'
     Description:
         kernel for descriptor construction, where 1=3x3, 2=5x5, 3=7x7 and so forth 
 
@@ -1751,8 +1788,9 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/3.3.1/d4/d86/classcv_1_1xfeatures2d_1_1LUCID.html
     Eric Christiansen David Kriegman Ziegler, Andrew and Serge J. Belongie. Locally uniform comparison image descriptor.
 </samp></pre>
-<h1><a id="FREAK_Fast_Retina_Keypoint_feature_descriptor_1750"></a>FREAK (Fast Retina Keypoint) feature descriptor:</h1>
-<pre><samp> Parameter: 'freak_orientation_normalized'
+    <h1><a id="FREAK_Fast_Retina_Keypoint_feature_descriptor_1750"></a>FREAK (Fast Retina Keypoint) feature descriptor:
+    </h1>
+    <pre><samp> Parameter: 'freak_orientation_normalized'
     Description:
         enable orientation normalization
 
@@ -1772,8 +1810,9 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/3.3.1/df/db4/classcv_1_1xfeatures2d_1_1FREAK.html
     Alexandre Alahi, Raphael Ortiz, and Pierre Vandergheynst. Freak: Fast retina keypoint. In Computer Vision and Pattern Recognition (CVPR), 2012 IEEE Conference on, pages 510–517. Ieee, 2012.
 </samp></pre>
-<h1><a id="BRIEF_Binary_Robust_Independent_Elementary_Features_feature_descriptor_1772"></a>BRIEF (Binary Robust Independent Elementary Features) feature descriptor:</h1>
-<pre><samp> Parameter: 'freak_orientation_normalized'
+    <h1><a id="BRIEF_Binary_Robust_Independent_Elementary_Features_feature_descriptor_1772"></a>BRIEF (Binary Robust
+        Independent Elementary Features) feature descriptor:</h1>
+    <pre><samp> Parameter: 'freak_orientation_normalized'
     Description:
         legth of the descriptor in bytes, valid values are: 16, 32 (default) or 64
 
@@ -1785,8 +1824,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     https://docs.opencv.org/3.3.1/d1/d93/classcv_1_1xfeatures2d_1_1BriefDescriptorExtractor.html
     Michael Calonder, Vincent Lepetit, Christoph Strecha, and Pascal Fua. Brief: Binary robust independent elementary features. In Computer Vision–ECCV 2010, pages 778–792. Springer, 2010.
 </samp></pre>
-<h1><a id="Gaussian_Filtering_Preprocessor_1787"></a>Gaussian Filtering Preprocessor:</h1>
-<pre><samp> Parameter: 'gauss_kernel_size'
+    <h1><a id="Gaussian_Filtering_Preprocessor_1787"></a>Gaussian Filtering Preprocessor:</h1>
+    <pre><samp> Parameter: 'gauss_kernel_size'
     Description:
         Gaussian kernel size; this is a single number so that only square kernels are supported;
         
@@ -1801,18 +1840,18 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
  Additional References:
     https://docs.opencv.org/2.4/modules/imgproc/doc/filtering.html#gaussianblur 
 </samp></pre>
-<h1><a id="Gain__Bias_GB_ILM_1804"></a>Gain &amp; Bias (GB) ILM:</h1>
-<pre><samp> Parameter: 'gb_additive_update'
+    <h1><a id="Gain__Bias_GB_ILM_1804"></a>Gain &amp; Bias (GB) ILM:</h1>
+    <pre><samp> Parameter: 'gb_additive_update'
     Description:
         use additive instead of compositional updates for updating the ILM parameters;
 </samp></pre>
-<h1><a id="Forward_Compositional_Steepest_Descent_1810"></a>Forward Compositional Steepest Descent:</h1>
-<pre><samp> Parameter: 'sd_learning_rate'
+    <h1><a id="Forward_Compositional_Steepest_Descent_1810"></a>Forward Compositional Steepest Descent:</h1>
+    <pre><samp> Parameter: 'sd_learning_rate'
     Description:
         learning rate for iteratively computing the SSM state update from the Jacobian;
 </samp></pre>
-<h1><a id="GridTracker_and_RKLT_1817"></a>GridTracker and RKLT:</h1>
-<pre><samp> Parameter: 'grid_sm' / 'grid_am' / 'grid_ssm' / 'grid_ilm'
+    <h1><a id="GridTracker_and_RKLT_1817"></a>GridTracker and RKLT:</h1>
+    <pre><samp> Parameter: 'grid_sm' / 'grid_am' / 'grid_ssm' / 'grid_ilm'
     Description:
         Search method, appearance model, state space model and illumination model for the individual patch trackers used by the Grid Tracker;
             providing 'cv' for grid_sm will run GridTrackerCV that uses OpenCV KLT trackers instead of MTF trackers as patch trackers
@@ -1902,8 +1941,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         maintain the image gradient constant across iterations while computing the optical flow;
         only matters if 'grid_sm' is set to 'flow';
 </samp></pre>
-<h1><a id="RKLT_1909"></a>RKLT:</h1>
-<pre><samp> Parameter: 'rkl_sm'
+    <h1><a id="RKLT_1909"></a>RKLT:</h1>
+    <pre><samp> Parameter: 'rkl_sm'
     Description:
         SM for the template tracker used by RKLT; the corresponding AM and SSM are specified by 'mtf_am' and 'mtf_ssm' respectively;
         
@@ -1926,9 +1965,10 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Description:
         threshold to decide if the template tracker has failed; only matters if 'rkl_failure_detection' is enabled
 </samp></pre>
-<p>In addition to these parameters, the performance of GridTracker/RKLT is also affected by the following SSM estimator parameters.</p>
-<h1><a id="SSM_Estimator_1936"></a>SSM Estimator:</h1>
-<pre><samp> Parameter: 'est_method'
+    <p>In addition to these parameters, the performance of GridTracker/RKLT is also affected by the following SSM
+        estimator parameters.</p>
+    <h1><a id="SSM_Estimator_1936"></a>SSM Estimator:</h1>
+    <pre><samp> Parameter: 'est_method'
     Description:
         method used to estimate the best fit SSM parameters between the two sets of points representing the centroids of the locations of the patch trackers in two consecutive frames
     Possible Values:
@@ -1970,8 +2010,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Description:
         no. of iterations to use for the optional Levenberg Marquardt refinement step if it is enabled; 
 </samp></pre>
-<h1><a id="Homography_SSM_1980"></a>Homography SSM:</h1>
-<pre><samp> Parameter: 'hom_normalized_init'
+    <h1><a id="Homography_SSM_1980"></a>Homography SSM:</h1>
+    <pre><samp> Parameter: 'hom_normalized_init'
     Description:
         use normalized initial bounding box with respect to which all subsequent transformations are computed;
         refer 'aff_normalized_init' for more details;
@@ -1981,13 +2021,13 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         use corner based sampling for stochastic SMs; similar to 'aff_pt_based_sampling' except that the perturbations are applied to the 4 bounding box corners instead of the 3 points as in affine;
         also, geometric sampling in this case involves adding different perturbation directly to the 8 state parameters of this SSM unlike affine where a specialized geometric representation is used instead;
 </samp></pre>
-<h1><a id="Hierarchical_SSM_tracker_1992"></a>Hierarchical SSM tracker:</h1>
-<pre><samp> Parameter: 'hrch_sm' / 'hrch_sm'
+    <h1><a id="Hierarchical_SSM_tracker_1992"></a>Hierarchical SSM tracker:</h1>
+    <pre><samp> Parameter: 'hrch_sm' / 'hrch_sm'
     Description:
         AM and SSM for the hierarchical SSM tracker 
 </samp></pre>
-<h1><a id="Inverse_Additive_Lucas_Kanade_IALK_SM_1998"></a>Inverse Additive Lucas Kanade (IALK) SM:</h1>
-<pre><samp> Parameter: 'ia_hess_type'
+    <h1><a id="Inverse_Additive_Lucas_Kanade_IALK_SM_1998"></a>Inverse Additive Lucas Kanade (IALK) SM:</h1>
+    <pre><samp> Parameter: 'ia_hess_type'
     Description:
         type of Hessian to be used with IALK
     Possible Values:
@@ -1995,8 +2035,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         1:  Forward/current Self (or extended Gauss Newton) Hessian
         2:  Standard or approximate Forward Newton Hessian
 </samp></pre>
-<h1><a id="Inverse_Compositional_Lucas_Kanade_ICLK_SM_2008"></a>Inverse Compositional Lucas Kanade (ICLK) SM:</h1>
-<pre><samp> Parameter: 'ic_hess_type'
+    <h1><a id="Inverse_Compositional_Lucas_Kanade_ICLK_SM_2008"></a>Inverse Compositional Lucas Kanade (ICLK) SM:</h1>
+    <pre><samp> Parameter: 'ic_hess_type'
     Description:
         type of Hessian to be used with ICLK
     Possible Values:
@@ -2013,14 +2053,14 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         enable updating the SSM gradient in the setRegion function;
         only works with the templated version of the SM;
 </samp></pre>
-<h1><a id="Isometry_SSM_2027"></a>Isometry SSM:</h1>
-<pre><samp> Parameter: 'iso_pt_based_sampling'
+    <h1><a id="Isometry_SSM_2027"></a>Isometry SSM:</h1>
+    <pre><samp> Parameter: 'iso_pt_based_sampling'
     Description:
         use point based sampling for stochastic SMs; refer 'aff_pt_based_sampling' for details;
         here the perturbations are applied to the two opposite bounding box corners and geometric sampling involves adding different perturbation directly to the 5 state parameters of this SSM unlike affine where a specialized geometric representation is used instead;
 </samp></pre>
-<h1><a id="Lie_Affine_SSM_2034"></a>Lie Affine SSM:</h1>
-<pre><samp> Parameter: 'laff_normalized_init'
+    <h1><a id="Lie_Affine_SSM_2034"></a>Lie Affine SSM:</h1>
+    <pre><samp> Parameter: 'laff_normalized_init'
     Description:
         use normalized initial bounding box with respect to which all subsequent transformations are computed;
         refer 'aff_normalized_init' for more details;
@@ -2029,8 +2069,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Description:
         offset used for computing the numerical estimate of the first gradient (or Jacobian) of the transformation w.r.t. pixel locations; this is the distance(in x or y direction) between the pixel locations that are used in the method of central differences; 
 </samp></pre>
-<h1><a id="Lie_Homography_SSM_2045"></a>Lie Homography SSM:</h1>
-<pre><samp> Parameter: 'lhom_normalized_init'
+    <h1><a id="Lie_Homography_SSM_2045"></a>Lie Homography SSM:</h1>
+    <pre><samp> Parameter: 'lhom_normalized_init'
     Description:
         use normalized initial bounding box with respect to which all subsequent transformations are computed;
         refer 'aff_normalized_init' for more details;
@@ -2039,8 +2079,9 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Description:
         offset used for computing the numerical estimate of the first gradient (or Jacobian) of the transformation w.r.t. pixel locations; this is the distance(in x or y direction) between the pixel locations that are used in the method of central differences; 
 </samp></pre>
-<h1><a id="Localized_KullbackLeibler_Divergence_LKLD_AM_2056"></a>Localized Kullback-Leibler Divergence (LKLD) AM:</h1>
-<pre><samp> Parameter: 'lkld_n_bins' / 'lkld_pre_seed' / 'lkld_pou'
+    <h1><a id="Localized_KullbackLeibler_Divergence_LKLD_AM_2056"></a>Localized Kullback-Leibler Divergence (LKLD) AM:
+    </h1>
+    <pre><samp> Parameter: 'lkld_n_bins' / 'lkld_pre_seed' / 'lkld_pou'
     Description:
         meaning is same as the corresponding parameters for CCRE;
         
@@ -2055,8 +2096,8 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
         
  Note:  This AM is not completely implemented yet so might not work correctly with all SMs;
 </samp></pre>
-<h1><a id="Levenberg_Marquardt_SM_2073"></a>Levenberg Marquardt SM:</h1>
-<pre><samp> Parameter: 'lm_delta_init'
+    <h1><a id="Levenberg_Marquardt_SM_2073"></a>Levenberg Marquardt SM:</h1>
+    <pre><samp> Parameter: 'lm_delta_init'
     Description:
         value with which the delta is initialized in each frame;
         
@@ -2067,21 +2108,21 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
  Additional Reference:
     Baker, S. &amp; Matthews, I., 'Lucas-Kanade 20 Years On: A Unifying Framework', IJCV, Kluwer Academic Publishers, 2004, 56, 221-255
 </samp></pre>
-<h1><a id="Median_Filtering_Preprocessor_2086"></a>Median Filtering Preprocessor:</h1>
-<pre><samp> Parameter: 'med_kernel_size'
+    <h1><a id="Median_Filtering_Preprocessor_2086"></a>Median Filtering Preprocessor:</h1>
+    <pre><samp> Parameter: 'med_kernel_size'
     Description:
         Median filter kernel size; this is a single number so that only square kernels are supported;
     
  Additional Reference:
     https://docs.opencv.org/2.4/modules/imgproc/doc/filtering.html#medianblur   
 </samp></pre>
-<h1><a id="Normalized_Cross_Correlation_NCC_AM_2095"></a>Normalized Cross Correlation (NCC) AM:</h1>
-<pre><samp> Parameter: 'ncc_fast_hess'
+    <h1><a id="Normalized_Cross_Correlation_NCC_AM_2095"></a>Normalized Cross Correlation (NCC) AM:</h1>
+    <pre><samp> Parameter: 'ncc_fast_hess'
     Description:
         use an approximate version of the self Hessian that is faster to compute; this was originally implemented as a buggy version of the correct self Hessian but was found to perform just as well at lower computational cost;
 </samp></pre>
-<h1><a id="Normalized_Gradient_Fields_NGF_AM_2101"></a>Normalized Gradient Fields (NGF) AM:</h1>
-<pre><samp> Parameter: 'ngf_eta'
+    <h1><a id="Normalized_Gradient_Fields_NGF_AM_2101"></a>Normalized Gradient Fields (NGF) AM:</h1>
+    <pre><samp> Parameter: 'ngf_eta'
     Description:
         estimate of noise level in the image
 
@@ -2094,21 +2135,22 @@ any invalid values for <samp>arg_name</samp> will be ignored along with its <sam
     Jan Modersitzki: FAIR - Flexible Algorithms for Image Registration, SIAM 2009
     https://github.com/C4IR/FAIR.m      
 </samp></pre>
-<h1><a id="Mutual_Information_MI_AM_2116"></a>Mutual Information (MI) AM:</h1>
-<pre><samp> Parameter: 'mi_n_bins' / 'mi_preseed' / 'mi_pou'
+    <h1><a id="Mutual_Information_MI_AM_2116"></a>Mutual Information (MI) AM:</h1>
+    <pre><samp> Parameter: 'mi_n_bins' / 'mi_preseed' / 'mi_pou'
     Description:
         meaning is same as the corresponding parameters for CCRE;
         
  Additional Reference:
     Dame, A., 'A unified direct approach for visual servoing and visual tracking using mutual information', University of Rennes, 2010
 </samp></pre>
-<h1><a id="Normalized_Sum_of_Squared_Differences_NSSD_AM_2125"></a>Normalized Sum of Squared Differences (NSSD) AM:</h1>
-<pre><samp> Parameter: 'norm_pix_min' / 'norm_pix_max'
+    <h1><a id="Normalized_Sum_of_Squared_Differences_NSSD_AM_2125"></a>Normalized Sum of Squared Differences (NSSD) AM:
+    </h1>
+    <pre><samp> Parameter: 'norm_pix_min' / 'norm_pix_max'
     Description:
         minimum and maximum values within which to normalize the pixel values       
 </samp></pre>
-<h1><a id="Nearest_Neighbour_NN_SM_2131"></a>Nearest Neighbour (NN) SM:</h1>
-<pre><samp> Parameter: 'nn_max_iters'
+    <h1><a id="Nearest_Neighbour_NN_SM_2131"></a>Nearest Neighbour (NN) SM:</h1>
+    <pre><samp> Parameter: 'nn_max_iters'
     Description:
         maximum no. of iterations per frame 
         
@@ -2204,8 +2246,8 @@ Parameter:  'nn_save_index'
         remove the sample corresponding to the nearest neighbour found in each frame;
         does not work with GNN at present;
 </samp></pre>
-<h1><a id="Multi_Layer_NN_2229"></a>Multi Layer NN:</h1>
-<pre><samp> Parameter: 'nnk_n_layers'
+    <h1><a id="Multi_Layer_NN_2229"></a>Multi Layer NN:</h1>
+    <pre><samp> Parameter: 'nnk_n_layers'
     Description:
         no. of layers in the cascade setup;
 
@@ -2213,8 +2255,8 @@ Parameter:  'nn_save_index'
     Description:
         similar to nn_ssm_sigma_ids except it must be provided for each layer of the tracker separately;er of steps for which the search for the best matching sample within the graph is carried out;
 </samp></pre>
-<h1><a id="Graph_based_NN_GNN_2239"></a>Graph based NN (GNN):</h1>
-<pre><samp> Parameter: 'nn_gnn_degree'
+    <h1><a id="Graph_based_NN_GNN_2239"></a>Graph based NN (GNN):</h1>
+    <pre><samp> Parameter: 'nn_gnn_degree'
     Description:
         no. of neighbouring nodes with which each node in the graph is connected
         
@@ -2240,8 +2282,8 @@ Parameter:  'nn_save_index'
  Additional Reference:  
     Hajebi, K.; Abbasi-Yadkori, Y.; Shahbazi, H. &amp; Zhang, H., 'Fast approximate nearest-neighbor search with k-nearest neighbor graph', IJCAI Proceedings-International Joint Conference on Artificial Intelligence, 2011, 22, 1312 (ijcai.org/papers11/Papers/IJCAI11-222.pdf)
 </samp></pre>
-<h1><a id="FLANN_based_GNN_FGNN_2268"></a>FLANN based GNN (FGNN):</h1>
-<pre><samp> Parameter: 'nn_fgnn_index_type'
+    <h1><a id="FLANN_based_GNN_FGNN_2268"></a>FLANN based GNN (FGNN):</h1>
+    <pre><samp> Parameter: 'nn_fgnn_index_type'
     Description:
         FLANN index type of the approximate NN search method used for building the graph;
         if set to 0, then FLANN based graph building in GNN is disabled;
@@ -2250,8 +2292,8 @@ Parameter:  'nn_save_index'
  Additional Reference:  
     section 4.2.1.1 of the thesis (http://webdocs.cs.ualberta.ca/~vis/mtf/mtf_thesis.pdf)
 </samp></pre>
-<h1><a id="FLANN_search_parameters_2279"></a>FLANN search parameters:</h1>
-<pre><samp> Parameter: 'nn_srch_checks'
+    <h1><a id="FLANN_search_parameters_2279"></a>FLANN search parameters:</h1>
+    <pre><samp> Parameter: 'nn_srch_checks'
     Description:
         specifies the maximum leafs to visit when searching for neighbours; a higher value for this parameter would give better search precision, but also take more time;
         for all leafs to be checked use the value CHECKS UNLIMITED (-1); if automatic configuration was used when the index was created, the number of checks required to achieve the specified precision was also computed, to use that value specify CHECKS_AUTOTUNED (-2)
@@ -2286,13 +2328,13 @@ Parameter:  'nn_save_index'
  Additional Reference:  
     section 3.1.6 of FLANN manual (https://www.cs.ubc.ca/research/flann/uploads/FLANN/flann_manual-1.8.4.pdf)   
 </samp></pre>
-<h1><a id="FLANN_KD_Tree_index_2316"></a>FLANN KD Tree index:</h1>
-<pre><samp> Parameter: 'nn_kdt_trees'
+    <h1><a id="FLANN_KD_Tree_index_2316"></a>FLANN KD Tree index:</h1>
+    <pre><samp> Parameter: 'nn_kdt_trees'
     Description:
         no. of trees to use for KDTree index;
 </samp></pre>
-<h1><a id="FLANN_KMeans_and_Composite_index_2322"></a>FLANN KMeans and Composite index:</h1>
-<pre><samp> Parameter: 'nn_km_branching'
+    <h1><a id="FLANN_KMeans_and_Composite_index_2322"></a>FLANN KMeans and Composite index:</h1>
+    <pre><samp> Parameter: 'nn_km_branching'
     Description:
         branching factor;
         
@@ -2308,8 +2350,8 @@ Parameter:  'nn_save_index'
     Description:
         cluster boundary index. Used when searching the kmeans tree         
 </samp></pre>
-<h1><a id="FLANN_KMeans_and_Composite_index_2340"></a>FLANN KMeans and Composite index:</h1>
-<pre><samp> Parameter: 'nn_km_branching'
+    <h1><a id="FLANN_KMeans_and_Composite_index_2340"></a>FLANN KMeans and Composite index:</h1>
+    <pre><samp> Parameter: 'nn_km_branching'
     Description:
         branching factor;
         
@@ -2325,18 +2367,18 @@ Parameter:  'nn_save_index'
     Description:
         cluster boundary index. Used when searching the kmeans tree 
 </samp></pre>
-<h1><a id="FLANN_KD_Tree_Single_index_2358"></a>FLANN KD Tree Single index:</h1>
-<pre><samp> Parameter: 'nn_kdts_leaf_max_size'
+    <h1><a id="FLANN_KD_Tree_Single_index_2358"></a>FLANN KD Tree Single index:</h1>
+    <pre><samp> Parameter: 'nn_kdts_leaf_max_size'
     Description:
         maximum no. of leaf nodes       
 </samp></pre>
-<h1><a id="FLANN_KD_Tree_CUDA_index_2364"></a>FLANN KD Tree CUDA index:</h1>
-<pre><samp> Parameter: 'nn_kdtc_leaf_max_size'
+    <h1><a id="FLANN_KD_Tree_CUDA_index_2364"></a>FLANN KD Tree CUDA index:</h1>
+    <pre><samp> Parameter: 'nn_kdtc_leaf_max_size'
     Description:
         maximum no. of leaf nodes       
 </samp></pre>
-<h1><a id="FLANN_Hierarchical_Clustering_index_2370"></a>FLANN Hierarchical Clustering index:</h1>
-<pre><samp> Parameter: 'nn_hc_branching'
+    <h1><a id="FLANN_Hierarchical_Clustering_index_2370"></a>FLANN Hierarchical Clustering index:</h1>
+    <pre><samp> Parameter: 'nn_hc_branching'
     Description:
         branching factor;
         
@@ -2352,8 +2394,8 @@ Parameter:  'nn_save_index'
     Description:
         maximum leaf size
 </samp></pre>
-<h1><a id="FLANN_Autotuned_index_2388"></a>FLANN Auto-tuned index:</h1>
-<pre><samp> Parameter: 'nn_auto_target_precision'
+    <h1><a id="FLANN_Autotuned_index_2388"></a>FLANN Auto-tuned index:</h1>
+    <pre><samp> Parameter: 'nn_auto_target_precision'
     Description:
         precision desired (used for autotuning, -1 otherwise);
         
@@ -2369,8 +2411,8 @@ Parameter:  'nn_save_index'
     Description:
          what fraction of the dataset to use for autotuning
 </samp></pre>
-<h1><a id="Principal_Component_Analysis_PCA_AM_2406"></a>Principal Component Analysis (PCA) AM:</h1>
-<pre><samp> Parameter: 'pca_n_eigenvec'
+    <h1><a id="Principal_Component_Analysis_PCA_AM_2406"></a>Principal Component Analysis (PCA) AM:</h1>
+    <pre><samp> Parameter: 'pca_n_eigenvec'
     Description:
         no. of eigen vectors
         
@@ -2389,8 +2431,8 @@ Parameter:  'nn_save_index'
 Additional References:
     D. A. Ross, J. Lim, R.-S. Lin, and M.-H. Yang, “Incremental Learning for Robust Visual Tracking,” IJCV, vol. 77, no. 1-3, pp. 125–141, 2008
 </samp></pre>
-<h1><a id="Particle_Filter_PF_SM_2427"></a>Particle Filter (PF) SM:</h1>
-<pre><samp> Parameter: 'pf_max_iters'
+    <h1><a id="Particle_Filter_PF_SM_2427"></a>Particle Filter (PF) SM:</h1>
+    <pre><samp> Parameter: 'pf_max_iters'
     Description:
         maximum no. of iterations per frame 
         
@@ -2525,8 +2567,8 @@ Additional References:
         write additional debugging data to a text files named in a sub directory called 'log' in the current working directory as well as print some of it onto the terminal;
         only works with NT version of the SM;
 </samp></pre>
-<h1><a id="Multi_Layer_PF_2564"></a>Multi Layer PF:</h1>
-<pre><samp> Parameter: 'pfk_n_layers'
+    <h1><a id="Multi_Layer_PF_2564"></a>Multi Layer PF:</h1>
+    <pre><samp> Parameter: 'pfk_n_layers'
     Description:
         no. of layers in the cascade setup;
         
@@ -2534,8 +2576,8 @@ Additional References:
     Description:
         similar to 'pf_ssm_sigma_ids' except it must be provided for each layer of the tracker separately;
 </samp></pre>
-<h1><a id="Piecewise_Gain__Bias_PGB_ILM_2574"></a>Piecewise Gain &amp; Bias (PGB) ILM:</h1>
-<pre><samp> Parameter: 'pgb_additive_update'
+    <h1><a id="Piecewise_Gain__Bias_PGB_ILM_2574"></a>Piecewise Gain &amp; Bias (PGB) ILM:</h1>
+    <pre><samp> Parameter: 'pgb_additive_update'
     Description:
         use additive instead of compositional updates for updating the ILM parameters;  
         not implemented yet;
@@ -2544,8 +2586,8 @@ Additional References:
     Description:
         size of the grid of subregions in x and y directions into which the image patch is divided; 
 </samp></pre>
-<h1><a id="Parallel_Tracker_2585"></a>Parallel Tracker:</h1>
-<pre><samp> Parameter: 'prl_n_trackers'
+    <h1><a id="Parallel_Tracker_2585"></a>Parallel Tracker:</h1>
+    <pre><samp> Parameter: 'prl_n_trackers'
     Description:
         number of trackers to be run in parallel;
         
@@ -2565,8 +2607,8 @@ Additional References:
     Description:
         same meaning as the corresponding parameters of cascade tracker;
 </samp></pre>
-<h1><a id="Pyramidal_Tracker_2607"></a>Pyramidal Tracker:</h1>
-<pre><samp> Parameter: 'pyr_sm'
+    <h1><a id="Pyramidal_Tracker_2607"></a>Pyramidal Tracker:</h1>
+    <pre><samp> Parameter: 'pyr_sm'
     Description:
         SM for the underlying tracker; its AM and SSM are taken from mtf_am and mtf_ssm respectively;
         
@@ -2587,8 +2629,8 @@ Additional References:
     Description:
         show the image for each level in the pyramid annotated with the tracker's location;  
 </samp></pre>
-<h1><a id="Radial_Basis_Function_RBF_ILM_2630"></a>Radial Basis Function (RBF) ILM:</h1>
-<pre><samp> Parameter: 'rbf_additive_update'
+    <h1><a id="Radial_Basis_Function_RBF_ILM_2630"></a>Radial Basis Function (RBF) ILM:</h1>
+    <pre><samp> Parameter: 'rbf_additive_update'
     Description:
         use additive instead of compositional updates for updating the ILM parameters;  
         not implemented yet;
@@ -2597,8 +2639,8 @@ Additional References:
     Description:
         size of the grid of control points in x and y directions that is used for computing the RBF surface;    
 </samp></pre>
-<h1><a id="Regression_networks_RG_SM_2641"></a>Regression networks (RG) SM:</h1>
-<pre><samp> Parameter: 'rg_n_samples' / 'rg_load_index' / 'rg_save_index' / 'rg_ssm_sigma_ids' / 'rg_ssm_mean_ids' / 'rg_pix_sigma' / 'rg_additive_update' / 'rg_add_points' / 'rg_remove_points'
+    <h1><a id="Regression_networks_RG_SM_2641"></a>Regression networks (RG) SM:</h1>
+    <pre><samp> Parameter: 'rg_n_samples' / 'rg_load_index' / 'rg_save_index' / 'rg_ssm_sigma_ids' / 'rg_ssm_mean_ids' / 'rg_pix_sigma' / 'rg_additive_update' / 'rg_add_points' / 'rg_remove_points'
     Description:
         same as the corresponding parameters for NN
         
@@ -2626,8 +2668,9 @@ Additional References:
     Description:
         enable preprocessing            
 </samp></pre>
-<h1><a id="Sum_of_Conditional_Variance_SCVReversed_SCV_RSCVLocalized_SCV_LSCVLocalized_RSCV_LRSCV_AMs_2671"></a>Sum of Conditional Variance (SCV)/Reversed SCV (RSCV)/Localized SCV (LSCV)/Localized RSCV (LRSCV) AMs:</h1>
-<pre><samp> Parameter: 'scv_n_bins'
+    <h1><a id="Sum_of_Conditional_Variance_SCVReversed_SCV_RSCVLocalized_SCV_LSCVLocalized_RSCV_LRSCV_AMs_2671"></a>Sum
+        of Conditional Variance (SCV)/Reversed SCV (RSCV)/Localized SCV (LSCV)/Localized RSCV (LRSCV) AMs:</h1>
+    <pre><samp> Parameter: 'scv_n_bins'
     Description:
         number of bins in the joint histogram
         
@@ -2658,8 +2701,8 @@ Additional References:
  Additional Reference:
     Richa, R.; Sznitman, R.; Taylor, R. &amp; Hager, G. 'Visual tracking using the sum of conditional variance', IROS, 2011, 2953-2958
 </samp></pre>
-<h1><a id="SCV_2704"></a>SCV:</h1>
-<pre><samp> Parameter: 'scv_hist_type'
+    <h1><a id="SCV_2704"></a>SCV:</h1>
+    <pre><samp> Parameter: 'scv_hist_type'
     Description:
         method used for computing the joint histogram:
     Possible Values:
@@ -2667,13 +2710,13 @@ Additional References:
         1:  Bilinearr interpolation
         2:  Parzen density estimation with BSpline function of order 3 is used as the kernel function
 </samp></pre>
-<h1><a id="RSCV_2713"></a>RSCV:</h1>
-<pre><samp> Parameter: 'scv_use_bspl'
+    <h1><a id="RSCV_2713"></a>RSCV:</h1>
+    <pre><samp> Parameter: 'scv_use_bspl'
     Description:
         use BSpline kernel of order 3 while computing the joint histogram that is used for computing the sum of conditional variance; the Dirac Delta function is used otherwise;
 </samp></pre>
-<h1><a id="LSCV_and_LRSCV_2719"></a>LSCV and LRSCV:</h1>
-<pre><samp> Parameter: 'scv_affine_mapping'
+    <h1><a id="LSCV_and_LRSCV_2719"></a>LSCV and LRSCV:</h1>
+    <pre><samp> Parameter: 'scv_affine_mapping'
     Description:
         use affine or linear mapping instead of the standard one;
         only supported in LSCV and LRSCV;
@@ -2695,8 +2738,8 @@ Additional References:
  Additional Reference:
     Richa, R.; Souza, M.; Scandaroli, G.; Comunello, E. &amp; von Wangenheim, A. 'Direct visual tracking under extreme illumination variations using the sum of conditional variance', Image Processing (ICIP), 2014 IEEE International Conference on, 2014, 373-377            
 </samp></pre>
-<h1><a id="Similitude_SSM_2743"></a>Similitude SSM:</h1>
-<pre><samp> Parameter: 'sim_normalized_init'
+    <h1><a id="Similitude_SSM_2743"></a>Similitude SSM:</h1>
+    <pre><samp> Parameter: 'sim_normalized_init'
     Description:
         use normalized initial bounding box with respect to which all subsequent transformations are computed;
         refer 'aff_normalized_init' for more details;
@@ -2712,8 +2755,8 @@ Additional References:
         only matters if 'sim_geom_sampling' is disabled;
         if both sim_geom_sampling and sim_pt_based_sampling are disabled, perturbations are applied directly to the state parameters;
 </samp></pre>
-<h1><a id="SL3_SSM_2761"></a>SL3 SSM:</h1>
-<pre><samp> Parameter: 'sl3_normalized_init'
+    <h1><a id="SL3_SSM_2761"></a>SL3 SSM:</h1>
+    <pre><samp> Parameter: 'sl3_normalized_init'
     Description:
         use normalized initial bounding box with respect to which all subsequent transformations are computed;
         refer 'aff_normalized_init' for more details;   
@@ -2731,8 +2774,8 @@ Additional References:
     Description:
         enable printing and writing of debugging data
 </samp></pre>
-<h1><a id="Sobel_Filtering_Preprocessor_2781"></a>Sobel Filtering Preprocessor:</h1>
-<pre><samp> Parameter: 'sobel_kernel_size'
+    <h1><a id="Sobel_Filtering_Preprocessor_2781"></a>Sobel Filtering Preprocessor:</h1>
+    <pre><samp> Parameter: 'sobel_kernel_size'
     Description:
         Sobel filter kernel size; this is a single number so that only square kernels are supported;
     
@@ -2743,8 +2786,8 @@ Additional References:
  Additional Reference:
     https://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/sobel_derivatives/sobel_derivatives.html
 </samp></pre>
-<h1><a id="Selective_pixel_integration_SPI_2794"></a>Selective pixel integration (SPI):</h1>
-<pre><samp> Parameter: 'spi_type'
+    <h1><a id="Selective_pixel_integration_SPI_2794"></a>Selective pixel integration (SPI):</h1>
+    <pre><samp> Parameter: 'spi_type'
     Description:
         SPI model
     Possible Values:
@@ -2755,13 +2798,13 @@ Additional References:
  
  Note:  SPI can only be used if it is enabled during compilation; also SSD and NCC are the only AMs for which SPI support has been implemented though all SSMs do support it;
 </samp></pre>
-<h1><a id="Pixel_difference_SPI_model_2807"></a>Pixel difference SPI model:</h1>
-<pre><samp> Parameter: 'spi_pix_diff_thresh'
+    <h1><a id="Pixel_difference_SPI_model_2807"></a>Pixel difference SPI model:</h1>
+    <pre><samp> Parameter: 'spi_pix_diff_thresh'
     Description:
         pixel difference threshold between the template and the current patch so that pixels with difference above this value are turned off
 </samp></pre>
-<h1><a id="Pixel_gradient_norm_SPI_model_2813"></a>Pixel gradient norm SPI model:</h1>
-<pre><samp> Parameter: 'spi_grad_thresh'
+    <h1><a id="Pixel_gradient_norm_SPI_model_2813"></a>Pixel gradient norm SPI model:</h1>
+    <pre><samp> Parameter: 'spi_grad_thresh'
     Description:
         pixel gradient norm threshold so that pixels with gradient norm less than value this are turned off
         
@@ -2769,8 +2812,8 @@ Additional References:
     Description:
         use the union of the SPI masks computed using the initial and current gradients as the overall SPI mask so that only pixels that are turned on in both masks will be turned on in the final mask
 </samp></pre>
-<h1><a id="GFTT_SPI_model_2823"></a>GFTT SPI model:</h1>
-<pre><samp> Parameter: 'spi_gftt_max_corners' / 'spi_gftt_quality_level' / 'spi_gftt_min_distance' / 'spi_gftt_block_size' / 'spi_gftt_use_harris_detector' /  'spi_gftt_k'
+    <h1><a id="GFTT_SPI_model_2823"></a>GFTT SPI model:</h1>
+    <pre><samp> Parameter: 'spi_gftt_max_corners' / 'spi_gftt_quality_level' / 'spi_gftt_min_distance' / 'spi_gftt_block_size' / 'spi_gftt_use_harris_detector' /  'spi_gftt_k'
     Description:
         refer GFTT feature detector
     
@@ -2786,8 +2829,8 @@ Additional References:
  Additional Reference:
     https://docs.opencv.org/2.4/modules/imgproc/doc/feature_detection.html#goodfeaturestotrack
 </samp></pre>
-<h1><a id="Spline_SSM_2841"></a>Spline SSM:</h1>
-<pre><samp> Parameter: 'spl_control_size'
+    <h1><a id="Spline_SSM_2841"></a>Spline SSM:</h1>
+    <pre><samp> Parameter: 'spl_control_size'
     Description:
         resolution of spline control patch, i.e. each spline control point influences pixels in a neighbourhood of size spl_control_size x spl_control_size  around it;
  
@@ -2809,15 +2852,16 @@ Additional References:
         
  Note:  this SSM is not completely implemented yet so might not work with some SMs
 </samp></pre>
-<h1><a id="Sum_of_Pixel_wise_Structural_Similarity_SPSS_AM_2865"></a>Sum of Pixel wise Structural Similarity (SPSS) AM:</h1>
-<pre><samp> Parameter: 'spss_k'
+    <h1><a id="Sum_of_Pixel_wise_Structural_Similarity_SPSS_AM_2865"></a>Sum of Pixel wise Structural Similarity (SPSS)
+        AM:</h1>
+    <pre><samp> Parameter: 'spss_k'
     Description:
         constant added to the numerator and denominator to avoid numerical instability issues caused by too small denominators;
  Additional Reference:
     Singh, A.; Siam, M. &amp; Jagersand, M., 'Unifying Registration based Tracking: A Case Study with Structural Similarity', WACV, 2017            
 </samp></pre>
-<h1><a id="Structural_Similarity_SSIM_AM_2873"></a>Structural Similarity (SSIM) AM:</h1>
-<pre><samp> Parameter: 'ssim_k1' / 'ssim_k2'
+    <h1><a id="Structural_Similarity_SSIM_AM_2873"></a>Structural Similarity (SSIM) AM:</h1>
+    <pre><samp> Parameter: 'ssim_k1' / 'ssim_k2'
     Description:
         constants added to the two terms in the numerator and denominator to avoid numerical instability issues caused by too small denominators;
         
@@ -2825,13 +2869,13 @@ Additional References:
     Wang, Z.; Bovik, A.; Sheikh, H. &amp; Simoncelli, E., 'Image quality assessment: from error visibility to structural similarity Image Processing', IEEE Transactions on, 2004, 13, 600-6
     Singh, A.; Siam, M. &amp; Jagersand, M., 'Unifying Registration based Tracking: A Case Study with Structural Similarity', WACV, 2017    
 </samp></pre>
-<h1><a id="Sum_of_Squared_Differences_SSD_AM_2883"></a>Sum of Squared Differences (SSD) AM:</h1>
-<pre><samp> Parameter: 'ssd_show_template'
+    <h1><a id="Sum_of_Squared_Differences_SSD_AM_2883"></a>Sum of Squared Differences (SSD) AM:</h1>
+    <pre><samp> Parameter: 'ssd_show_template'
     Description:
         show the image patch corresponding to the template
 </samp></pre>
-<h1><a id="Sum_of_AMs_2889"></a>Sum of AMs:</h1>
-<pre><samp> Parameter: 'sum_am1' / 'sum_am2'
+    <h1><a id="Sum_of_AMs_2889"></a>Sum of AMs:</h1>
+    <pre><samp> Parameter: 'sum_am1' / 'sum_am2'
     Description:
         the two AMs whose sum will make up the composite AM 
     Possible Values:
@@ -2839,8 +2883,8 @@ Additional References:
         
  Note:  this composite AM is not completely implemented yet so might not work with some combinations of AMs and SMs
 </samp></pre>
-<h1><a id="OpenCV_3_Tracking_module_2899"></a>OpenCV 3 Tracking module:</h1>
-<pre><samp> Parameter: 'cv3_tracker_type'
+    <h1><a id="OpenCV_3_Tracking_module_2899"></a>OpenCV 3 Tracking module:</h1>
+    <pre><samp> Parameter: 'cv3_tracker_type'
     Description:
         Tracker type
     Possible Values:        
@@ -2857,8 +2901,8 @@ Additional References:
     https://docs.opencv.org/3.1.0/d9/df8/group__tracking.html
     https://docs.opencv.org/3.0-beta/modules/tracking/doc/tracker_algorithms.html#trackermedianflow-params
 </samp></pre>
-<h1><a id="ViSP_Template_Tracking_module_2918"></a>ViSP Template Tracking module:</h1>
-<pre><samp> Parameter: 'vptt_sm'
+    <h1><a id="ViSP_Template_Tracking_module_2918"></a>ViSP Template Tracking module:</h1>
+    <pre><samp> Parameter: 'vptt_sm'
     Description:
         Search method
     Possible Values:        
@@ -2921,8 +2965,8 @@ Additional References:
     https://visp.inria.fr/template-tracking/
     http://visp-doc.inria.fr/doxygen/visp-daily/tutorial-tracking-tt.html
 </samp></pre>
-<h1><a id="Discriminative_Scale_Space_Tracker_DSST_2983"></a>Discriminative Scale Space Tracker (DSST):</h1>
-<pre><samp> Parameter: 'dsst_padding'
+    <h1><a id="Discriminative_Scale_Space_Tracker_DSST_2983"></a>Discriminative Scale Space Tracker (DSST):</h1>
+    <pre><samp> Parameter: 'dsst_padding'
     Description:
         TBA 
         
@@ -2984,8 +3028,8 @@ Additional References:
  Additional References:
     M. Danelljan, G. Hager, F. S. Khan, and M. Felsberg, “Discriminative Scale Space Tracking,” IEEE Transactions on Pattern Analysis and Machine Intelligence, 2016
 </samp></pre>
-<h1><a id="Kernelized_Correlation_Filter_KCF_Tracker_3047"></a>Kernelized Correlation Filter (KCF) Tracker:</h1>
-<pre><samp> Parameter: 'kcf_padding'/'kcf_lambda'/'kcf_is_scaling'/'kcf_resize_factor'/'kcf_number_scales'/'kcf_scale_step'
+    <h1><a id="Kernelized_Correlation_Filter_KCF_Tracker_3047"></a>Kernelized Correlation Filter (KCF) Tracker:</h1>
+    <pre><samp> Parameter: 'kcf_padding'/'kcf_lambda'/'kcf_is_scaling'/'kcf_resize_factor'/'kcf_number_scales'/'kcf_scale_step'
     Description:
         same as corresponding parameters for DSST 
         
@@ -3012,8 +3056,9 @@ Additional References:
  Additional References:
     J. F. Henriques, R. Caseiro, P. Martins, and J. Batista, “High-speed tracking with kernelized correlation fiters,” IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 37, no. 3, pp. 583–596, 2015
 </samp></pre>
-<h1><a id="Structured_Output_Tracking_with_Kernels_Struck_Tracker_3076"></a>Structured Output Tracking with Kernels (Struck) Tracker:</h1>
-<pre><samp> Parameter: 'strk_config_path'
+    <h1><a id="Structured_Output_Tracking_with_Kernels_Struck_Tracker_3076"></a>Structured Output Tracking with Kernels
+        (Struck) Tracker:</h1>
+    <pre><samp> Parameter: 'strk_config_path'
     Description:
         path of the cfg file containing Struck parameters (typically Config/thirdparty.cfg)
         
@@ -3049,8 +3094,8 @@ Additional References:
  Additional References:
     Sam Hare, Amir Saffari, Philip H. S. Torr, “Struck: Structured Output Tracking with Kernels,” International Conference on Computer Vision (ICCV), 2011
 </samp></pre>
-<h1><a id="Xvision_Trackers_3114"></a>Xvision Trackers:</h1>
-<pre><samp> Parameter: 'xv_visualize'
+    <h1><a id="Xvision_Trackers_3114"></a>Xvision Trackers:</h1>
+    <pre><samp> Parameter: 'xv_visualize'
     Description:
         show the result of tracking from frame to frame in an Xvision window;
         only matters if Xvision is enabled during compilation and Xvision pipeline is used;
@@ -3058,12 +3103,14 @@ Additional References:
         0: Disable
         1: Enable   
 </samp></pre>
-<h1><a id="Python_interface_pyMTF_3124"></a>Python interface (pyMTF):</h1>
-<pre><samp> Parameter: 'py_visualize'
+    <h1><a id="Python_interface_pyMTF_3124"></a>Python interface (pyMTF):</h1>
+    <pre><samp> Parameter: 'py_visualize'
     Description:
         show the result of tracking from frame to frame;
     Possible Values:
         0: Disable
         1: Enable
 </samp></pre>
-</body></html>
+</body>
+
+</html>

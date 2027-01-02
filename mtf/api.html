@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="utf-8">
     <title>MTF</title>
@@ -16,31 +17,33 @@
     <script>hljs.initHighlightingOnLoad();</script>
 
     <style>
-    body {
-        padding-top: 70px;
-        /* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
-    }
-        .navbar-brand > img {
-          max-height: 100%;
-          height: 100%;
-          -o-object-fit: contain;
-          object-fit: contain;
+        body {
+            padding-top: 70px;
+            /* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
+        }
+
+        .navbar-brand>img {
+            max-height: 100%;
+            height: 100%;
+            -o-object-fit: contain;
+            object-fit: contain;
         }
     </style>
 </head>
+
 <body>
     <script>
-        $(document).ready(function(){
-                $('#nav').load('./nav.html', function() {
-                        var currentFile = window.location.pathname.split("/").pop();
-                        if ($('ul.nav > li > a[href="' + currentFile + '"]').parent().length) {
-                            $('ul.nav > li > a[href="' + currentFile + '"]').parent().addClass('active');
-                        } else {
-                            $('ul.nav > li > ul > li > a[href="' + currentFile + '"]').parent().addClass('active');
-                            $('ul.nav > li > ul > li > a[href="' + currentFile + '"]').parent().parent().parent().addClass('active');
-                        }
+        $(document).ready(function () {
+            $('#nav').load('./nav_mtf.html', function () {
+                var currentFile = window.location.pathname.split("/").pop();
+                if ($('ul.nav > li > a[href="' + currentFile + '"]').parent().length) {
+                    $('ul.nav > li > a[href="' + currentFile + '"]').parent().addClass('active');
+                } else {
+                    $('ul.nav > li > ul > li > a[href="' + currentFile + '"]').parent().addClass('active');
+                    $('ul.nav > li > ul > li > a[href="' + currentFile + '"]').parent().parent().parent().addClass('active');
+                }
 
-                    });
+            });
         });
     </script>
 
@@ -54,19 +57,22 @@
             <div class="col-lg-12 text-center">
                 <h1>Modular Tracking Framework</h1>
                 <p class="lead">A Highly Efficient and Extensible Library for Registration based Visual Tracking</p>
-            </div>			
+            </div>
         </div>
         <!-- /.row -->
 
         <div class="row">
             <div class="col-lg-12 text-Left">
-		<H2> Preliminary Doxygen documentation is available <a href="html/index.html">here</a>.</H2>
-		<p> We are working hard to finish it soon. In the meanwhile, please refer to <a href="http://webdocs.cs.ualberta.ca/~vis/mtf/mtf_thesis.pdf">this thesis</a> for more details on the system design.</p>
-            </div>		 
+                <H2> Preliminary Doxygen documentation is available <a href="html/index.html">here</a>.</H2>
+                <p> We are working hard to finish it soon. In the meanwhile, please refer to <a
+                        href="http://webdocs.cs.ualberta.ca/~vis/mtf/mtf_thesis.pdf">this thesis</a> for more details on
+                    the system design.</p>
+            </div>
         </div>
-        <!-- /.row -->	
-		<img src="class_diagram_tall.png" alt="MTF Class Diagram" align="middle" height="551" width="960"> 		
-    </div>	
-    <!-- /.container -->	
+        <!-- /.row -->
+        <img src="class_diagram_tall.png" alt="MTF Class Diagram" align="middle" height="551" width="960">
+    </div>
+    <!-- /.container -->
 </body>
+
 </html>
