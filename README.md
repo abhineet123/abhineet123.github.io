@@ -2,11 +2,10 @@
 <img src="pics/ahs.png" alt="Alberta Health Services" width="300" style="float: right;">
 <div style="clear: both;"></div>
 
-<p align="center">
-<img src="pics/self_20190929_150806.jpg" class="demoimg" width="600" />  
-
-<img src="pics/email_addr.jpg" class="demoimg" width="300" /> 
-</p>
+<img src="pics/self_20190929_150806.jpg" width="600" style="display: block; margin: 0 auto;">
+<br>
+<img src="pics/email_addr.jpg" width="300" style="display: block; margin: 0 auto;">
+<br>
 
 I am a postdoctoral researcher working with
 <a href="https://ualbertavisual.ca/members/nilanjan-ray.html" target="blank">Prof.
